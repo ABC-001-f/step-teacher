@@ -1,0 +1,32 @@
+{
+  "name": "step-teacher-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step Teacher - editor UI (Vite + React) and video engine (Remotion) for blackboard-style teaching videos",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "remotion:studio": "remotion studio src/video/index.ts",
+    "render": "node render/render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/media-utils": "4.0.540",
+    "@remotion/player": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "katex": "0.16.22",
+    "opentype.js": "1.3.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

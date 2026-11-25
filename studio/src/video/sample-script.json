@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "title": "Solving Linear Equations",
+  "topic": "Algebra basics",
+  "canvas": { "width": 1920, "height": 1080, "background": "#000000", "fps": 30 },
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Solve 2x + 4 = 10",
+      "tail": 0.8,
+      "transition": { "type": "fade", "duration": 0.4 },
+      "events": [
+        {
+          "id": "e1", "type": "write", "position": { "x": 140, "y": 90 }, "fontSize": 84, "duration": 2.2, "gap": 0.2,
+          "segments": [ { "text": "Solve:  " }, { "text": "2x + 4 = 10", "color": "yellow" } ],
+          "narration": { "text": "Let's solve two x plus four equals ten." }
+        },
+        { "id": "c1", "type": "circle", "target": "e1#1", "duration": 0.8, "padding": 14 },
+        {
+          "id": "e2", "type": "equation", "position": { "x": 160, "y": 280 }, "fontSize": 80, "duration": 1.6,
+          "parts": [ { "latex": "2x", "color": "blue" }, { "latex": "=" }, { "latex": "10 - 4", "color": "orange" } ],
+          "narration": { "text": "Subtract four from both sides." }
+        },
+        { "id": "u1", "type": "underline", "target": "e2", "style": "wavy", "duration": 0.6, "color": "orange" },
+        {
+          "id": "e3", "type": "equation", "position": { "x": 160, "y": 440 }, "fontSize": 80, "duration": 1.8,
+          "parts": [ { "latex": "x" }, { "latex": "= \\frac{6}{2}" }, { "latex": "= 3", "color": "green" } ]
+        },
+        { "id": "h1", "type": "highlight", "target": "e3#2", "duration": 0.6, "padding": 10, "color": "green", "alpha": 0.3 },
+        {
+          "id": "a1", "type": "arrow", "from": { "x": 980, "y": 690 }, "to": { "x": 560, "y": 560 }, "curve": 70,
+          "label": "answer!", "color": "green", "duration": 1.0
+        },
+        {
+          "id": "f1", "type": "diagram", "kind": "flowchart", "position": { "x": 1560, "y": 150 }, "duration": 2.4, "fontSize": 40,
+          "nodes": [
+            { "id": "a", "label": "Start", "x": 0, "y": 0, "shape": "ellipse", "color": "cyan" },
+            { "id": "b", "label": "Undo +4", "x": 0, "y": 200, "shape": "box" },
+            { "id": "c", "label": "Divide by 2", "x": 0, "y": 400, "shape": "box" },
+            { "id": "d", "label": "x = 3", "x": 0, "y": 600, "shape": "circle", "color": "green" }
+          ],
+          "edges": [
+            { "from": "a", "to": "b" },
+            { "from": "b", "to": "c", "label": "-4" },
+            { "from": "c", "to": "d", "style": "dashed" }
+          ]
+        },
+        { "id": "er1", "type": "erase", "targets": ["e2", "u1"], "duration": 0.8, "style": "wipe" },
+        { "id": "tr1", "type": "transition", "duration": 0.7, "style": "clear", "gap": 0.4 },
+        {
+          "id": "g1", "type": "graph", "kind": "cartesian", "position": { "x": 170, "y": 190 }, "size": { "width": 760, "height": 700 },
+          "xRange": [-5, 5], "yRange": [-4, 10], "duration": 5.0, "title": "Where do they meet?",
+          "functions": [
+            { "expr": "x^2 - 2", "color": "yellow", "label": "y = x² − 2" },
+            { "expr": "2x + 1", "color": "blue", "label": "y = 2x + 1" }
+          ],
+          "shade": [ { "expr": "2x + 1", "expr2": "x^2 - 2", "from": -1, "to": 3, "color": "green", "alpha": 0.22 } ],
+          "lines": [ { "y": -2, "color": "gray", "label": "min" } ],
+          "points": [
+            { "x": -1, "y": -1, "label": "(-1, -1)", "color": "red" },
+            { "x": 3, "y": 7, "label": "(3, 7)", "color": "red" }
+          ],
+          "narration": { "text": "The parabola and the line meet at two points." }
+        },
+        {
+          "id": "b1", "type": "graph", "kind": "bar", "position": { "x": 1180, "y": 260 }, "size": { "width": 580, "height": 420 },
+          "yRange": [0, 10], "duration": 2.6, "title": "Quiz scores", "xLabel": null, "yLabel": null, "grid": true,
+          "bars": [
+            { "label": "Mon", "value": 4, "color": "blue" },
+            { "label": "Tue", "value": 7, "color": "purple" },
+            { "label": "Wed", "value": 5.5, "color": "orange" },
+            { "label": "Thu", "value": 9, "color": "green" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Molecules",
+      "tail": 1.0,
+      "transition": { "type": "wipe", "duration": 0.6 },
+      "events": [
+        { "id": "t1", "type": "text", "content": "Water & carbon dioxide", "position": { "x": 960, "y": 60 }, "align": "center", "fontSize": 64, "bold": true, "color": "yellow", "animation": "handwriting", "duration": 1.6 },
+        {
+          "id": "m1", "type": "diagram", "kind": "molecule", "position": { "x": 480, "y": 420 }, "fontSize": 72, "strokeWidth": 5, "duration": 2.2,
+          "nodes": [
+            { "id": "o", "label": "O", "x": 0, "y": 0, "shape": "atom" },
+            { "id": "h1", "label": "H", "x": -170, "y": 130, "shape": "atom" },
+            { "id": "h2", "label": "H", "x": 170, "y": 130, "shape": "atom" }
+          ],
+          "edges": [ { "from": "o", "to": "h1", "style": "single" }, { "from": "o", "to": "h2", "style": "single" } ],
+          "narration": { "text": "Water is bent, with two O H bonds." }
+        },
+        {
+          "id": "m2", "type": "diagram", "kind": "molecule", "position": { "x": 1400, "y": 380 }, "fontSize": 72, "strokeWidth": 5, "duration": 2.0,
+          "nodes": [
+            { "id": "o1", "label": "O", "x": -240, "y": 0, "shape": "atom" },
+            { "id": "c", "label": "C", "x": 0, "y": 0, "shape": "atom" },
+            { "id": "o2", "label": "O", "x": 240, "y": 0, "shape": "atom" }
+          ],
+          "edges": [ { "from": "c", "to": "o1", "style": "double" }, { "from": "c", "to": "o2", "style": "double" } ]
+        },
+        {
+          "id": "m3", "type": "diagram", "kind": "molecule", "position": { "x": 1400, "y": 700 }, "fontSize": 56, "strokeWidth": 4, "duration": 2.0,
+          "nodes": [
+            { "id": "c", "label": "", "x": 0, "y": 0, "shape": "atom" },
+            { "id": "cl", "label": "Cl", "x": -170, "y": -40, "shape": "atom" },
+            { "id": "n", "label": "N", "x": 170, "y": -40, "shape": "atom" },
+            { "id": "f", "label": "F", "x": -60, "y": 160, "shape": "atom" },
+            { "id": "s", "label": "S", "x": 110, "y": 150, "shape": "atom" }
+          ],
+          "edges": [
+            { "from": "c", "to": "cl", "style": "single" },
+            { "from": "c", "to": "n", "style": "triple" },
+            { "from": "c", "to": "f", "style": "wedge" },
+            { "from": "c", "to": "s", "style": "hash" }
+          ]
+        },
+        { "id": "n1", "type": "graph", "kind": "numberline", "position": { "x": 160, "y": 820 }, "size": { "width": 900, "height": 120 }, "xRange": [-5, 5], "duration": 2.0,
+          "points": [ { "x": -2, "y": 0, "label": "a", "color": "yellow" }, { "x": 3, "y": 0, "label": "b", "color": "green" } ] },
+        { "id": "r1", "type": "rectangle", "position": { "x": 120, "y": 230 }, "size": { "width": 760, "height": 440 }, "cornerRadius": 18, "color": "gray", "strokeWidth": 3, "duration": 0.8 },
+        { "id": "fh1", "type": "freehand", "points": [ { "x": 1150, "y": 560 }, { "x": 1250, "y": 530 }, { "x": 1350, "y": 570 }, { "x": 1450, "y": 535 }, { "x": 1560, "y": 565 } ], "color": "pink", "duration": 0.8 }
+      ]
+    }
+  ]
+}
