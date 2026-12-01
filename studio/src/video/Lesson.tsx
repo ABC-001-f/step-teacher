@@ -13,6 +13,7 @@ import { eventLocalBox, getEventBox, locateEvent, resolveAsset } from './layout'
 import { type ComposedFx, composeEffects, emptyFx } from './effects/compose';
 import { EffectLayer } from './effects/EffectLayer';
 import { buildSceneTimeline, clamp01, itemState, type ItemState, type TimedItem } from './timeline';
+import { SubscribeCta } from './SubscribeCta';
 
 /** Frame ranges of every scene (from, durationInFrames) for a retimed script. */
 export function sceneFrames(script: Script, fps: number): { scene: Scene; from: number; durationInFrames: number; offset: number }[] {
@@ -245,7 +246,7 @@ const TrackAudio: React.FC<{ track: AudioTrack; assetBase: string; fps: number; 
   );
 };
 
-export const Lesson: React.FC<LessonProps> = ({ script: rawScript, assetBase, apiBase, selectedIds }) => {
+export const Lesson: React.FC<LessonProps> = ({ script: rawScript, assetBase, apiBase, selectedIds, subscribeCta }) => {
   const { width, height, fps, durationInFrames } = useVideoConfig();
   const script = useMemo(() => retimeScript(normalizeScript(rawScript)), [rawScript]);
   const uid = sid(useId());
@@ -299,6 +300,7 @@ export const Lesson: React.FC<LessonProps> = ({ script: rawScript, assetBase, ap
           </Sequence>
         ))}
       </div>
+      {subscribeCta !== false ? <SubscribeCta durationInFrames={durationInFrames} /> : null}
       <NarrationAudio script={script} assetBase={assetBase} fps={fps} />
       {(script.audioTracks ?? []).map((tr) => (
         <TrackAudio key={tr.id} track={tr} assetBase={assetBase} fps={fps} totalFrames={durationInFrames} />

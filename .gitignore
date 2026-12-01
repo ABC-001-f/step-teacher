@@ -9,3 +9,7 @@ studio/node_modules/
 studio/dist/
 studio/.cache/
 studio/out/
+
+# autopilot (GitHub Actions)
+autopilot-out/
+fonts/

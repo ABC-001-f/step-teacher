@@ -214,6 +214,8 @@ export interface LessonProps {
   thumbnail?: { title?: string; subtitle?: string; frame?: number } | null;
   /** Editor preview only: render guides for the selected events. */
   selectedIds?: string[];
+  /** "Like & Subscribe" overlay at the bottom-centre (default: shown; false hides it). */
+  subscribeCta?: boolean;
 }
 
 export const DEFAULT_PALETTE: Record<string, string> = {

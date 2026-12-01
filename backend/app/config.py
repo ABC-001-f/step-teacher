@@ -30,6 +30,7 @@ class Settings:
     studio_dir: Path = field(default_factory=lambda: _path("STEP_TEACHER_STUDIO", REPO_ROOT / "studio"))
     host: str = field(default_factory=lambda: os.environ.get("STEP_TEACHER_HOST", "127.0.0.1"))
     port: int = field(default_factory=lambda: int(os.environ.get("STEP_TEACHER_PORT", "8765")))
+    font_aliases: str = field(default_factory=lambda: os.environ.get("STEP_TEACHER_FONT_ALIASES", ""))
     node_bin: str = field(default_factory=lambda: os.environ.get("STEP_TEACHER_NODE", shutil.which("node") or "node"))
     fonts_dirs: tuple[Path, ...] = field(
         default_factory=lambda: tuple(

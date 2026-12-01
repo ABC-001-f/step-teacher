@@ -1,0 +1,12 @@
+{
+  "_help": "Settings for the GitHub autopilot (python -m app.autopilot). Edit and commit to change what gets made.",
+  "niche": "all school and university subjects: maths, physics, chemistry, biology, computer science, economics, accounting, geography and English",
+  "level": "high-school and first-year university student",
+  "sceneCount": null,
+  "aspect": "16:9",
+  "notes": "Teach like a friendly tutor: one idea per step, fully worked examples, finish with a short recap.",
+  "render": { "width": 1920, "height": 1080, "fps": 30, "crf": 20 },
+  "scriptAttempts": 3,
+  "narrationAttempts": 3,
+  "renderTimeoutMinutes": 300
+}

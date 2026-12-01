@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Step Teacher channel art. Rendered to PNG by branding/render.sh:
+     brand.html?mode=logo (800x800) | banner (2560x1440) | watermark (150x150) | thumb (1280x720) -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --board: #15191d; --chalk: #f5f5f0; --blue: #60A5FA; --green: #4ADE80; --yellow: #FFD43B; --pink: #F472B6; --purple: #C084FC; }
+  html, body { margin: 0; padding: 0; overflow: hidden; }
+  body { font-family: "Ink Free", "Segoe Print", cursive; color: var(--chalk); }
+  .board {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.07), rgba(255,255,255,0) 60%),
+      radial-gradient(ellipse at 50% 50%, #1c2227 0%, #121518 75%, #0b0d0f 100%);
+  }
+  .smudge { position: absolute; inset: 0; opacity: .35; mix-blend-mode: screen; }
+  .scatter { position: absolute; font-size: 64px; opacity: .17; white-space: nowrap; }
+  .name { white-space: nowrap; font-size: 176px; line-height: 1; letter-spacing: 2px; text-shadow: 0 0 18px rgba(255,255,255,.18); }
+  .name b { color: var(--yellow); font-weight: normal; }
+  .tag { white-space: nowrap; font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: 46px; color: #dfe3e6; letter-spacing: 1px; }
+  .chips { display: flex; gap: 16px; flex-wrap: nowrap; }
+  .chip { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: 27px; padding: 6px 18px; white-space: nowrap; border-radius: 40px; border: 3px solid currentColor; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- chalk: rough edges + grain -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- the mark: a chalk staircase (one colour per step) with a graduation cap on the top step (viewBox 0 0 100 100) -->
+    <symbol id="mark" viewBox="0 0 100 100">
+      <g filter="url(#glow)">
+        <g filter="url(#chalk)">
+          <rect x="8" y="70" width="21" height="20" fill="var(--blue)"/>
+          <rect x="29" y="56" width="21" height="34" fill="var(--green)"/>
+          <rect x="50" y="42" width="21" height="48" fill="var(--yellow)"/>
+          <rect x="71" y="28" width="21" height="62" fill="var(--pink)"/>
+          <path d="M8 90 V70 H29 V56 H50 V42 H71 V28 H92 V90 Z" fill="none" stroke="var(--chalk)" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M8 70 H29 M29 56 H50 M50 42 H71 M71 28 H92" stroke="var(--chalk)" stroke-width="4.2" stroke-linecap="round"/>
+          <!-- graduation cap -->
+          <path d="M70 15 L81.5 9 L93 15 L81.5 21 Z" fill="var(--chalk)"/>
+          <path d="M74.5 17.5 V22.5 Q81.5 26.5 88.5 22.5 V17.5 L81.5 21 Z" fill="var(--chalk)"/>
+          <path d="M81.5 15 L92 17 V23.5" fill="none" stroke="var(--yellow)" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="90.6" y="23" width="2.8" height="3.6" rx="1" fill="var(--yellow)"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="0 0 20 20">
+      <path filter="url(#chalk)" d="M10 1.5 L12.4 7.4 L18.6 7.6 L13.7 11.5 L15.5 17.6 L10 14 L4.5 17.6 L6.3 11.5 L1.4 7.6 L7.6 7.4Z" fill="var(--yellow)"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="root"></div>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'logo';
+const root = document.getElementById('root');
+const mark = (size, extra = '') => `<svg width="${size}" height="${size}" style="display:block;${extra}"><use href="#mark"/></svg>`;
+const grain = (w, h) => `<svg class="smudge" width="${w}" height="${h}"><filter id="sm"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0"/></filter><rect width="100%" height="100%" filter="url(#sm)"/></svg>`;
+
+if (mode === 'logo') {
+  // 800x800; YouTube crops to a circle, so the mark stays inside the central ~75%
+  root.innerHTML = `<div class="board" style="width:800px;height:800px">${grain(800, 800)}
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-52%)">${mark(560)}</div></div>`;
+} else if (mode === 'watermark') {
+  // 150x150 transparent PNG: round chalkboard badge
+  root.innerHTML = `<div style="width:150px;height:150px;border-radius:50%;overflow:hidden;box-sizing:border-box;border:5px solid rgba(255,255,255,.9)" class="board">
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-52%)">${mark(118)}</div></div>`;
+} else if (mode === 'banner') {
+  // 2560x1440; everything important inside the 1546x423 centre (visible on every device)
+  const W = 2560, H = 1440;
+  const bits = [
+    ['E = mc²', 140, 330, 'var(--yellow)'], ['H₂O', 520, 210, 'var(--blue)'], ['a² + b² = c²', 820, 300, 'var(--chalk)'],
+    ['F = ma', 1500, 230, 'var(--green)'], ['DNA → RNA → protein', 1800, 340, 'var(--pink)'], ['π r²', 2350, 230, 'var(--purple)'],
+    ['for i in range(10):', 160, 1130, 'var(--green)'], ['supply ↑  price ↓', 700, 1230, 'var(--blue)'], ['6CO₂ + 6H₂O → C₆H₁₂O₆', 1180, 1140, 'var(--chalk)'],
+    ['∫ x dx = x²/2', 1880, 1230, 'var(--yellow)'], ['V = IR', 2300, 1110, 'var(--pink)'], ['noun · verb · adjective', 280, 1330, 'var(--purple)'],
+  ].map(([t, x, y, c]) => `<div class="scatter" style="left:${x}px;top:${y}px;color:${c}">${t}</div>`).join('');
+  const subjects = [['Maths', 'var(--blue)'], ['Physics', 'var(--green)'], ['Chemistry', 'var(--yellow)'], ['Biology', 'var(--pink)'],
+    ['Computer Science', 'var(--purple)'], ['Economics', '#22D3EE'], ['& more', '#dfe3e6']]
+    .map(([s, c]) => `<span class="chip" style="color:${c}">${s}</span>`).join('');
+  root.innerHTML = `<div class="board" style="width:${W}px;height:${H}px">${grain(W, H)}${bits}
+    <div style="position:absolute;left:${(W - 1546) / 2}px;top:${(H - 423) / 2}px;width:1546px;height:423px;display:flex;align-items:center;gap:40px">
+      ${mark(300, "flex:none")}
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="name">Step <b>Teacher</b></div>
+        <div class="tag">Every subject, explained step by step</div>
+        <div class="chips">${subjects}</div>
+      </div>
+    </div></div>`;
+} else if (mode === 'thumb') {
+  // 1280x720 example of the channel thumbnail style (title text is a placeholder)
+  root.innerHTML = `<div class="board" style="width:1280px;height:720px">${grain(1280, 720)}
+    <div style="position:absolute;left:70px;top:90px;width:820px">
+      <div style="font-size:120px;line-height:1.05">Solve<br><span style="color:var(--yellow);white-space:nowrap">2x + 4 = 10</span></div>
+      <div class="tag" style="font-size:46px;margin-top:34px;color:var(--green)">Step by step ✓</div>
+    </div>
+    <div style="position:absolute;right:40px;bottom:30px">${mark(360)}</div>
+    <div style="position:absolute;left:70px;bottom:46px;display:flex;align-items:center;gap:14px">
+      ${mark(64)}<span style="font-size:44px">Step <span style="color:var(--yellow)">Teacher</span></span></div></div>`;
+}
+</script>
+</body>
+</html>

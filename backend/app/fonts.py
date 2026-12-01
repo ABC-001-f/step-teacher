@@ -205,7 +205,25 @@ def resolve_font(name: str) -> Path | None:
     # fonts installed after the cache was built
     fonts = get_fonts(refresh=True)
     hit = fonts.get(key)
-    return Path(hit["path"]) if hit else None
+    if hit:
+        return Path(hit["path"])
+    # substitutes for fonts that do not exist on this machine (e.g. Windows fonts on a Linux
+    # build server): STEP_TEACHER_FONT_ALIASES="Ink Free=Kalam;Segoe UI Symbol=Noto Sans Symbols 2"
+    alias = font_aliases().get(key)
+    if alias and alias.lower() != key:
+        hit = fonts.get(alias.lower())
+        return Path(hit["path"]) if hit else None
+    return None
+
+
+def font_aliases() -> dict[str, str]:
+    """{missing family (lower case): substitute family} from STEP_TEACHER_FONT_ALIASES."""
+    out: dict[str, str] = {}
+    for item in (config.settings.font_aliases or "").split(";"):
+        name, sep, sub = item.partition("=")
+        if sep and name.strip() and sub.strip():
+            out[name.strip().lower()] = sub.strip()
+    return out
 
 
 def media_type(path: Path) -> str:

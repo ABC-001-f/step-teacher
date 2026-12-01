@@ -72,6 +72,20 @@ You can also run it from PowerShell:
 
 Projects are saved automatically, with version history and crash recovery, in `projects/`.
 
+## Autopilot on GitHub (optional)
+
+A GitHub Actions workflow can make videos without you:
+
+1. Gemini picks a topic and writes the script.
+2. The workflow adds narration and renders the MP4.
+3. You get an e-mail when the run succeeds or fails.
+
+This is the only part of Step Teacher that uses an AI API key. The studio itself still uses
+the copy-and-paste workflow. For setup, see [automation/README.md](automation/README.md).
+
+Every video gets a **Like & Subscribe** animation at the bottom centre. It appears every
+3 minutes. A video shorter than 3 minutes shows it in the middle and at the end.
+
 ## Layout
 
 | folder | what |
@@ -81,6 +95,7 @@ Projects are saved automatically, with version history and crash recovery, in `p
 | `studio/src/video/` | Remotion video engine: handwriting, equations, shapes, graphs, diagrams, effects |
 | `studio/src/shared/` | Script types, timing and effects contract shared by editor and video |
 | `studio/render/` | `render.mjs` (MP4/PNG renderer used by the backend), `test-render.mjs` |
+| `automation/`, `.github/workflows/` | GitHub autopilot: Gemini script, narration, render and e-mail ([automation/README.md](automation/README.md)) |
 | `ARCHITECTURE.md` | Full architecture, JSON contract and REST API |
 
 ## Requirements

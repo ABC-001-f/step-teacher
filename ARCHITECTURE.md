@@ -4,7 +4,9 @@ Step Teacher is a local desktop studio that turns a lesson script (JSON) into a
 blackboard-style teaching video: black board, colourful handwriting, progressive
 equations, diagrams and graphs, with per-step narration synchronised to the writing.
 
-**No AI API is built in.** The app generates a *prompt* the user pastes into any AI
+**No AI API is built into the studio.** The one exception is the unattended GitHub autopilot
+(`backend/app/autopilot.py` + `backend/app/gemini.py`, see automation/README.md), which calls
+Gemini with a repository secret. The studio generates a *prompt* the user pastes into any AI
 (ChatGPT, Claude, Gemini…); the user pastes the AI's JSON reply back, the app validates
 and imports it. A plain "steps" text format is also accepted.
 
@@ -64,7 +66,8 @@ render.mjs prints line-based status on stdout:
 ## Video engine exports (studio/src/video)
 
 * `index.ts` — `registerRoot(Root)`; compositions `Lesson` and `Thumbnail` (props: `LessonProps`), dimensions/fps/duration via `calculateMetadata` from `props.output` + script duration.
-* `Lesson.tsx` — `export const Lesson: React.FC<LessonProps>` (used by editor `<Player>` too).
+* `Lesson.tsx` — `export const Lesson: React.FC<LessonProps>` (used by editor `<Player>` too). `props.subscribeCta === false` hides the Like & Subscribe overlay.
+* `SubscribeCta.tsx` — bottom-centre Like & Subscribe animation; `ctaStartTimes(duration)` = every 180 s, or middle + end when shorter than 3 min.
 * `Thumbnail.tsx` — `export const Thumbnail: React.FC<LessonProps>`.
 * `layout.ts` — `getEventBox(ev, script): Box | null` (canvas coords; for editor selection overlay & targets), `resolveAsset(src, assetBase)`.
 * `fonts.ts` — `loadFont(name, apiBase): Promise<opentype.Font>`, `useFont(name, apiBase)` (delayRender-safe), `fontUrl(name, apiBase)`.
