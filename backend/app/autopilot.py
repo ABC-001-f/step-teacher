@@ -91,7 +91,9 @@ def pick_topic(cfg: dict, history: list[dict]) -> tuple[str, str]:
     """(topic, source). Queue first (skipping done topics and ones that failed twice), else Gemini."""
     from . import gemini
 
-    done = {h["topic"].strip().lower() for h in history if h.get("status") == "success" and h.get("topic")}
+    # a video that was made but failed to upload is not made again (it is in the run's artifacts)
+    done = {h["topic"].strip().lower() for h in history
+            if h.get("status") in ("success", "upload_failed") and h.get("topic")}
     fails: dict[str, int] = {}
     for h in history:
         if h.get("status") == "failed" and h.get("topic"):
@@ -249,10 +251,24 @@ def youtube_metadata(pid: str) -> dict:
     return meta
 
 
-def upload_to_youtube(video: Path, thumb: Path | None, meta: dict) -> str | None:
-    """Placeholder until YouTube credentials are added; returns the video URL when implemented."""
-    log("YouTube upload: not configured yet (video kept as a workflow artifact)")
-    return None
+def upload_to_youtube(video: Path, thumb: Path | None, meta: dict, cfg: dict, summary: dict) -> str | None:
+    """Uploads when the YouTube secrets are set; returns the video URL (None when not configured)."""
+    from . import youtube_upload
+
+    settings = cfg.get("youtube") or {}
+    if settings.get("enabled") is False:
+        log("YouTube upload: disabled in automation/config.json")
+        return None
+    if not youtube_upload.configured():
+        log("YouTube upload: secrets not set (video kept as a workflow artifact)")
+        return None
+    res = youtube_upload.upload(video, thumb, meta, settings, log=log)
+    summary["youtubePrivacy"] = res["privacy"]
+    summary["warnings"] += res["warnings"]
+    for w in res["warnings"]:
+        log(f"YouTube: {w}")
+    log(f"Uploaded: {res['url']} ({res['privacy']})")
+    return res["url"]
 
 
 # --------------------------------------------------------------------------- main
@@ -324,7 +340,7 @@ def run(topic: str | None = None) -> dict:
                        youtubeTitle=meta["title"])
 
         summary["step"] = "youtube"
-        summary["youtubeUrl"] = upload_to_youtube(final_video, OUT / f"{base}_thumbnail.png", meta)
+        summary["youtubeUrl"] = upload_to_youtube(final_video, OUT / f"{base}_thumbnail.png", meta, cfg, summary)
 
         summary["step"] = "done"
         summary["status"] = "success"
@@ -336,8 +352,11 @@ def run(topic: str | None = None) -> dict:
     summary["minutes"] = round((time.time() - started) / 60, 1)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     if summary.get("topic"):
-        history.append({k: summary.get(k) for k in
-                        ("finishedAt", "status", "topic", "title", "duration", "video", "youtubeUrl", "step", "error")})
+        entry = {k: summary.get(k) for k in
+                 ("finishedAt", "status", "topic", "title", "duration", "video", "youtubeUrl", "step", "error")}
+        if summary["status"] != "success" and summary.get("step") == "youtube":
+            entry["status"] = "upload_failed"
+        history.append(entry)
         save_history(history)
     _github_summary(summary)
     return summary

@@ -14,11 +14,11 @@ steps:
 4. **Render** the MP4 at 1920x1080 with the Like & Subscribe animation.
 5. **Make the YouTube extras:** a thumbnail, a Gemini-written title, description and tags,
    chapters and SRT subtitles.
-6. **Save the result.** The files are kept as a workflow artifact for 14 days, and the run is
+6. **Upload to YouTube** with the title, description, tags and thumbnail. It checks first
+   that it is uploading to the channel in `config.json`.
+7. **Save the result.** The files are kept as a workflow artifact for 14 days, and the run is
    recorded in [`history.json`](history.json).
-7. **E-mail you** whether the run succeeded or failed.
-
-Upload to YouTube is the next step. It is not connected yet.
+8. **E-mail you** whether the run succeeded or failed.
 
 ## One-time setup
 
@@ -33,6 +33,7 @@ secret** and add:
 | `SMTP_USERNAME` | the Gmail address that sends the e-mails |
 | `SMTP_PASSWORD` | a Gmail **App Password**, not your normal password |
 | `NOTIFY_EMAIL` | where to send notifications; for several addresses, separate them with commas |
+| `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` | see "YouTube upload setup" below |
 
 To get a Gmail App Password:
 
@@ -45,6 +46,69 @@ You can choose the Gemini model by adding a repository **variable** (not a secre
 `GEMINI_MODEL`, for example `gemini-2.5-flash`. To give fallbacks, separate several models
 with commas. The default order is `gemini-flash-latest`, then `gemini-2.5-flash`, then
 `gemini-flash-lite-latest`.
+
+## YouTube upload setup (one time, about 10 minutes)
+
+YouTube only accepts uploads from an app you have approved with your Google account. You
+create that app once, for free, in Google Cloud.
+
+### 1. Create the Google Cloud app
+
+1. Go to <https://console.cloud.google.com/> and sign in with the Google account that owns
+   the channel.
+2. At the top, open the project picker, choose **New project**, name it `Step Teacher`, and
+   click **Create**. Make sure the new project is selected.
+3. Go to **APIs & Services → Library**, search for **YouTube Data API v3**, and click
+   **Enable**.
+4. Go to **APIs & Services → OAuth consent screen** (called **Google Auth Platform** in newer
+   consoles):
+   - App name: `Step Teacher`. User support and developer e-mail: your e-mail.
+   - Audience / user type: **External**.
+   - Under **Test users**, add your own Google e-mail.
+5. Go to **Clients** (or **Credentials → Create credentials → OAuth client ID**):
+   - Application type: **Desktop app**. Name: `Step Teacher autopilot`.
+   - Click **Create**, then **Download JSON**, and save it, for example as
+     `client_secret.json` in your Downloads folder.
+6. **Important:** go back to the **Audience** page (or the consent screen) and click
+   **Publish app** to move it to **In production**.
+   - While the app stays in "Testing", Google expires the sign-in after 7 days, and the
+     uploads would stop.
+   - You do *not* need Google's verification for your own channel. You will only see an
+     "unverified app" warning when you sign in.
+
+### 2. Get the refresh token on your PC
+
+```powershell
+python automation\youtube_auth.py "$env:USERPROFILE\Downloads\client_secret.json"
+```
+
+1. A browser window opens. Pick your account, and then the **Step Teacher channel**, if
+   Google asks which channel or brand account to use.
+2. On the "Google hasn't verified this app" page, click **Advanced → Go to Step Teacher**,
+   then **Continue / Allow**.
+3. The terminal prints the channel name and ID. Check that the ID is
+   `UCl6XE6ZkFexz1RDQ9YaMhfg`.
+4. The terminal also prints three values. Add each one as a repository secret:
+   `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`.
+
+Never commit `client_secret.json` or the token, and delete the JSON file when you are done.
+
+### 3. Things to know
+
+- **Videos may arrive as private at first.** YouTube locks uploads from apps it has not
+  audited to *private*. The e-mail tells you when that happened, and you can publish the
+  video in YouTube Studio with one click. To get automatic public uploads, request an audit
+  with the YouTube API Services audit form at
+  <https://support.google.com/youtube/contact/yt_api_form>. It is free and takes a few
+  weeks.
+- **Custom thumbnails** need a phone-verified channel. In YouTube Studio, go to **Settings →
+  Channel → Feature eligibility**.
+- **Settings:** `automation/config.json` → `"youtube"` sets privacy (`public`, `unlisted` or
+  `private`), category (27 = Education), made-for-kids, tags, the description footer and an
+  optional `playlistId`. Set `"enabled": false` to stop uploading.
+- **Upload limit:** the free API quota allows about 6 uploads a day.
+- **If the upload fails:** you get a failure e-mail, and the video can still be downloaded
+  from the run. That topic is not made again.
 
 ## Running it
 

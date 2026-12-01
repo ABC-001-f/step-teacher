@@ -1,7 +1,8 @@
-# Makes one blackboard lesson video with Gemini, renders the MP4 and e-mails the result.
+# Makes one blackboard lesson video with Gemini, renders the MP4, uploads it to YouTube and e-mails the result.
 # Secrets (Settings -> Secrets and variables -> Actions):
 #   GEMINI_API_KEY                       required
 #   SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, NOTIFY_EMAIL   for e-mail notifications
+#   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN      for YouTube upload
 # Optional variable: GEMINI_MODEL (e.g. "gemini-2.5-flash"; comma separated = fallback order)
 name: Autopilot video
 
@@ -70,6 +71,9 @@ jobs:
         working-directory: backend
         env:
           TOPIC: ${{ inputs.topic }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m app.autopilot --topic "$TOPIC"
 
       - name: Upload video

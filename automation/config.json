@@ -5,8 +5,32 @@
   "sceneCount": null,
   "aspect": "16:9",
   "notes": "Teach like a friendly tutor: one idea per step, fully worked examples, finish with a short recap.",
-  "render": { "width": 1920, "height": 1080, "fps": 30, "crf": 20 },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 20
+  },
   "scriptAttempts": 3,
   "narrationAttempts": 3,
-  "renderTimeoutMinutes": 300
+  "renderTimeoutMinutes": 300,
+  "youtube": {
+    "_help": "privacy: public | unlisted | private. Uploads from an unaudited Google Cloud project are forced to private by YouTube.",
+    "enabled": true,
+    "channelId": "UCl6XE6ZkFexz1RDQ9YaMhfg",
+    "privacy": "public",
+    "categoryId": "27",
+    "madeForKids": false,
+    "containsSyntheticMedia": false,
+    "language": "en",
+    "playlistId": "",
+    "extraTags": [
+      "step by step",
+      "lesson",
+      "tutorial",
+      "explained",
+      "Step Teacher"
+    ],
+    "descriptionFooter": "▶ More lessons: subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.\n#StepTeacher #StepByStep #Education"
+  }
 }

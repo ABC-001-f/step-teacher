@@ -44,7 +44,8 @@ def main() -> int:
         ("Title", s.get("youtubeTitle") or s.get("title")),
         ("Video length", f"{s['duration']} s" if s.get("duration") else None),
         ("File", f"{s.get('video')} ({s.get('sizeMB')} MB)" if s.get("video") else None),
-        ("YouTube", s.get("youtubeUrl") or ("not uploaded (YouTube not set up yet)" if ok else None)),
+        ("YouTube", (f"{s['youtubeUrl']} ({s.get('youtubePrivacy', 'uploaded')})" if s.get("youtubeUrl")
+                     else ("not uploaded (YouTube secrets not set)" if ok else None))),
         ("Gemini model", s.get("model")),
         ("Failed at step", None if ok else s.get("step")),
         ("Error", None if ok else s.get("error")),

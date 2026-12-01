@@ -13,3 +13,4 @@ studio/out/
 # autopilot (GitHub Actions)
 autopilot-out/
 fonts/
+client_secret*.json
