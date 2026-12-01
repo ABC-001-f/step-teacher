@@ -122,3 +122,12 @@ def test_rotates_model_after_repeated_overload():
     _, model = gemini.generate("hi", api_key="k", models=["busy", "m2"], client=_client(list(responses), seen),
                                sleep=lambda _s: None, log=lambda _m: None)
     assert model == "m2" and ["busy" in p for p, _ in seen] == [True, True, False]
+
+
+def test_missing_key_fails_without_touching_history(monkeypatch, tmp_path):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(autopilot, "AUTOMATION", tmp_path)
+    monkeypatch.setattr(autopilot, "OUT", tmp_path / "out")
+    s = autopilot.run()
+    assert s["status"] == "failed" and "GEMINI_API_KEY" in s["error"]
+    assert not (tmp_path / "history.json").exists()

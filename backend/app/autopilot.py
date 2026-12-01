@@ -263,6 +263,9 @@ def run(topic: str | None = None) -> dict:
     history = load_history()
     try:
         cfg = load_config()
+        if not os.environ.get("GEMINI_API_KEY"):
+            # stop before picking a topic so an unconfigured run does not mark topics as failed
+            raise RuntimeError("GEMINI_API_KEY is not set (add it as a GitHub repository secret)")
         summary["step"] = "topic"
         if topic:
             summary["topicSource"] = "manual"
