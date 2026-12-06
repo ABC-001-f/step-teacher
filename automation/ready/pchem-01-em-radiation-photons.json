@@ -1,0 +1,812 @@
+{
+ "title": "Electromagnetic Radiation: Wavelength, Frequency and Photon Energy",
+ "topic": "Electromagnetic radiation: wavelength, frequency and photon energy calculations",
+ "description": "Wavelength, frequency and the speed of light, the electromagnetic spectrum, photons and Planck's equation E = h nu, with three fully worked calculations including energy per mole.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Light as a wave",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 78,
+     "narration": "Welcome! Light, radio waves and X-rays are all electromagnetic radiation. Today we learn to calculate wavelength, frequency and the energy of light.",
+     "content": "Electromagnetic Radiation and Photons"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "wave",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "size": {
+      "width": 1000,
+      "height": 360
+     },
+     "xRange": [
+      0,
+      13
+     ],
+     "yRange": [
+      -2,
+      2
+     ],
+     "grid": false,
+     "showTicks": false,
+     "xLabel": "distance",
+     "yLabel": null,
+     "functions": [
+      {
+       "expr": "sin(x)",
+       "color": "yellow",
+       "domain": [
+        0,
+        12.6
+       ]
+      }
+     ],
+     "series": [
+      {
+       "points": [
+        [
+         1.571,
+         1.4
+        ],
+        [
+         7.854,
+         1.4
+        ]
+       ],
+       "color": "cyan",
+       "label": "wavelength",
+       "showPoints": true
+      }
+     ],
+     "narration": "Electromagnetic radiation travels as a wave. The distance from one peak to the next is called the wavelength."
+    },
+    {
+     "id": "w1",
+     "type": "equation",
+     "position": {
+      "x": 1230,
+      "y": 250
+     },
+     "parts": [
+      {
+       "latex": "\\lambda",
+       "color": "cyan"
+      },
+      {
+       "latex": "\\text{ = wavelength}"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "We write it with the Greek letter lambda, and measure it in metres, or nanometres for light."
+    },
+    {
+     "id": "w2",
+     "type": "equation",
+     "position": {
+      "x": 1230,
+      "y": 350
+     },
+     "parts": [
+      {
+       "latex": "\\nu",
+       "color": "orange"
+      },
+      {
+       "latex": "\\text{ = frequency}"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "The frequency, written with the Greek letter nu, which looks like a v, is how many waves pass a point every second."
+    },
+    {
+     "id": "w3",
+     "type": "equation",
+     "position": {
+      "x": 1230,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "\\text{units: Hz} = \\text{s}^{-1}"
+      }
+     ],
+     "fontSize": 50,
+     "narration": "Its unit is the hertz, which means per second."
+    },
+    {
+     "id": "c1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 660
+     },
+     "parts": [
+      {
+       "latex": "c = \\lambda\\,\\nu",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 84,
+     "narration": "All electromagnetic waves travel at the speed of light, c. And the speed equals wavelength times frequency."
+    },
+    {
+     "id": "c2",
+     "type": "equation",
+     "position": {
+      "x": 700,
+      "y": 680
+     },
+     "parts": [
+      {
+       "latex": "c = 3.00 \\times 10^{8}\\ \\text{m s}^{-1}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "The speed of light is three point oh oh times ten to the eight metres per second."
+    },
+    {
+     "id": "c3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "color": "purple",
+     "fontSize": 50,
+     "narration": "Since c is fixed, a long wavelength means a low frequency, and a short wavelength means a high frequency.",
+     "content": "long wavelength  <->  low frequency  (they are opposites)"
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "The electromagnetic spectrum",
+   "events": [
+    {
+     "id": "sp",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Here is the whole electromagnetic spectrum, in order.",
+     "content": "The electromagnetic spectrum"
+    },
+    {
+     "id": "o1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 230
+     },
+     "fontSize": 50,
+     "narration": "Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays.",
+     "content": "radio   microwave   infrared   VISIBLE   ultraviolet   X-ray   gamma"
+    },
+    {
+     "id": "o1h",
+     "type": "highlight",
+     "target": "o1",
+     "color": "yellow"
+    },
+    {
+     "id": "o2",
+     "type": "arrow",
+     "from": {
+      "x": 160,
+      "y": 360
+     },
+     "to": {
+      "x": 1700,
+      "y": 360
+     },
+     "color": "cyan",
+     "narration": "Going from left to right,"
+    },
+    {
+     "id": "o3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 390
+     },
+     "color": "cyan",
+     "fontSize": 48,
+     "sync": "with",
+     "narration": "the wavelength gets shorter,",
+     "content": "wavelength gets SHORTER"
+    },
+    {
+     "id": "o4",
+     "type": "arrow",
+     "from": {
+      "x": 160,
+      "y": 500
+     },
+     "to": {
+      "x": 1700,
+      "y": 500
+     },
+     "color": "orange"
+    },
+    {
+     "id": "o5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "color": "orange",
+     "fontSize": 48,
+     "sync": "with",
+     "narration": "and the frequency and energy get higher. That's why ultraviolet and X-rays can damage our cells, but radio waves cannot.",
+     "content": "frequency and energy get HIGHER"
+    },
+    {
+     "id": "v1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "parts": [
+      {
+       "latex": "\\text{Visible light: } 400\\ \\text{nm (violet)} \\;\\text{ to }\\; 700\\ \\text{nm (red)}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Visible light is a tiny part of the spectrum, from about four hundred nanometres, violet, to seven hundred nanometres, red."
+    },
+    {
+     "id": "v2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "parts": [
+      {
+       "latex": "1\\ \\text{nm} = 10^{-9}\\ \\text{m}",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Remember, one nanometre is ten to the minus nine metres. You will need this in every calculation."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Frequency of red light",
+   "events": [
+    {
+     "id": "e1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Example one. Red light has a wavelength of six hundred and fifty nanometres. What is its frequency?",
+     "content": "Example 1: frequency of red light"
+    },
+    {
+     "id": "e1a",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "\\lambda = 650\\ \\text{nm} = 650 \\times 10^{-9}\\ \\text{m}"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "First, convert to metres: six hundred and fifty times ten to the minus nine metres."
+    },
+    {
+     "id": "e1b",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "c = \\lambda\\nu \\;\\Rightarrow\\; \\nu = \\frac{c}{\\lambda}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Rearrange c equals lambda nu: nu equals c over lambda."
+    },
+    {
+     "id": "e1c",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 480
+     },
+     "parts": [
+      {
+       "latex": "\\nu = \\frac{3.00 \\times 10^{8}}{650 \\times 10^{-9}}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Put in the numbers: three point oh oh times ten to the eight, over six hundred and fifty times ten to the minus nine."
+    },
+    {
+     "id": "e1d",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "parts": [
+      {
+       "latex": "\\nu = "
+      },
+      {
+       "latex": "4.62 \\times 10^{14}\\ \\text{Hz}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "That gives four point six two times ten to the fourteen hertz. Four hundred and sixty-two trillion waves every second!"
+    },
+    {
+     "id": "e1dc",
+     "type": "circle",
+     "color": "green",
+     "target": "e1d#1"
+    },
+    {
+     "id": "e1n",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 500
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "content": "calculator tip: type"
+    },
+    {
+     "id": "e1n2",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 560
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "Calculator tip: use the E or EXP button for powers of ten: three point oh oh E eight, divided by six five oh E minus nine.",
+     "content": "3.00E8 / 650E-9"
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Photons and E = h nu",
+   "events": [
+    {
+     "id": "ph",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now the key idea of modern chemistry. Light is not only a wave. It also comes in tiny packets of energy, called photons.",
+     "content": "Light comes in packets: photons"
+    },
+    {
+     "id": "p1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "parts": [
+      {
+       "latex": "E = h\\,\\nu",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 88,
+     "narration": "The energy of one photon is E equals h nu."
+    },
+    {
+     "id": "p2",
+     "type": "equation",
+     "position": {
+      "x": 760,
+      "y": 240
+     },
+     "parts": [
+      {
+       "latex": "h = 6.626 \\times 10^{-34}\\ \\text{J s}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "h is Planck's constant, six point six two six times ten to the minus thirty-four joule seconds."
+    },
+    {
+     "id": "p3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "fontSize": 54,
+     "narration": "So a higher frequency means more energy in each photon.",
+     "content": "Higher frequency -> more energy per photon."
+    },
+    {
+     "id": "p4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 510
+     },
+     "fontSize": 54,
+     "narration": "We can combine this with c equals lambda nu.",
+     "content": "Combine with c = (lambda)(nu):"
+    },
+    {
+     "id": "p5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "parts": [
+      {
+       "latex": "\\nu = \\frac{c}{\\lambda} \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "E = \\frac{h\\,c}{\\lambda}",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Since nu equals c over lambda, E equals h c over lambda. This version uses the wavelength directly."
+    },
+    {
+     "id": "p5c",
+     "type": "circle",
+     "color": "orange",
+     "target": "p5#1"
+    },
+    {
+     "id": "p6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "color": "purple",
+     "fontSize": 50,
+     "narration": "Shorter wavelength, more energy. That's why ultraviolet light can burn your skin, but red light can't.",
+     "content": "Shorter wavelength -> more energy (that's why UV burns!)"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Energy of a photon",
+   "events": [
+    {
+     "id": "e2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Example two. What is the energy of one photon of our six hundred and fifty nanometre red light? And of a whole mole of photons?",
+     "content": "Example 2: energy of a red photon"
+    },
+    {
+     "id": "e2a",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "E = \\frac{hc}{\\lambda} = \\frac{(6.626 \\times 10^{-34})(3.00 \\times 10^{8})}{650 \\times 10^{-9}}"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "E equals h c over lambda: six point six two six times ten to the minus thirty-four, times three point oh oh times ten to the eight, over six fifty times ten to the minus nine."
+    },
+    {
+     "id": "e2b",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 390
+     },
+     "parts": [
+      {
+       "latex": "E = "
+      },
+      {
+       "latex": "3.06 \\times 10^{-19}\\ \\text{J}",
+       "color": "green"
+      },
+      {
+       "latex": "\\ \\text{ per photon}"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "That's three point oh six times ten to the minus nineteen joules, for one photon. A tiny amount."
+    },
+    {
+     "id": "e2c",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "fontSize": 52,
+     "narration": "Chemists like to work per mole. A mole of photons is Avogadro's number of photons, so we multiply.",
+     "content": "Per mole of photons: multiply by Avogadro's number."
+    },
+    {
+     "id": "e2d",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "(3.06 \\times 10^{-19})(6.022 \\times 10^{23}) = 1.84 \\times 10^{5}\\ \\text{J mol}^{-1}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Three point oh six times ten to the minus nineteen, times six point oh two two times ten to the twenty-three, gives one point eight four times ten to the five joules per mole."
+    },
+    {
+     "id": "e2e",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 780
+     },
+     "parts": [
+      {
+       "latex": "= "
+      },
+      {
+       "latex": "184\\ \\text{kJ mol}^{-1}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 70,
+     "narration": "That's one hundred and eighty-four kilojoules per mole, which is similar to the energy of some chemical bonds. That's why light can drive chemical reactions, like photosynthesis."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Working backwards",
+   "events": [
+    {
+     "id": "e3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Example three works backwards. A photon has an energy of four point oh oh times ten to the minus nineteen joules. What is its wavelength, and what colour is it?",
+     "content": "Example 3: working backwards"
+    },
+    {
+     "id": "e3a",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "E = \\frac{hc}{\\lambda} \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "\\lambda = \\frac{hc}{E}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "Rearrange: lambda equals h c over E."
+    },
+    {
+     "id": "e3b",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "parts": [
+      {
+       "latex": "\\lambda = \\frac{(6.626 \\times 10^{-34})(3.00 \\times 10^{8})}{4.00 \\times 10^{-19}}"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Put in the numbers. The top is the same as before, and the bottom is four point oh oh times ten to the minus nineteen."
+    },
+    {
+     "id": "e3c",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "\\lambda = 4.97 \\times 10^{-7}\\ \\text{m} = "
+      },
+      {
+       "latex": "497\\ \\text{nm}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "We get four point nine seven times ten to the minus seven metres. Divide by ten to the minus nine to get nanometres: four hundred and ninety-seven nanometres."
+    },
+    {
+     "id": "e3cc",
+     "type": "circle",
+     "color": "green",
+     "target": "e3c#1"
+    },
+    {
+     "id": "e3d",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "color": "cyan",
+     "fontSize": 52,
+     "narration": "Four ninety-seven nanometres is inside the visible range, in the blue-green part of the spectrum.",
+     "content": "497 nm is between 400 and 700 nm: visible, blue-green light."
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "su1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "parts": [
+      {
+       "latex": "c = \\lambda\\nu \\qquad E = h\\nu \\qquad E = \\frac{hc}{\\lambda}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Three equations: c equals lambda nu, E equals h nu, and E equals h c over lambda."
+    },
+    {
+     "id": "su2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "fontSize": 52,
+     "narration": "Always convert nanometres to metres first.",
+     "content": "Always convert nm to m first (x 10^-9)."
+    },
+    {
+     "id": "su3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 430
+     },
+     "fontSize": 52,
+     "narration": "For energy per mole, multiply by Avogadro's number.",
+     "content": "Per mole: multiply the photon energy by 6.022 x 10^23."
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: an X-ray has } \\lambda = 0.10\\ \\text{nm. Find } \\nu.",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Your turn: an X-ray has a wavelength of zero point one zero nanometres. Find its frequency. Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "ans1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 690
+     },
+     "parts": [
+      {
+       "latex": "\\nu = \\frac{3.00 \\times 10^{8}}{0.10 \\times 10^{-9}} = "
+      },
+      {
+       "latex": "3.0 \\times 10^{18}\\ \\text{Hz}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "nu equals three point oh oh times ten to the eight, over zero point one zero times ten to the minus nine, which is three point oh times ten to the eighteen hertz. Much higher than visible light! Next time: the hydrogen spectrum and the Rydberg equation."
+    },
+    {
+     "id": "ans1c",
+     "type": "circle",
+     "color": "green",
+     "target": "ans1#1"
+    }
+   ]
+  }
+ ]
+}

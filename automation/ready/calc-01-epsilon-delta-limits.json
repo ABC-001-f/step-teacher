@@ -1,0 +1,1075 @@
+{
+ "title": "Epsilon-Delta Definition of a Limit (with Proofs)",
+ "topic": "Epsilon-delta definition of a limit with worked proofs",
+ "description": "The epsilon-delta definition of a limit explained as a game, with a graph, the formal definition symbol by symbol, and two fully worked proofs (a line and x squared).",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "What a limit means",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 74,
+     "narration": "Welcome! Today we make the idea of a limit completely precise, using epsilon and delta. We'll go slowly and use a game to understand it.",
+     "content": "The Epsilon-Delta Definition of a Limit"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "l0",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "parts": [
+      {
+       "latex": "\\lim_{x \\to 2} (3x + 1) = 7",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "You've seen limits like this: the limit as x approaches two of three x plus one is seven."
+    },
+    {
+     "id": "l1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 54,
+     "narration": "It means: when x gets close to two, f of x gets close to seven.",
+     "content": "Meaning: when x gets close to 2, f(x) gets close to 7."
+    },
+    {
+     "id": "tx",
+     "type": "write",
+     "position": {
+      "x": 300,
+      "y": 500
+     },
+     "color": "blue",
+     "fontSize": 56,
+     "narration": "Look at some values.",
+     "content": "x"
+    },
+    {
+     "id": "tf",
+     "type": "write",
+     "position": {
+      "x": 700,
+      "y": 500
+     },
+     "color": "green",
+     "fontSize": 56,
+     "sync": "with",
+     "content": "f(x) = 3x + 1"
+    },
+    {
+     "id": "tl",
+     "type": "line",
+     "from": {
+      "x": 200,
+      "y": 580
+     },
+     "to": {
+      "x": 1200,
+      "y": 580
+     },
+     "color": "gray"
+    },
+    {
+     "id": "tx0",
+     "type": "write",
+     "position": {
+      "x": 300,
+      "y": 600
+     },
+     "fontSize": 52,
+     "narration": "One point nine gives six point seven. One point nine nine gives six point nine seven. Two point oh one gives seven point oh three.",
+     "content": "1.9"
+    },
+    {
+     "id": "tf0",
+     "type": "write",
+     "position": {
+      "x": 760,
+      "y": 600
+     },
+     "fontSize": 52,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1,
+     "content": "6.7"
+    },
+    {
+     "id": "tx1",
+     "type": "write",
+     "position": {
+      "x": 300,
+      "y": 680
+     },
+     "fontSize": 52,
+     "sync": "after",
+     "gap": 0.2,
+     "content": "1.99"
+    },
+    {
+     "id": "tf1",
+     "type": "write",
+     "position": {
+      "x": 760,
+      "y": 680
+     },
+     "fontSize": 52,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1,
+     "content": "6.97"
+    },
+    {
+     "id": "tx2",
+     "type": "write",
+     "position": {
+      "x": 300,
+      "y": 760
+     },
+     "fontSize": 52,
+     "sync": "after",
+     "gap": 0.2,
+     "content": "2.01"
+    },
+    {
+     "id": "tf2",
+     "type": "write",
+     "position": {
+      "x": 760,
+      "y": 760
+     },
+     "fontSize": 52,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1,
+     "content": "7.03"
+    },
+    {
+     "id": "tx3",
+     "type": "write",
+     "position": {
+      "x": 300,
+      "y": 840
+     },
+     "fontSize": 52,
+     "sync": "after",
+     "gap": 0.2,
+     "content": "2.001"
+    },
+    {
+     "id": "tf3",
+     "type": "write",
+     "position": {
+      "x": 760,
+      "y": 840
+     },
+     "fontSize": 52,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1,
+     "content": "7.003"
+    },
+    {
+     "id": "close1",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 640
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "But how close"
+    },
+    {
+     "id": "close2",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 710
+     },
+     "color": "red",
+     "fontSize": 52,
+     "narration": "The closer x gets to two, the closer f of x gets to seven. But what exactly does close mean? Close is not a precise word. Mathematicians fixed that with epsilon and delta.",
+     "content": "is \"close\"?"
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "The epsilon-delta game",
+   "events": [
+    {
+     "id": "g",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Think of it as a game between you and a challenger.",
+     "content": "The epsilon-delta game"
+    },
+    {
+     "id": "g1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 195
+     },
+     "parts": [
+      {
+       "latex": "\\text{Challenger: }",
+       "color": "red"
+      },
+      {
+       "latex": "\\text{``Get } f(x) \\text{ within }"
+      },
+      {
+       "latex": "\\varepsilon",
+       "color": "orange"
+      },
+      {
+       "latex": "\\text{ of 7.''}"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "The challenger picks a small positive number called epsilon, the Greek letter e. They say: get f of x within epsilon of seven."
+    },
+    {
+     "id": "g2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 285
+     },
+     "parts": [
+      {
+       "latex": "\\text{You: }",
+       "color": "green"
+      },
+      {
+       "latex": "\\text{``Keep } x \\text{ within }"
+      },
+      {
+       "latex": "\\delta",
+       "color": "cyan"
+      },
+      {
+       "latex": "\\text{ of 2, and it works.''}"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "You must answer with a positive number called delta, the Greek letter d: keep x within delta of two, and I promise f of x will be within epsilon of seven."
+    },
+    {
+     "id": "g3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "color": "yellow",
+     "fontSize": 52,
+     "narration": "If you can always answer, no matter how small epsilon is, then the limit really is seven.",
+     "content": "If you can ALWAYS answer, the limit is 7."
+    },
+    {
+     "id": "gr",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "size": {
+      "width": 900,
+      "height": 480
+     },
+     "xRange": [
+      0,
+      4
+     ],
+     "yRange": [
+      0,
+      13
+     ],
+     "gridStep": 1,
+     "functions": [
+      {
+       "expr": "3*x + 1",
+       "color": "yellow",
+       "label": "y = 3x + 1"
+      }
+     ],
+     "shade": [
+      {
+       "expr": "7.9",
+       "expr2": "6.1",
+       "from": 0,
+       "to": 4,
+       "color": "orange",
+       "alpha": 0.25
+      },
+      {
+       "expr": "13",
+       "expr2": "0",
+       "from": 1.7,
+       "to": 2.3,
+       "color": "cyan",
+       "alpha": 0.2
+      }
+     ],
+     "points": [
+      {
+       "x": 2,
+       "y": 7,
+       "label": "(2, 7)",
+       "color": "green"
+      }
+     ],
+     "narration": "Here's the picture. The orange band is everything within epsilon of seven. Here epsilon is zero point nine. The blue band is x within delta of two, with delta equal to zero point three."
+    },
+    {
+     "id": "gn1",
+     "type": "equation",
+     "position": {
+      "x": 1150,
+      "y": 555
+     },
+     "parts": [
+      {
+       "latex": "\\varepsilon = 0.9",
+       "color": "orange"
+      },
+      {
+       "latex": "\\text{: orange band}"
+      }
+     ],
+     "fontSize": 50
+    },
+    {
+     "id": "gn2",
+     "type": "equation",
+     "position": {
+      "x": 1150,
+      "y": 635
+     },
+     "parts": [
+      {
+       "latex": "\\delta = 0.3",
+       "color": "cyan"
+      },
+      {
+       "latex": "\\text{: blue band}"
+      }
+     ],
+     "fontSize": 50
+    },
+    {
+     "id": "gn3",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 760
+     },
+     "color": "green",
+     "fontSize": 48,
+     "content": "Inside the blue band,"
+    },
+    {
+     "id": "gn4",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 830
+     },
+     "color": "green",
+     "fontSize": 48,
+     "narration": "Every x inside the blue band gives a point on the line inside the orange band. So delta equals zero point three wins against epsilon equals zero point nine.",
+     "content": "the graph stays orange!"
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "The formal definition",
+   "events": [
+    {
+     "id": "d",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now let's write the game as a formal definition.",
+     "content": "The formal definition"
+    },
+    {
+     "id": "d1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "\\lim_{x \\to a} f(x) = L",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The limit of f of x as x approaches a equals L means:"
+    },
+    {
+     "id": "d2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 350
+     },
+     "parts": [
+      {
+       "latex": "\\forall \\varepsilon > 0 \\;\\; \\exists \\delta > 0 :"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "for every epsilon greater than zero, there exists a delta greater than zero, such that"
+    },
+    {
+     "id": "d3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "parts": [
+      {
+       "latex": "0 < |x - a| < \\delta \\;\\Longrightarrow\\; |f(x) - L| < \\varepsilon"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "whenever the distance between x and a is less than delta, but not zero, the distance between f of x and L is less than epsilon."
+    },
+    {
+     "id": "k1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "parts": [
+      {
+       "latex": "\\forall",
+       "color": "purple"
+      },
+      {
+       "latex": "\\text{ = for every}"
+      }
+     ],
+     "fontSize": 52,
+     "narration": "The upside-down A means for every, or for all."
+    },
+    {
+     "id": "k2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "parts": [
+      {
+       "latex": "\\exists",
+       "color": "purple"
+      },
+      {
+       "latex": "\\text{ = there exists}"
+      }
+     ],
+     "fontSize": 52,
+     "narration": "The backwards E means there exists."
+    },
+    {
+     "id": "k3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 780
+     },
+     "parts": [
+      {
+       "latex": "|x - a|",
+       "color": "purple"
+      },
+      {
+       "latex": "\\text{ = the distance between } x \\text{ and } a"
+      }
+     ],
+     "fontSize": 52,
+     "narration": "And the absolute value of x minus a is simply the distance between x and a on the number line."
+    },
+    {
+     "id": "k4",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 640
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "content": "0 < |x - a| means"
+    },
+    {
+     "id": "k5",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 700
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "content": "x is near a, but x is"
+    },
+    {
+     "id": "k6",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 760
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "The zero less than part means x is close to a but not equal to a. A limit never cares about what happens exactly at a.",
+     "content": "not exactly a"
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Finding delta",
+   "events": [
+    {
+     "id": "f",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's prove that the limit of three x plus one, as x goes to two, is seven. First, rough work to find delta.",
+     "content": "Example 1: finding delta"
+    },
+    {
+     "id": "f0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "fontSize": 54,
+     "narration": "We want",
+     "content": "We want:"
+    },
+    {
+     "id": "f1",
+     "type": "equation",
+     "position": {
+      "x": 460,
+      "y": 185
+     },
+     "parts": [
+      {
+       "latex": "|(3x + 1) - 7| < \\varepsilon"
+      }
+     ],
+     "fontSize": 60,
+     "sync": "after",
+     "narration": "the distance between three x plus one and seven to be less than epsilon."
+    },
+    {
+     "id": "f2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "parts": [
+      {
+       "latex": "|3x - 6| < \\varepsilon"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Simplify inside: three x plus one minus seven is three x minus six."
+    },
+    {
+     "id": "f3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 420
+     },
+     "parts": [
+      {
+       "latex": "3\\,|x - 2| < \\varepsilon"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Take out the common factor three. Now we can see x minus two, which is exactly the distance we control!"
+    },
+    {
+     "id": "f4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "parts": [
+      {
+       "latex": "|x - 2| < \\frac{\\varepsilon}{3}",
+       "color": "cyan"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Divide both sides by three: the distance from x to two must be less than epsilon over three."
+    },
+    {
+     "id": "f5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 690
+     },
+     "parts": [
+      {
+       "latex": "\\text{So choose } \\delta = \\frac{\\varepsilon}{3}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "So we should choose delta equal to epsilon over three."
+    },
+    {
+     "id": "f5c",
+     "type": "circle",
+     "color": "green",
+     "target": "f5"
+    },
+    {
+     "id": "fn",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 420
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "content": "rough work goes"
+    },
+    {
+     "id": "fn2",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 480
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "content": "BACKWARDS from"
+    },
+    {
+     "id": "fn3",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 540
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "Notice that this rough work goes backwards, from what we want to what we need. The real proof goes forwards.",
+     "content": "what we want"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Writing the proof",
+   "events": [
+    {
+     "id": "p",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now we write the proof properly, going forwards.",
+     "content": "Example 1: the written proof"
+    },
+    {
+     "id": "p1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 195
+     },
+     "parts": [
+      {
+       "latex": "\\text{Let }"
+      },
+      {
+       "latex": "\\varepsilon > 0",
+       "color": "orange"
+      },
+      {
+       "latex": "\\text{ be any positive number.}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Let epsilon be any positive number. We don't choose it; the challenger does."
+    },
+    {
+     "id": "p2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 295
+     },
+     "parts": [
+      {
+       "latex": "\\text{Choose }"
+      },
+      {
+       "latex": "\\delta = \\varepsilon / 3",
+       "color": "cyan"
+      },
+      {
+       "latex": "\\text{.  (This is positive.)}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Choose delta equals epsilon over three. Since epsilon is positive, delta is positive too."
+    },
+    {
+     "id": "p3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 395
+     },
+     "parts": [
+      {
+       "latex": "\\text{Suppose } 0 < |x - 2| < \\delta \\text{. Then:}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Now suppose x is within delta of two. Then:"
+    },
+    {
+     "id": "p4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "parts": [
+      {
+       "latex": "|(3x+1) - 7| = 3\\,|x - 2|"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "the distance from f of x to seven is three times the distance from x to two,"
+    },
+    {
+     "id": "p5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "< 3\\,\\delta = 3 \\cdot \\frac{\\varepsilon}{3} = \\varepsilon",
+       "color": "green"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "which is less than three times delta, which is three times epsilon over three, which is exactly epsilon."
+    },
+    {
+     "id": "p6",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 795
+     },
+     "parts": [
+      {
+       "latex": "\\text{So } |f(x) - 7| < \\varepsilon \\text{, and the limit is 7.} \\quad \\blacksquare",
+       "color": "green"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "So f of x is within epsilon of seven, for every epsilon. The limit is seven. And this little square means: end of proof."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "A curve: x squared",
+   "events": [
+    {
+     "id": "n",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Lines are easy. Let's try a curve: prove that the limit of x squared as x goes to three is nine.",
+     "content": "Example 2: a curve"
+    },
+    {
+     "id": "n1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "|x^2 - 9| = |x - 3|\\,|x + 3|"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Rough work: x squared minus nine factorises as x minus three times x plus three."
+    },
+    {
+     "id": "n2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "fontSize": 52,
+     "narration": "The x minus three part is small, we control it. But x plus three could be large. Let's tame it.",
+     "content": "|x - 3| is small, but |x + 3| could be big. Tame it:"
+    },
+    {
+     "id": "n3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 395
+     },
+     "parts": [
+      {
+       "latex": "\\text{Insist }"
+      },
+      {
+       "latex": "\\delta \\le 1",
+       "color": "cyan"
+      },
+      {
+       "latex": "\\text{: then } 2 < x < 4 \\text{, so } |x + 3| < 7."
+      }
+     ],
+     "fontSize": 56,
+     "narration": "Insist that delta is at most one. Then x is between two and four, so x plus three is less than seven."
+    },
+    {
+     "id": "n4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 510
+     },
+     "parts": [
+      {
+       "latex": "|x^2 - 9| < 7\\,|x - 3|"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "So x squared minus nine is less than seven times the distance from x to three."
+    },
+    {
+     "id": "n5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 630
+     },
+     "parts": [
+      {
+       "latex": "\\text{Choose } \\delta = \\min\\!\\left(1, \\frac{\\varepsilon}{7}\\right)",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "To make that less than epsilon, we need the distance less than epsilon over seven. So choose delta equal to the smaller of one and epsilon over seven."
+    },
+    {
+     "id": "n5c",
+     "type": "circle",
+     "color": "green",
+     "target": "n5"
+    },
+    {
+     "id": "n6",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "parts": [
+      {
+       "latex": "0<|x-3|<\\delta \\;\\Rightarrow\\; |x^2 - 9| < 7\\delta \\le 7 \\cdot \\tfrac{\\varepsilon}{7} = \\varepsilon \\;\\; \\blacksquare"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "Then, whenever x is within delta of three, x squared minus nine is less than seven delta, which is at most epsilon. Proof complete."
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 185
+     },
+     "parts": [
+      {
+       "latex": "\\text{1. Challenger picks } \\varepsilon > 0 \\text{ (how close } f(x) \\text{ must be to } L\\text{).}"
+      }
+     ],
+     "fontSize": 52,
+     "narration": "One: the challenger picks epsilon, how close f of x must be to L."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 280
+     },
+     "fontSize": 50,
+     "narration": "Two: in rough work, turn the distance from f of x to L into something times the distance from x to a.",
+     "content": "2. Rough work: turn |f(x) - L| into (something) x |x - a|."
+    },
+    {
+     "id": "u3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 365
+     },
+     "parts": [
+      {
+       "latex": "\\text{3. Choose } \\delta \\text{ from that, then write the proof forwards.}"
+      }
+     ],
+     "fontSize": 52,
+     "narration": "Three: choose delta from that, then write the proof forwards."
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 500
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: prove } \\lim_{x \\to 1} (5x - 2) = 3",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Your turn: prove that the limit of five x minus two, as x goes to one, is three. What delta should you choose? Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "a1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "parts": [
+      {
+       "latex": "|(5x - 2) - 3| = |5x - 5| = 5\\,|x - 1|"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Rough work: five x minus two minus three is five x minus five, which is five times the distance from x to one."
+    },
+    {
+     "id": "a2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 780
+     },
+     "parts": [
+      {
+       "latex": "\\text{Choose } \\delta = \\frac{\\varepsilon}{5}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So choose delta equals epsilon over five. Then five times the distance is less than five delta, which is epsilon. Next time: proving continuity with epsilon and delta."
+    },
+    {
+     "id": "a2c",
+     "type": "circle",
+     "color": "green",
+     "target": "a2"
+    }
+   ]
+  }
+ ]
+}

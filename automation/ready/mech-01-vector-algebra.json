@@ -1,0 +1,866 @@
+{
+ "title": "Vector Algebra for Mechanics: Dot Product, Cross Product and Unit Vectors",
+ "topic": "Vector algebra for mechanics: dot product, cross product and unit vectors",
+ "description": "Components, magnitude and unit vectors, adding vectors, the dot product and the angle between vectors, and the cross product by determinant, with checks.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Vectors and components",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 76,
+     "narration": "Welcome! Mechanics is full of vectors: forces, velocities, displacements. Today we learn the vector tools every physics and engineering student needs.",
+     "content": "Vector Algebra: Dot and Cross Products"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "v0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "fontSize": 52,
+     "narration": "A vector has a size and a direction, like a force or a velocity.",
+     "segments": [
+      {
+       "text": "vector",
+       "color": "purple"
+      },
+      {
+       "text": " = size AND direction (force, velocity)"
+      }
+     ]
+    },
+    {
+     "id": "v1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 52,
+     "narration": "A scalar has only a size, like mass, time or energy.",
+     "segments": [
+      {
+       "text": "scalar",
+       "color": "purple"
+      },
+      {
+       "text": " = size only (mass, time, energy)"
+      }
+     ]
+    },
+    {
+     "id": "gr",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 1080,
+      "y": 360
+     },
+     "size": {
+      "width": 640,
+      "height": 560
+     },
+     "xRange": [
+      -1,
+      5
+     ],
+     "yRange": [
+      -1,
+      5
+     ],
+     "gridStep": 1,
+     "series": [
+      {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         4
+        ]
+       ],
+       "color": "yellow",
+       "label": "a",
+       "showPoints": false,
+       "strokeWidth": 6
+      },
+      {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ],
+       "color": "blue",
+       "dashed": true,
+       "showPoints": false
+      },
+      {
+       "points": [
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         4
+        ]
+       ],
+       "color": "green",
+       "dashed": true,
+       "showPoints": false
+      }
+     ],
+     "points": [
+      {
+       "x": 3,
+       "y": 4,
+       "label": "(3, 4)",
+       "color": "yellow"
+      }
+     ],
+     "narration": "Here is a vector a, going 3 units right and 4 units up."
+    },
+    {
+     "id": "c1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 420
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{a} = "
+      },
+      {
+       "latex": "3\\mathbf{i}",
+       "color": "blue"
+      },
+      {
+       "latex": " + "
+      },
+      {
+       "latex": "4\\mathbf{j}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "We write it as three i plus four j. Three steps along x, four steps along y. These are its components."
+    },
+    {
+     "id": "c1n",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 540
+     },
+     "color": "blue",
+     "fontSize": 44,
+     "narration": "You might also see it written in angle brackets, or as a column. Same vector.",
+     "content": "(also written <3, 4> or as a column)"
+    },
+    {
+     "id": "m1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "|\\mathbf{a}| = \\sqrt{3^2 + 4^2} = \\sqrt{25} = "
+      },
+      {
+       "latex": "5",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Its size, called the magnitude, comes from Pythagoras: the square root of three squared plus four squared, which is the root of twenty-five, which is five."
+    },
+    {
+     "id": "m1n",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "color": "purple",
+     "fontSize": 48,
+     "narration": "The magnitude is just the length of the arrow.",
+     "content": "magnitude = length of the arrow"
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Unit vectors",
+   "events": [
+    {
+     "id": "u",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Next, unit vectors.",
+     "content": "Unit vectors"
+    },
+    {
+     "id": "u0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 56,
+     "narration": "A unit vector is a vector whose length is exactly one. It only tells us a direction.",
+     "segments": [
+      {
+       "text": "unit vector",
+       "color": "purple"
+      },
+      {
+       "text": " = a vector of length 1"
+      }
+     ]
+    },
+    {
+     "id": "u1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 320
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{i},\\ \\mathbf{j},\\ \\mathbf{k}",
+       "color": "yellow"
+      },
+      {
+       "latex": "\\ \\text{ point along the } x,\\ y,\\ z \\text{ axes}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "i, j and k are the unit vectors along the x, y and z axes."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 440
+     },
+     "fontSize": 54,
+     "narration": "To get a unit vector in the direction of any vector, divide the vector by its own length.",
+     "content": "To get the unit vector of a: divide by its length."
+    },
+    {
+     "id": "u3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "\\hat{\\mathbf{a}} = \\frac{\\mathbf{a}}{|\\mathbf{a}|} = \\frac{3\\mathbf{i} + 4\\mathbf{j}}{5} = "
+      },
+      {
+       "latex": "0.6\\,\\mathbf{i} + 0.8\\,\\mathbf{j}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "For our vector a, that's three i plus four j, divided by five: zero point six i plus zero point eight j. We call it a hat."
+    },
+    {
+     "id": "u4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "parts": [
+      {
+       "latex": "\\text{Check: } \\sqrt{0.6^2 + 0.8^2} = \\sqrt{0.36 + 0.64} = 1 \\;\\checkmark",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 56,
+     "narration": "Check: zero point six squared plus zero point eight squared is zero point three six plus zero point six four, which is one. Its length is one."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Adding vectors in 3D",
+   "events": [
+    {
+     "id": "a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now let's use two vectors in three dimensions. We'll use them for the rest of the lesson.",
+     "content": "Two vectors in 3D"
+    },
+    {
+     "id": "a1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j} - \\mathbf{k}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "a equals two i plus three j minus k."
+    },
+    {
+     "id": "a2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{b} = \\mathbf{i} - 2\\mathbf{j} + 4\\mathbf{k}",
+       "color": "cyan"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "b equals i minus two j plus four k."
+    },
+    {
+     "id": "a3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "fontSize": 54,
+     "narration": "To add vectors, add the matching components.",
+     "content": "Adding: add matching components."
+    },
+    {
+     "id": "a4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 580
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{a} + \\mathbf{b} = (2+1)\\mathbf{i} + (3-2)\\mathbf{j} + (-1+4)\\mathbf{k}"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "i parts: two plus one. j parts: three minus two. k parts: minus one plus four."
+    },
+    {
+     "id": "a5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "parts": [
+      {
+       "latex": "= "
+      },
+      {
+       "latex": "3\\mathbf{i} + \\mathbf{j} + 3\\mathbf{k}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So a plus b is three i plus j plus three k."
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "The dot product",
+   "events": [
+    {
+     "id": "d",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now the first big tool: the dot product. It multiplies two vectors and gives a single number, a scalar.",
+     "content": "The dot product"
+    },
+    {
+     "id": "d1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{a} \\cdot \\mathbf{b} = a_1 b_1 + a_2 b_2 + a_3 b_3",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "To find a dot b, multiply matching components, then add them up."
+    },
+    {
+     "id": "d2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "= (2)(1) + (3)(-2) + (-1)(4)"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Two times one, plus three times minus two, plus minus one times four."
+    },
+    {
+     "id": "d3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "= 2 - 6 - 4 = "
+      },
+      {
+       "latex": "-8",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "That's two minus six minus four, which is minus eight. Just a number, no direction."
+    },
+    {
+     "id": "d4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}|\\,|\\mathbf{b}| \\cos\\theta",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "There's also a geometric meaning: a dot b equals the length of a, times the length of b, times the cosine of the angle between them."
+    },
+    {
+     "id": "d5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "In physics, work done is the dot product of force and displacement.",
+     "content": "Physics: work done  W = F . d"
+    },
+    {
+     "id": "d6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "color": "orange",
+     "fontSize": 52,
+     "narration": "And if a dot b is zero, the cosine is zero, so the angle is ninety degrees: the vectors are perpendicular.",
+     "content": "a . b = 0  means a and b are perpendicular"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Angle between vectors",
+   "events": [
+    {
+     "id": "g",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's use the dot product to find the angle between a and b.",
+     "content": "The angle between a and b"
+    },
+    {
+     "id": "g1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "|\\mathbf{a}| = \\sqrt{2^2 + 3^2 + (-1)^2} = \\sqrt{14}"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "First the lengths. The length of a is the square root of four plus nine plus one, which is root fourteen."
+    },
+    {
+     "id": "g2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "parts": [
+      {
+       "latex": "|\\mathbf{b}| = \\sqrt{1^2 + (-2)^2 + 4^2} = \\sqrt{21}"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "The length of b is the square root of one plus four plus sixteen, root twenty-one."
+    },
+    {
+     "id": "g3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 440
+     },
+     "parts": [
+      {
+       "latex": "\\cos\\theta = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|\\,|\\mathbf{b}|} = \\frac{-8}{\\sqrt{14}\\,\\sqrt{21}} = \\frac{-8}{\\sqrt{294}}"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Rearranging, cos theta equals a dot b, divided by the two lengths: minus eight over root fourteen times root twenty-one, which is minus eight over root two hundred and ninety-four."
+    },
+    {
+     "id": "g4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "parts": [
+      {
+       "latex": "\\cos\\theta \\approx -0.4666"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "That's about minus zero point four six six six."
+    },
+    {
+     "id": "g5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 730
+     },
+     "parts": [
+      {
+       "latex": "\\theta \\approx "
+      },
+      {
+       "latex": "117.8^\\circ",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Take the inverse cosine: theta is about one hundred and seventeen point eight degrees. The negative cosine tells us the angle is more than ninety degrees."
+    },
+    {
+     "id": "g5c",
+     "type": "circle",
+     "color": "green",
+     "target": "g5"
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "The cross product",
+   "events": [
+    {
+     "id": "x",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "The second big tool is the cross product. Unlike the dot product, it gives a new vector, perpendicular to both a and b.",
+     "content": "The cross product"
+    },
+    {
+     "id": "x1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "parts": [
+      {
+       "latex": "\\mathbf{a}\\times\\mathbf{b} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 2 & 3 & -1 \\\\ 1 & -2 & 4 \\end{vmatrix}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "The easiest way to calculate it is with a determinant. Top row: i, j, k. Then the components of a, then the components of b."
+    },
+    {
+     "id": "x2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "= \\mathbf{i}\\,(3\\cdot4 - (-1)(-2)) - \\mathbf{j}\\,(2\\cdot4 - (-1)(1)) + \\mathbf{k}\\,(2(-2) - 3\\cdot1)"
+      }
+     ],
+     "fontSize": 50,
+     "narration": "Expand along the top row. For i, cover its row and column, and cross-multiply: three times four minus minus one times minus two. For j, the same, but remember the minus sign in front: two times four minus minus one times one. For k: two times minus two, minus three times one."
+    },
+    {
+     "id": "x3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "= \\mathbf{i}\\,(12 - 2) - \\mathbf{j}\\,(8 + 1) + \\mathbf{k}\\,(-4 - 3)"
+      }
+     ],
+     "fontSize": 56,
+     "narration": "That's twelve minus two, eight plus one, and minus four minus three."
+    },
+    {
+     "id": "x4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 670
+     },
+     "parts": [
+      {
+       "latex": "= "
+      },
+      {
+       "latex": "10\\mathbf{i} - 9\\mathbf{j} - 7\\mathbf{k}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "So a cross b is ten i minus nine j minus seven k."
+    },
+    {
+     "id": "x5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "parts": [
+      {
+       "latex": "\\text{Check: } \\mathbf{a}\\cdot(\\mathbf{a}\\times\\mathbf{b}) = 20 - 27 + 7 = 0 \\;\\checkmark",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "Check: the dot product of a with our answer is twenty minus twenty-seven plus seven, which is zero. So it really is perpendicular to a. Same check works for b."
+    },
+    {
+     "id": "x6",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 230
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "content": "|a x b| = |a||b| sin(angle)"
+    },
+    {
+     "id": "x7",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 300
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "content": "direction: right-hand rule"
+    },
+    {
+     "id": "x8",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 370
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "Its length is the two lengths times the sine of the angle. Its direction follows the right-hand rule. And in physics, torque is r cross F.",
+     "content": "physics: torque = r x F"
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "su1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "fontSize": 50,
+     "narration": "Magnitude: the square root of the sum of the squared components.",
+     "content": "Magnitude: square root of the sum of squared components."
+    },
+    {
+     "id": "su2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 270
+     },
+     "fontSize": 50,
+     "narration": "Unit vector: divide by the magnitude.",
+     "content": "Unit vector: divide a vector by its magnitude."
+    },
+    {
+     "id": "su3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 350
+     },
+     "fontSize": 50,
+     "narration": "Dot product gives a number; zero means perpendicular.",
+     "content": "Dot product -> a number. Zero means perpendicular."
+    },
+    {
+     "id": "su4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 430
+     },
+     "fontSize": 50,
+     "narration": "Cross product gives a vector perpendicular to both.",
+     "content": "Cross product -> a vector perpendicular to both."
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: } (\\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k}) \\cdot (4\\mathbf{i} - 5\\mathbf{j} + 6\\mathbf{k}) = \\;?",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Your turn: find the dot product of i plus two j plus three k, with four i minus five j plus six k. Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "ans",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "parts": [
+      {
+       "latex": "= 4 - 10 + 18 = "
+      },
+      {
+       "latex": "12",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "One times four is four, two times minus five is minus ten, three times six is eighteen. Four minus ten plus eighteen is twelve. Well done! Next time: dimensional analysis to derive formulas."
+    },
+    {
+     "id": "ansc",
+     "type": "circle",
+     "color": "green",
+     "target": "ans#1"
+    }
+   ]
+  }
+ ]
+}
