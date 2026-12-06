@@ -1,0 +1,765 @@
+{
+ "title": "Heating and Cooling Curves Explained Step by Step",
+ "topic": "Changes of state: heating and cooling curves interpreted step by step",
+ "description": "Read a heating curve for water part by part, understand why the temperature stays constant while melting and boiling (latent heat), read a cooling curve, and use curves to test purity.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "The heating curve",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Welcome back! Last time we learned about particles in solids, liquids and gases. Today we'll heat some ice and watch what the temperature does.",
+     "content": "Heating and Cooling Curves"
+    },
+    {
+     "id": "g1",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "size": {
+      "width": 1000,
+      "height": 640
+     },
+     "xRange": [
+      0,
+      22
+     ],
+     "yRange": [
+      -30,
+      130
+     ],
+     "gridStep": 2,
+     "xLabel": "time (heat added)",
+     "yLabel": "temperature (C)",
+     "series": [
+      {
+       "points": [
+        [
+         0,
+         -20
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         11,
+         100
+        ],
+        [
+         19,
+         100
+        ],
+        [
+         21,
+         120
+        ]
+       ],
+       "color": "yellow",
+       "showPoints": false,
+       "strokeWidth": 6
+      }
+     ],
+     "lines": [
+      {
+       "y": 0,
+       "label": "0 C: melting point",
+       "dashed": true,
+       "color": "cyan"
+      },
+      {
+       "y": 100,
+       "label": "100 C: boiling point",
+       "dashed": true,
+       "color": "orange"
+      }
+     ],
+     "narration": "We start with ice at minus twenty degrees Celsius and heat it steadily. We measure the temperature every minute and plot it. This is called a heating curve."
+    },
+    {
+     "id": "n1",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 260
+     },
+     "color": "yellow",
+     "fontSize": 54,
+     "narration": "Look closely. There's a surprise.",
+     "content": "Surprise:"
+    },
+    {
+     "id": "n2",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 340
+     },
+     "color": "yellow",
+     "fontSize": 54,
+     "narration": "The graph has two flat parts, where we keep heating, but the temperature does not go up at all!",
+     "content": "two FLAT parts!"
+    },
+    {
+     "id": "n3",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 460
+     },
+     "fontSize": 48,
+     "content": "We keep heating,"
+    },
+    {
+     "id": "n4",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 520
+     },
+     "fontSize": 48,
+     "content": "but the temperature"
+    },
+    {
+     "id": "n5",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 580
+     },
+     "fontSize": 48,
+     "narration": "We keep adding heat, but the temperature stays the same. Why? Let's go through it part by part.",
+     "content": "stays the same."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Part by part",
+   "events": [
+    {
+     "id": "pb",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's go along the curve, part by part.",
+     "content": "The curve, part by part"
+    },
+    {
+     "id": "g2",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "size": {
+      "width": 1000,
+      "height": 640
+     },
+     "xRange": [
+      0,
+      22
+     ],
+     "yRange": [
+      -30,
+      130
+     ],
+     "gridStep": 2,
+     "xLabel": "time (heat added)",
+     "yLabel": "temperature (C)",
+     "series": [
+      {
+       "points": [
+        [
+         0,
+         -20
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         11,
+         100
+        ],
+        [
+         19,
+         100
+        ],
+        [
+         21,
+         120
+        ]
+       ],
+       "color": "yellow",
+       "showPoints": false,
+       "strokeWidth": 6
+      }
+     ],
+     "lines": [
+      {
+       "y": 0,
+       "label": "0 C: melting point",
+       "dashed": true,
+       "color": "cyan"
+      },
+      {
+       "y": 100,
+       "label": "100 C: boiling point",
+       "dashed": true,
+       "color": "orange"
+      }
+     ],
+     "narration": "Here's our curve again."
+    },
+    {
+     "id": "pl0",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 220
+     },
+     "color": "blue",
+     "fontSize": 44,
+     "narration": "From A to B, the ice warms up from minus twenty to zero. The particles vibrate faster and faster.",
+     "content": "A->B: solid warming up"
+    },
+    {
+     "id": "pl1",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 340
+     },
+     "color": "cyan",
+     "fontSize": 44,
+     "narration": "From B to C, the ice is melting. It stays at zero degrees the whole time. Ice and water are both present.",
+     "content": "B->C: melting at 0 C"
+    },
+    {
+     "id": "pl2",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 460
+     },
+     "color": "green",
+     "fontSize": 44,
+     "narration": "From C to D, it's all liquid water, warming up from zero to one hundred degrees.",
+     "content": "C->D: liquid warming up"
+    },
+    {
+     "id": "pl3",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 580
+     },
+     "color": "orange",
+     "fontSize": 44,
+     "narration": "From D to E, the water is boiling, and stays at one hundred degrees until it has all turned into steam. Notice this flat part is longer: boiling needs more energy than melting.",
+     "content": "D->E: boiling at 100 C"
+    },
+    {
+     "id": "pl4",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 700
+     },
+     "color": "red",
+     "fontSize": 44,
+     "narration": "From E onwards, it's all steam, and it warms up again.",
+     "content": "E->F: steam warming up"
+    },
+    {
+     "id": "pz",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 840
+     },
+     "color": "yellow",
+     "fontSize": 46,
+     "narration": "So the flat parts are exactly where the substance changes state.",
+     "content": "Flat parts = change of state"
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Why it is flat",
+   "events": [
+    {
+     "id": "w",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "So why doesn't the temperature rise during melting? Follow the energy.",
+     "content": "Why is it flat? Follow the energy"
+    },
+    {
+     "id": "w1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 56,
+     "narration": "Remember: temperature measures how fast the particles are moving.",
+     "content": "Temperature = how fast the particles move."
+    },
+    {
+     "id": "w2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 300
+     },
+     "fontSize": 56,
+     "content": "While melting, the heat energy is used to"
+    },
+    {
+     "id": "w3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "color": "orange",
+     "fontSize": 56,
+     "content": "BREAK the forces holding the particles in place,"
+    },
+    {
+     "id": "w4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "fontSize": 56,
+     "narration": "During melting, all the heat energy goes into breaking the forces that hold the particles in their fixed pattern. None of it goes into making them move faster. So the temperature stays the same.",
+     "content": "not to make them move faster."
+    },
+    {
+     "id": "w5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 590
+     },
+     "fontSize": 52,
+     "content": "Once all the forces are broken (all liquid),"
+    },
+    {
+     "id": "w6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 660
+     },
+     "fontSize": 52,
+     "narration": "Once all the ice has melted, the energy goes back into speeding up the particles, and the temperature rises again.",
+     "content": "the energy speeds the particles up again."
+    },
+    {
+     "id": "w7",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "fontSize": 52,
+     "narration": "This energy, which changes the state without changing the temperature, is called latent heat. Latent means hidden.",
+     "segments": [
+      {
+       "text": "This hidden energy is called "
+      },
+      {
+       "text": "latent heat",
+       "color": "purple"
+      },
+      {
+       "text": " (latent = hidden)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "The cooling curve",
+   "events": [
+    {
+     "id": "c",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now do the opposite: cool steam down. We get a cooling curve, which is the heating curve backwards.",
+     "content": "The cooling curve"
+    },
+    {
+     "id": "g3",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "size": {
+      "width": 1000,
+      "height": 640
+     },
+     "xRange": [
+      0,
+      22
+     ],
+     "yRange": [
+      -30,
+      130
+     ],
+     "gridStep": 2,
+     "xLabel": "time (heat removed)",
+     "yLabel": "temperature (C)",
+     "series": [
+      {
+       "points": [
+        [
+         0,
+         120
+        ],
+        [
+         2,
+         100
+        ],
+        [
+         10,
+         100
+        ],
+        [
+         15,
+         0
+        ],
+        [
+         19,
+         0
+        ],
+        [
+         21,
+         -20
+        ]
+       ],
+       "color": "cyan",
+       "showPoints": false,
+       "strokeWidth": 6
+      }
+     ],
+     "lines": [
+      {
+       "y": 100,
+       "label": "condensing",
+       "dashed": true,
+       "color": "orange"
+      },
+      {
+       "y": 0,
+       "label": "freezing",
+       "dashed": true,
+       "color": "cyan"
+      }
+     ],
+     "narration": "The temperature falls, then stays flat at one hundred degrees while the steam condenses, falls again, then stays flat at zero while the water freezes."
+    },
+    {
+     "id": "c1",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 260
+     },
+     "color": "orange",
+     "fontSize": 50,
+     "content": "Flat at 100 C:"
+    },
+    {
+     "id": "c2",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 330
+     },
+     "color": "orange",
+     "fontSize": 50,
+     "narration": "The flat part at one hundred is condensing,",
+     "content": "condensing"
+    },
+    {
+     "id": "c3",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 450
+     },
+     "color": "cyan",
+     "fontSize": 50,
+     "content": "Flat at 0 C:"
+    },
+    {
+     "id": "c4",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 520
+     },
+     "color": "cyan",
+     "fontSize": 50,
+     "narration": "and the flat part at zero is freezing.",
+     "content": "freezing"
+    },
+    {
+     "id": "c5",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 650
+     },
+     "color": "red",
+     "fontSize": 46,
+     "content": "Here heat is GIVEN OUT"
+    },
+    {
+     "id": "c6",
+     "type": "write",
+     "position": {
+      "x": 1230,
+      "y": 710
+     },
+     "color": "red",
+     "fontSize": 46,
+     "narration": "On a cooling curve, the flat parts happen because heat is given out as the forces between particles form again.",
+     "content": "as forces re-form."
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Testing purity",
+   "events": [
+    {
+     "id": "p",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Heating and cooling curves are also used in the lab to test if a substance is pure.",
+     "content": "Using curves to test purity"
+    },
+    {
+     "id": "p1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "color": "green",
+     "fontSize": 56,
+     "narration": "A pure substance melts at one exact temperature, so its curve has a sharp, flat line.",
+     "content": "Pure substance: SHARP melting point (flat line)."
+    },
+    {
+     "id": "p2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "color": "red",
+     "fontSize": 56,
+     "narration": "An impure substance melts gradually over a range of temperatures, so the flat part becomes a slope.",
+     "content": "Impure substance: melts over a RANGE (sloped)."
+    },
+    {
+     "id": "p3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "fontSize": 54,
+     "content": "Impurities also LOWER the melting point"
+    },
+    {
+     "id": "p4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 540
+     },
+     "fontSize": 54,
+     "narration": "Impurities also lower the melting point and raise the boiling point.",
+     "content": "and RAISE the boiling point."
+    },
+    {
+     "id": "p5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "content": "That's why salt is put on icy roads,"
+    },
+    {
+     "id": "p6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 760
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "That's why salt is spread on icy roads in cold countries: salty water freezes below zero. And salty water boils a little above one hundred degrees.",
+     "content": "and salty water boils above 100 C."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 54,
+     "narration": "Sloped parts: one state, and the temperature is changing.",
+     "content": "Sloped parts: one state, temperature changing."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 54,
+     "narration": "Flat parts: a change of state, at constant temperature.",
+     "content": "Flat parts: change of state, temperature constant."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 54,
+     "narration": "The energy breaks or forms forces between particles. That's latent heat.",
+     "content": "The energy breaks (or forms) forces: latent heat."
+    },
+    {
+     "id": "q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "color": "yellow",
+     "fontSize": 56,
+     "content": "Try it: a substance's cooling curve is flat at 80 C."
+    },
+    {
+     "id": "q2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "color": "yellow",
+     "fontSize": 56,
+     "narration": "Your turn: a substance's cooling curve has a flat part at eighty degrees Celsius. What is happening there? Pause and think.",
+     "content": "What is happening there?"
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "a1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 730
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "It is changing state at 80 C: liquid -> solid (freezing),"
+    },
+    {
+     "id": "a2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 810
+     },
+     "color": "green",
+     "fontSize": 52,
+     "narration": "It's changing state at a constant temperature: freezing from liquid to solid. So eighty degrees is its freezing point, which is the same as its melting point. Well done! Next time: diffusion and Brownian motion.",
+     "content": "so its melting / freezing point is 80 C."
+    }
+   ]
+  }
+ ]
+}

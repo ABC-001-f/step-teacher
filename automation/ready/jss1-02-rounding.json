@@ -1,0 +1,736 @@
+{
+ "title": "Rounding Whole Numbers to the Nearest 10, 100 and 1000",
+ "topic": "Rounding whole numbers to the nearest ten, hundred and thousand",
+ "description": "Learn rounding with a number line, the quick 'decider digit' rule, rounding to the nearest hundred and thousand, and the tricky halfway and carry-the-9 cases.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Why we round",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Hi! Today we learn rounding: how to make a number simpler, but still close to the real value.",
+     "content": "Rounding Whole Numbers"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "w1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 250
+     },
+     "fontSize": 58,
+     "narration": "Imagine a football stadium with forty-one thousand, two hundred and eighty-six people inside.",
+     "content": "A football stadium has 41,286 people inside."
+    },
+    {
+     "id": "w2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 360
+     },
+     "color": "green",
+     "fontSize": 58,
+     "narration": "The news won't say that exact number. They'll say: about forty-one thousand people.",
+     "content": "The news says: \"about 41,000 people\""
+    },
+    {
+     "id": "w3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 490
+     },
+     "fontSize": 54,
+     "narration": "That's rounding: replacing a number with a nearby number that is simpler to say and use.",
+     "segments": [
+      {
+       "text": "Rounding",
+       "color": "purple"
+      },
+      {
+       "text": " = replacing a number with a nearby, simpler number"
+      }
+     ]
+    },
+    {
+     "id": "w4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "We use rounding all the time: for estimates, prices, distances and populations.",
+     "content": "We use it for estimates, prices, distances, populations ..."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Nearest 10 on a number line",
+   "events": [
+    {
+     "id": "n",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's start with rounding to the nearest ten. Round forty-seven to the nearest ten.",
+     "content": "Rounding to the nearest 10"
+    },
+    {
+     "id": "n1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 60,
+     "narration": "Forty-seven is between which two tens?",
+     "content": "Round 47 to the nearest 10."
+    },
+    {
+     "id": "nl",
+     "type": "graph",
+     "kind": "numberline",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "size": {
+      "width": 1500,
+      "height": 170
+     },
+     "xRange": [
+      40,
+      50
+     ],
+     "gridStep": 1,
+     "points": [
+      {
+       "x": 40,
+       "y": 0,
+       "label": "40",
+       "color": "blue"
+      },
+      {
+       "x": 50,
+       "y": 0,
+       "label": "50",
+       "color": "blue"
+      },
+      {
+       "x": 47,
+       "y": 0,
+       "label": "47",
+       "color": "yellow"
+      }
+     ],
+     "narration": "Forty-seven is between forty and fifty. Let's draw them on a number line."
+    },
+    {
+     "id": "na",
+     "type": "arrow",
+     "from": {
+      "x": 1210,
+      "y": 560
+     },
+     "to": {
+      "x": 1600,
+      "y": 560
+     },
+     "color": "green",
+     "narration": "Forty-seven is only three steps from fifty, but seven steps from forty."
+    },
+    {
+     "id": "na_l",
+     "type": "write",
+     "position": {
+      "x": 1260,
+      "y": 590
+     },
+     "color": "green",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "3 steps to 50"
+    },
+    {
+     "id": "nb_l",
+     "type": "write",
+     "position": {
+      "x": 500,
+      "y": 590
+     },
+     "color": "red",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "7 steps to 40"
+    },
+    {
+     "id": "n2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "fontSize": 60,
+     "narration": "Forty-seven is closer to fifty, so forty-seven rounded to the nearest ten is fifty.",
+     "segments": [
+      {
+       "text": "47 is closer to 50, so 47 rounds to "
+      },
+      {
+       "text": "50",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "id": "n2c",
+     "type": "circle",
+     "color": "green",
+     "target": "n2#1"
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "The quick rule",
+   "events": [
+    {
+     "id": "r",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Drawing a number line every time is slow. Here's a quick rule.",
+     "content": "The quick rule"
+    },
+    {
+     "id": "r1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 56,
+     "narration": "Step one: find the place you are rounding to.",
+     "content": "1. Find the place you are rounding to."
+    },
+    {
+     "id": "r2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 56,
+     "narration": "Step two: look at the digit just to its right. This is the decider digit.",
+     "content": "2. Look at the digit just to its RIGHT."
+    },
+    {
+     "id": "r3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 56,
+     "narration": "Step three: if the decider is five or more, round up. If it's four or less, round down.",
+     "content": "3. 5 or more: round UP.   4 or less: round DOWN."
+    },
+    {
+     "id": "r4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "fontSize": 56,
+     "narration": "Step four: every digit after the rounding place becomes zero.",
+     "content": "4. Everything after the rounding place becomes 0."
+    },
+    {
+     "id": "rh1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "color": "purple",
+     "fontSize": 60,
+     "content": "\"5 or more? Raise the score!"
+    },
+    {
+     "id": "rh2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 710
+     },
+     "color": "purple",
+     "fontSize": 60,
+     "narration": "Here's a rhyme to remember it: five or more? Raise the score! Four or less? Let it rest!",
+     "content": " 4 or less? Let it rest!\""
+    },
+    {
+     "id": "rx",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 840
+     },
+     "fontSize": 56,
+     "narration": "Check with forty-seven: we round the tens digit, four. The decider is seven, which is five or more, so we round up to fifty.",
+     "segments": [
+      {
+       "text": "4",
+       "color": "yellow"
+      },
+      {
+       "text": "7: decider 7 -> up -> "
+      },
+      {
+       "text": "50",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Nearest 100 and 1000",
+   "events": [
+    {
+     "id": "h",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "The same rule works for hundreds and thousands. Let's round three thousand, four hundred and sixty-two.",
+     "content": "Nearest 100 and nearest 1000"
+    },
+    {
+     "id": "h0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 64,
+     "narration": "To the nearest hundred: the hundreds digit is four.",
+     "segments": [
+      {
+       "text": "3,"
+      },
+      {
+       "text": "4",
+       "color": "yellow"
+      },
+      {
+       "text": "6",
+       "color": "orange"
+      },
+      {
+       "text": "2"
+      },
+      {
+       "text": "  to the nearest 100"
+      }
+     ]
+    },
+    {
+     "id": "h1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "fontSize": 52,
+     "narration": "The decider is the digit to its right, six. Six is five or more, so we round up: the four becomes five.",
+     "segments": [
+      {
+       "text": "decider = "
+      },
+      {
+       "text": "6",
+       "color": "orange"
+      },
+      {
+       "text": " (5 or more) -> round UP: 4 becomes 5"
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 410
+     },
+     "fontSize": 68,
+     "narration": "The digits after it become zeros: three thousand five hundred.",
+     "segments": [
+      {
+       "text": "3,462  ->  "
+      },
+      {
+       "text": "3,500",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "fontSize": 64,
+     "narration": "Now the same number to the nearest thousand. The thousands digit is three.",
+     "segments": [
+      {
+       "text": "3",
+       "color": "yellow"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "4",
+       "color": "orange"
+      },
+      {
+       "text": "62  to the nearest 1000"
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 670
+     },
+     "fontSize": 52,
+     "narration": "The decider is four. Four or less, so we round down: the three stays three.",
+     "segments": [
+      {
+       "text": "decider = "
+      },
+      {
+       "text": "4",
+       "color": "orange"
+      },
+      {
+       "text": " (4 or less) -> round DOWN: 3 stays 3"
+      }
+     ]
+    },
+    {
+     "id": "h5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 770
+     },
+     "fontSize": 68,
+     "narration": "Everything after becomes zero: three thousand. Notice: the same number can round to different answers, depending on the place.",
+     "segments": [
+      {
+       "text": "3,462  ->  "
+      },
+      {
+       "text": "3,000",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Tricky cases",
+   "events": [
+    {
+     "id": "k",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Two tricky cases that often appear in exams.",
+     "content": "Two tricky cases"
+    },
+    {
+     "id": "k1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "color": "orange",
+     "fontSize": 56,
+     "narration": "Tricky case one: exactly halfway.",
+     "content": "Tricky 1: exactly halfway"
+    },
+    {
+     "id": "k2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 56,
+     "narration": "Eighty-five is exactly halfway between eighty and ninety. The rule says five or more rounds up, so it's ninety.",
+     "segments": [
+      {
+       "text": "85 to the nearest 10: decider 5 -> UP -> "
+      },
+      {
+       "text": "90",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 440
+     },
+     "color": "orange",
+     "fontSize": 56,
+     "narration": "Tricky case two: rounding up a nine.",
+     "content": "Tricky 2: a 9 that rounds up"
+    },
+    {
+     "id": "k4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "fontSize": 56,
+     "narration": "Round two thousand nine hundred and seventy-one to the nearest hundred. The hundreds digit is nine, and the decider is seven, so we round up.",
+     "segments": [
+      {
+       "text": "2,"
+      },
+      {
+       "text": "9",
+       "color": "yellow"
+      },
+      {
+       "text": "71 to the nearest 100: decider 7 -> UP"
+      }
+     ]
+    },
+    {
+     "id": "k5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "fontSize": 52,
+     "color": "blue",
+     "narration": "But nine hundreds plus one more hundred is ten hundreds, which is one whole thousand. So we carry one into the thousands.",
+     "content": "9 hundreds + 1 hundred = 10 hundreds = 1 thousand!"
+    },
+    {
+     "id": "k6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "fontSize": 68,
+     "narration": "Two thousand nine hundred and seventy-one rounds to three thousand. Not two thousand ten hundred!",
+     "segments": [
+      {
+       "text": "2,971  ->  "
+      },
+      {
+       "text": "3,000",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "id": "k6c",
+     "type": "circle",
+     "color": "green",
+     "target": "k6#1"
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 54,
+     "narration": "Find the rounding place, and look at the digit to its right.",
+     "content": "Find the rounding place. Look at the digit to its right."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 54,
+     "narration": "Five or more, round up. Four or less, round down.",
+     "content": "5 or more: round up.   4 or less: round down."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 54,
+     "narration": "And the digits after become zero.",
+     "content": "Digits after the rounding place become 0."
+    },
+    {
+     "id": "q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "color": "yellow",
+     "fontSize": 56,
+     "narration": "Your turn: round six thousand, seven hundred and forty-nine to the nearest ten, the nearest hundred, and the nearest thousand. Pause and try!",
+     "content": "Try it: round 6,749 to the nearest 10, 100 and 1000."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "a1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "fontSize": 56,
+     "narration": "Nearest ten: the decider is nine, so round up: six thousand seven hundred and fifty.",
+     "segments": [
+      {
+       "text": "nearest 10:     "
+      },
+      {
+       "text": "6,750",
+       "color": "green"
+      },
+      {
+       "text": "   (decider 9)",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 730
+     },
+     "fontSize": 56,
+     "narration": "Nearest hundred: the decider is four, so round down: six thousand seven hundred.",
+     "segments": [
+      {
+       "text": "nearest 100:   "
+      },
+      {
+       "text": "6,700",
+       "color": "green"
+      },
+      {
+       "text": "   (decider 4)",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 820
+     },
+     "fontSize": 56,
+     "narration": "Nearest thousand: the decider is seven, so round up: seven thousand. Well done! Next time: Roman numerals.",
+     "segments": [
+      {
+       "text": "nearest 1000: "
+      },
+      {
+       "text": "7,000",
+       "color": "green"
+      },
+      {
+       "text": "   (decider 7)",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

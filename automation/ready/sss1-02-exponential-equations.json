@@ -1,0 +1,925 @@
+{
+ "title": "Solving Exponential Equations by Making the Bases the Same",
+ "topic": "Solving exponential equations by making the bases the same",
+ "description": "Solve exponential equations like 2^x = 8, 4^x = 32 and 8^(x-1) = 4^(x+1) by writing both sides with the same base, with checks and an exam-style question.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "The key idea",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 78,
+     "narration": "Welcome back! Last time we learned fractional indices. Today we use the laws of indices to solve equations where x is up in the power.",
+     "content": "Exponential Equations: Same Base Method"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "i1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 230
+     },
+     "parts": [
+      {
+       "latex": "2^{x} = 8",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 88,
+     "narration": "Here's an exponential equation: two to the power x equals eight."
+    },
+    {
+     "id": "i2",
+     "type": "write",
+     "position": {
+      "x": 760,
+      "y": 250
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "narration": "It's called exponential because the unknown, x, is in the power.",
+     "content": "x is in the power (the index)"
+    },
+    {
+     "id": "i3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "fontSize": 56,
+     "narration": "Ask yourself: two to the power of what gives eight?",
+     "content": "Ask: 2 to the power WHAT gives 8?"
+    },
+    {
+     "id": "i4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 510
+     },
+     "parts": [
+      {
+       "latex": "8 = 2 \\times 2 \\times 2 = 2^{3}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Eight is two times two times two, which is two cubed."
+    },
+    {
+     "id": "i5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 630
+     },
+     "parts": [
+      {
+       "latex": "2^{x} = 2^{3} \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "x = 3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "So two to the x equals two to the three. The bases are the same, so the powers must be the same: x equals three."
+    },
+    {
+     "id": "rule",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "parts": [
+      {
+       "latex": "\\text{If } a^{m} = a^{n} \\text{ then } m = n",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "That's the key rule: if the bases are the same, the powers are equal. So our whole job is to make the bases the same."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Powers to recognise",
+   "events": [
+    {
+     "id": "p",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "To make bases the same, you need to recognise common powers. Here are the most useful ones.",
+     "content": "Powers you should recognise"
+    },
+    {
+     "id": "pw00",
+     "type": "equation",
+     "position": {
+      "x": 200,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "4 = 2^{2}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 62,
+     "narration": "Powers of two in yellow, powers of three in blue, and powers of five in orange."
+    },
+    {
+     "id": "pw01",
+     "type": "equation",
+     "position": {
+      "x": 720,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "9 = 3^{2}",
+       "color": "cyan"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw02",
+     "type": "equation",
+     "position": {
+      "x": 1240,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "25 = 5^{2}",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw10",
+     "type": "equation",
+     "position": {
+      "x": 200,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "8 = 2^{3}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw11",
+     "type": "equation",
+     "position": {
+      "x": 720,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "27 = 3^{3}",
+       "color": "cyan"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw12",
+     "type": "equation",
+     "position": {
+      "x": 1240,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "125 = 5^{3}",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw20",
+     "type": "equation",
+     "position": {
+      "x": 200,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "16 = 2^{4}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw21",
+     "type": "equation",
+     "position": {
+      "x": 720,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "81 = 3^{4}",
+       "color": "cyan"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw22",
+     "type": "equation",
+     "position": {
+      "x": 1240,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "625 = 5^{4}",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw30",
+     "type": "equation",
+     "position": {
+      "x": 200,
+      "y": 570
+     },
+     "parts": [
+      {
+       "latex": "32 = 2^{5}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw31",
+     "type": "equation",
+     "position": {
+      "x": 720,
+      "y": 570
+     },
+     "parts": [
+      {
+       "latex": "243 = 3^{5}",
+       "color": "cyan"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw32",
+     "type": "equation",
+     "position": {
+      "x": 1240,
+      "y": 570
+     },
+     "parts": [
+      {
+       "latex": "1000 = 10^{3}",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 62,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "pw_n",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 730
+     },
+     "parts": [
+      {
+       "latex": "\\frac{1}{8} = 2^{-3} \\qquad \\sqrt{2} = 2^{\\frac{1}{2}} \\qquad 1 = 2^{0}",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 62,
+     "narration": "And don't forget: a fraction like one eighth is two to the minus three, a square root is a power of a half, and one is anything to the power zero."
+    },
+    {
+     "id": "pw_t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 870
+     },
+     "color": "blue",
+     "fontSize": 48,
+     "narration": "Tip: write this list somewhere you can see it while you practise.",
+     "content": "Tip: write the list on the inside cover of your exercise book!"
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Example 1",
+   "events": [
+    {
+     "id": "e1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Example one.",
+     "content": "Example 1"
+    },
+    {
+     "id": "a1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "3^{x+1} = 81",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "Solve three to the power x plus one equals eighty-one."
+    },
+    {
+     "id": "a2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "parts": [
+      {
+       "latex": "3^{x+1} = 3^{4}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Eighty-one is three to the four, so three to the x plus one equals three to the four."
+    },
+    {
+     "id": "a2n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 355
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "content": "81 = 3 x 3 x 3 x 3"
+    },
+    {
+     "id": "a3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 480
+     },
+     "parts": [
+      {
+       "latex": "x + 1 = 4"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Same base, so the powers are equal: x plus one equals four."
+    },
+    {
+     "id": "a4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "parts": [
+      {
+       "latex": "x = 3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "Subtract one from both sides: x equals three."
+    },
+    {
+     "id": "a4c",
+     "type": "circle",
+     "color": "green",
+     "target": "a4"
+    },
+    {
+     "id": "a5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 760
+     },
+     "parts": [
+      {
+       "latex": "\\text{Check: } 3^{3+1} = 3^{4} = 81 \\;\\checkmark",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Always check: three to the three plus one is three to the four, which is eighty-one. Correct!"
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Changing the base",
+   "events": [
+    {
+     "id": "e2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Example two is trickier: four to the x equals thirty-two. Thirty-two is not a power of four!",
+     "content": "Example 2: change the base"
+    },
+    {
+     "id": "b1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "4^{x} = 32",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "Four to the x equals thirty-two."
+    },
+    {
+     "id": "b1n",
+     "type": "write",
+     "position": {
+      "x": 700,
+      "y": 215
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "But both four and thirty-two are powers of two. So we write everything with base two.",
+     "content": "Both are powers of 2!"
+    },
+    {
+     "id": "b2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "parts": [
+      {
+       "latex": "(2^{2})^{x} = 2^{5}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Four is two squared, and thirty-two is two to the five."
+    },
+    {
+     "id": "b3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "parts": [
+      {
+       "latex": "2^{2x} = 2^{5}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Power of a power: multiply the indices. Two squared, to the x, is two to the two x."
+    },
+    {
+     "id": "b4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "parts": [
+      {
+       "latex": "2x = 5 \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "x = \\frac{5}{2}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Same base, so two x equals five, and x equals five over two."
+    },
+    {
+     "id": "b4c",
+     "type": "circle",
+     "color": "green",
+     "target": "b4#1"
+    },
+    {
+     "id": "b5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "parts": [
+      {
+       "latex": "\\text{Check: } 4^{\\frac{5}{2}} = (\\sqrt{4})^{5} = 2^{5} = 32 \\;\\checkmark",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Check, using last lesson's rule: four to the five over two is the square root of four, to the power five. That's two to the five, thirty-two. Correct!"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "A fraction",
+   "events": [
+    {
+     "id": "e3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Example three has a fraction.",
+     "content": "Example 3: a fraction"
+    },
+    {
+     "id": "c1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "9^{x} = \\frac{1}{27}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "Nine to the x equals one over twenty-seven."
+    },
+    {
+     "id": "c2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 360
+     },
+     "parts": [
+      {
+       "latex": "(3^{2})^{x} = 3^{-3}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Both are powers of three. Nine is three squared. And one over twenty-seven is one over three cubed, which is three to the minus three."
+    },
+    {
+     "id": "c3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 490
+     },
+     "parts": [
+      {
+       "latex": "3^{2x} = 3^{-3}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Multiply the powers on the left: three to the two x."
+    },
+    {
+     "id": "c4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "parts": [
+      {
+       "latex": "2x = -3 \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "x = -\\frac{3}{2}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "So two x equals minus three, and x equals minus three over two."
+    },
+    {
+     "id": "c4c",
+     "type": "circle",
+     "color": "green",
+     "target": "c4#1"
+    },
+    {
+     "id": "c5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "color": "purple",
+     "fontSize": 54,
+     "narration": "Don't be surprised: the answer to an exponential equation can be negative, or a fraction.",
+     "content": "Yes, x can be negative or a fraction!"
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Exam style",
+   "events": [
+    {
+     "id": "e4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Here's a typical WAEC or GCSE style question, with x on both sides.",
+     "content": "Exam style: x on both sides"
+    },
+    {
+     "id": "d1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "8^{x-1} = 4^{x+1}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 76,
+     "narration": "Solve eight to the x minus one equals four to the x plus one."
+    },
+    {
+     "id": "d2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "(2^{3})^{x-1} = (2^{2})^{x+1}"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "Both eight and four are powers of two: two cubed and two squared."
+    },
+    {
+     "id": "d3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "parts": [
+      {
+       "latex": "2^{3x-3} = 2^{2x+2}"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "Multiply the powers. Three times x minus one is three x minus three. Two times x plus one is two x plus two. Use brackets so you don't forget to multiply both terms!"
+    },
+    {
+     "id": "d4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 590
+     },
+     "parts": [
+      {
+       "latex": "3x - 3 = 2x + 2"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "Same base, so the powers are equal: three x minus three equals two x plus two."
+    },
+    {
+     "id": "d5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 710
+     },
+     "parts": [
+      {
+       "latex": "x = 5",
+       "color": "green"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "Subtract two x and add three to both sides: x equals five."
+    },
+    {
+     "id": "d5c",
+     "type": "circle",
+     "color": "green",
+     "target": "d5"
+    },
+    {
+     "id": "d6",
+     "type": "equation",
+     "position": {
+      "x": 900,
+      "y": 720
+     },
+     "parts": [
+      {
+       "latex": "\\text{Check: } 8^{4} = 4096 = 4^{6} \\;\\checkmark",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "Check: eight to the four is four thousand and ninety-six, and four to the six is also four thousand and ninety-six. Correct!"
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 54,
+     "narration": "One: write both sides as powers of the same base.",
+     "content": "1. Write both sides as powers of the SAME base."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 54,
+     "narration": "Two: simplify the powers using the laws of indices.",
+     "content": "2. Simplify the powers (laws of indices)."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 54,
+     "narration": "Three: set the powers equal and solve.",
+     "content": "3. Set the powers equal and solve."
+    },
+    {
+     "id": "u4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "fontSize": 54,
+     "narration": "Four: check your answer.",
+     "content": "4. Check your answer!"
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: } 5^{2x-1} = 125",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "Your turn: five to the power two x minus one equals one hundred and twenty-five. Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "ans",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "parts": [
+      {
+       "latex": "5^{2x-1} = 5^{3} \\;\\Rightarrow\\; 2x - 1 = 3 \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "x = 2",
+       "color": "green"
+      }
+     ],
+     "fontSize": 62,
+     "narration": "One hundred and twenty-five is five cubed. So two x minus one equals three, two x equals four, and x equals two. Next time: logarithms, for when the bases can't be made the same."
+    },
+    {
+     "id": "ansc",
+     "type": "circle",
+     "color": "green",
+     "target": "ans#1"
+    }
+   ]
+  }
+ ]
+}

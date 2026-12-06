@@ -1,0 +1,754 @@
+{
+ "title": "Composite Functions f(g(x)) and Their Domains",
+ "topic": "Composite functions f(g(x)) and finding their domains",
+ "description": "Composite functions as two machines in a row, finding the formula for f(g(x)), why the order matters, and how to find the domain of a composite function with two checks.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Two machines in a row",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Welcome back! Last time we found the domain and range of a function. Today we join two functions together: composite functions.",
+     "content": "Composite Functions f(g(x))"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "i0",
+     "type": "arrow",
+     "from": {
+      "x": 170,
+      "y": 340
+     },
+     "to": {
+      "x": 360,
+      "y": 340
+     },
+     "color": "blue",
+     "narration": "Remember the function machine? Now we put two machines in a row."
+    },
+    {
+     "id": "i0l",
+     "type": "write",
+     "position": {
+      "x": 175,
+      "y": 270
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "x = 3"
+    },
+    {
+     "id": "mg",
+     "type": "rectangle",
+     "position": {
+      "x": 370,
+      "y": 270
+     },
+     "size": {
+      "width": 330,
+      "height": 140
+     },
+     "color": "cyan",
+     "cornerRadius": 8,
+     "sync": "with"
+    },
+    {
+     "id": "mgl",
+     "type": "write",
+     "position": {
+      "x": 400,
+      "y": 310
+     },
+     "color": "cyan",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "g(x) = x + 2"
+    },
+    {
+     "id": "i1",
+     "type": "arrow",
+     "from": {
+      "x": 710,
+      "y": 340
+     },
+     "to": {
+      "x": 1010,
+      "y": 340
+     },
+     "color": "white",
+     "narration": "Three goes into g first. g adds two, so out comes five."
+    },
+    {
+     "id": "i1l",
+     "type": "write",
+     "position": {
+      "x": 790,
+      "y": 270
+     },
+     "fontSize": 52,
+     "sync": "with",
+     "content": "5"
+    },
+    {
+     "id": "mf",
+     "type": "rectangle",
+     "position": {
+      "x": 1020,
+      "y": 270
+     },
+     "size": {
+      "width": 330,
+      "height": 140
+     },
+     "color": "yellow",
+     "cornerRadius": 8,
+     "narration": "Then five goes straight into the second machine, f."
+    },
+    {
+     "id": "mfl",
+     "type": "write",
+     "position": {
+      "x": 1060,
+      "y": 310
+     },
+     "color": "yellow",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "f(x) = x^2"
+    },
+    {
+     "id": "i2",
+     "type": "arrow",
+     "from": {
+      "x": 1360,
+      "y": 340
+     },
+     "to": {
+      "x": 1620,
+      "y": 340
+     },
+     "color": "green",
+     "narration": "f squares it: five squared is twenty-five."
+    },
+    {
+     "id": "i2l",
+     "type": "write",
+     "position": {
+      "x": 1640,
+      "y": 310
+     },
+     "color": "green",
+     "fontSize": 56,
+     "sync": "with",
+     "content": "25"
+    },
+    {
+     "id": "c1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "parts": [
+      {
+       "latex": "f(g(3)) = f(5) = 25"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "We write this as f of g of three. Work from the inside out: g of three is five, and f of five is twenty-five."
+    },
+    {
+     "id": "c2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "fontSize": 58,
+     "narration": "So f of g of x means: do g first, then f. The function closest to x goes first.",
+     "segments": [
+      {
+       "text": "f(g(x))",
+       "color": "yellow"
+      },
+      {
+       "text": " means: do g FIRST, then f."
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "parts": [
+      {
+       "latex": "\\text{also written } (f \\circ g)(x) \\text{ or } fg(x)",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 56,
+     "narration": "Some books write it as f circle g of x, and in the UK you'll often see f g of x. They all mean the same thing."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Finding the formula",
+   "events": [
+    {
+     "id": "f",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now let's find a formula for f of g of x, for any x.",
+     "content": "Finding the formula for f(g(x))"
+    },
+    {
+     "id": "f0",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "f(x) = x^2 \\qquad g(x) = x + 2"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Same functions: f of x is x squared, and g of x is x plus two."
+    },
+    {
+     "id": "f1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "fontSize": 54,
+     "narration": "The trick: take the formula for f, and replace every x with the whole of g of x.",
+     "content": "Replace every x in f by the whole of g(x):"
+    },
+    {
+     "id": "f2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 440
+     },
+     "parts": [
+      {
+       "latex": "f("
+      },
+      {
+       "latex": "g(x)",
+       "color": "cyan"
+      },
+      {
+       "latex": ") = ("
+      },
+      {
+       "latex": "x + 2",
+       "color": "cyan"
+      },
+      {
+       "latex": ")^2"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "f squares whatever goes in. What goes in is x plus two. So f of g of x is x plus two, all squared."
+    },
+    {
+     "id": "f3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 580
+     },
+     "parts": [
+      {
+       "latex": "= x^2 + 4x + 4",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Expanding the bracket gives x squared plus four x plus four."
+    },
+    {
+     "id": "f4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "parts": [
+      {
+       "latex": "\\text{Check: } x = 3: \\; 9 + 12 + 4 = 25 \\;\\checkmark",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Check with x equals three: nine plus twelve plus four is twenty-five, the same as before."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Order matters",
+   "events": [
+    {
+     "id": "o",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now swap the order. What is g of f of x?",
+     "content": "Order matters!"
+    },
+    {
+     "id": "o1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "g("
+      },
+      {
+       "latex": "f(x)",
+       "color": "yellow"
+      },
+      {
+       "latex": ") = "
+      },
+      {
+       "latex": "x^2",
+       "color": "yellow"
+      },
+      {
+       "latex": " + 2"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "g adds two to whatever goes in. What goes in is f of x, which is x squared. So g of f of x is x squared plus two."
+    },
+    {
+     "id": "o2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 360
+     },
+     "parts": [
+      {
+       "latex": "g(f(3)) = 9 + 2 = 11"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "With x equals three: three squared is nine, plus two is eleven."
+    },
+    {
+     "id": "o3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 500
+     },
+     "parts": [
+      {
+       "latex": "f(g(3)) = 25 \\;\\neq\\; g(f(3)) = 11",
+       "color": "red"
+      }
+     ],
+     "fontSize": 66,
+     "narration": "But f of g of three was twenty-five. Different answers!"
+    },
+    {
+     "id": "o4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "fontSize": 54,
+     "narration": "Squaring then adding two is not the same as adding two then squaring.",
+     "content": "Square then add 2  is not the same as  add 2 then square."
+    },
+    {
+     "id": "o5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 760
+     },
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "So in general, f of g and g of f are different. Order matters, just like putting on socks and shoes!",
+     "content": "In general f(g(x)) and g(f(x)) are DIFFERENT."
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Domain of a composite",
+   "events": [
+    {
+     "id": "d",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now the important part: the domain of a composite function. Two checks are needed.",
+     "content": "The domain of a composite function"
+    },
+    {
+     "id": "d0",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "parts": [
+      {
+       "latex": "f(x) = \\sqrt{x} \\qquad g(x) = x - 4"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Take f of x equals the square root of x, and g of x equals x minus four."
+    },
+    {
+     "id": "d1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 320
+     },
+     "parts": [
+      {
+       "latex": "f(g(x)) = \\sqrt{x - 4}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "Then f of g of x is the square root of x minus four."
+    },
+    {
+     "id": "d2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 450
+     },
+     "fontSize": 54,
+     "narration": "Check one: x must be allowed into the first machine, g. g is x minus four, which accepts any number. Fine.",
+     "content": "Check 1: x must be allowed into g."
+    },
+    {
+     "id": "d2n",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 455
+     },
+     "color": "green",
+     "fontSize": 48,
+     "content": "g accepts any x"
+    },
+    {
+     "id": "d3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "fontSize": 54,
+     "narration": "Check two: what comes out of g must be allowed into f. f is a square root, so it needs something zero or more.",
+     "content": "Check 2: g(x) must be allowed into f."
+    },
+    {
+     "id": "d4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 670
+     },
+     "parts": [
+      {
+       "latex": "x - 4 \\geq 0 \\;\\Rightarrow\\; "
+      },
+      {
+       "latex": "x \\geq 4",
+       "color": "green"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "So x minus four must be at least zero, which means x is at least four."
+    },
+    {
+     "id": "d5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "parts": [
+      {
+       "latex": "\\text{Domain of } f(g(x)): \\; x \\geq 4",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So the domain of f of g of x is x greater than or equal to four."
+    },
+    {
+     "id": "d5c",
+     "type": "circle",
+     "color": "green",
+     "target": "d5"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "A fraction example",
+   "events": [
+    {
+     "id": "e",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "One more example, with a fraction.",
+     "content": "Example: a fraction"
+    },
+    {
+     "id": "e0",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "parts": [
+      {
+       "latex": "f(x) = \\frac{1}{x} \\qquad g(x) = x^2 - 9"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "f of x equals one over x, and g of x equals x squared minus nine."
+    },
+    {
+     "id": "e1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "parts": [
+      {
+       "latex": "f(g(x)) = \\frac{1}{x^2 - 9}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "f of g of x is one over x squared minus nine."
+    },
+    {
+     "id": "e2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 490
+     },
+     "fontSize": 54,
+     "narration": "f can't take zero, because we can't divide by zero. So g of x must not be zero.",
+     "content": "f cannot take 0, so g(x) must not be 0:"
+    },
+    {
+     "id": "e3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "parts": [
+      {
+       "latex": "x^2 - 9 = 0 \\;\\Rightarrow\\; x = 3 \\text{ or } x = -3",
+       "color": "red"
+      }
+     ],
+     "fontSize": 62,
+     "narration": "x squared minus nine is zero when x squared is nine, so when x is three or minus three."
+    },
+    {
+     "id": "e4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "parts": [
+      {
+       "latex": "\\text{Domain: all real } x, \\; x \\neq \\pm 3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So the domain is all real numbers except three and minus three."
+    },
+    {
+     "id": "e4c",
+     "type": "circle",
+     "color": "green",
+     "target": "e4"
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "fontSize": 54,
+     "narration": "f of g of x: do g first, then f. Work from the inside out.",
+     "content": "f(g(x)): do g first, then f (inside out)."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 280
+     },
+     "fontSize": 54,
+     "narration": "To get the formula, replace every x in f with g of x.",
+     "content": "Formula: replace every x in f by g(x)."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 370
+     },
+     "fontSize": 54,
+     "narration": "Order matters.",
+     "content": "Order matters: f(g(x)) is usually not g(f(x))."
+    },
+    {
+     "id": "u4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "fontSize": 54,
+     "narration": "And for the domain, x must go into g, and g of x must go into f.",
+     "content": "Domain: x must go into g, AND g(x) must go into f."
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 590
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: } f(x) = 2x - 1,\\; g(x) = x^2. \\;\\text{ Find } f(g(x)) \\text{ and } g(f(2)).",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "Your turn: f of x is two x minus one, and g of x is x squared. Find f of g of x, and g of f of two. Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "a1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "parts": [
+      {
+       "latex": "f(g(x)) = 2x^2 - 1",
+       "color": "green"
+      }
+     ],
+     "fontSize": 62,
+     "narration": "f of g of x: replace x in f with x squared, giving two x squared minus one."
+    },
+    {
+     "id": "a2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "parts": [
+      {
+       "latex": "g(f(2)) = g(3) = 9",
+       "color": "green"
+      }
+     ],
+     "fontSize": 62,
+     "narration": "g of f of two: f of two is four minus one, which is three. Then g of three is nine. Well done! Next time: inverse functions."
+    }
+   ]
+  }
+ ]
+}
