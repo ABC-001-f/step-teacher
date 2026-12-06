@@ -1,0 +1,915 @@
+{
+ "title": "Domain and Range of a Function: Formula and Graph",
+ "topic": "Domain and range of a function from its formula and graph",
+ "description": "What domain and range mean, how to find the domain from a formula (division by zero, square roots) and the range from a graph, with notation used in different countries.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "What a function is",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 80,
+     "narration": "Welcome! Today: the domain and range of a function. Two words that sound scary, but are really simple.",
+     "content": "Domain and Range of a Function"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "mach",
+     "type": "rectangle",
+     "position": {
+      "x": 760,
+      "y": 280
+     },
+     "size": {
+      "width": 360,
+      "height": 170
+     },
+     "color": "yellow",
+     "cornerRadius": 8,
+     "narration": "Think of a function as a machine."
+    },
+    {
+     "id": "mach_l",
+     "type": "write",
+     "position": {
+      "x": 830,
+      "y": 320
+     },
+     "color": "yellow",
+     "fontSize": 52,
+     "sync": "with",
+     "content": "f(x) = 2x + 1"
+    },
+    {
+     "id": "in",
+     "type": "arrow",
+     "from": {
+      "x": 420,
+      "y": 365
+     },
+     "to": {
+      "x": 750,
+      "y": 365
+     },
+     "color": "blue",
+     "narration": "You put a number in,"
+    },
+    {
+     "id": "in_l",
+     "type": "write",
+     "position": {
+      "x": 200,
+      "y": 335
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "sync": "with",
+     "content": "input x"
+    },
+    {
+     "id": "out",
+     "type": "arrow",
+     "from": {
+      "x": 1130,
+      "y": 365
+     },
+     "to": {
+      "x": 1460,
+      "y": 365
+     },
+     "color": "green",
+     "narration": "and the machine gives you a number out."
+    },
+    {
+     "id": "out_l",
+     "type": "write",
+     "position": {
+      "x": 1480,
+      "y": 335
+     },
+     "color": "green",
+     "fontSize": 52,
+     "sync": "with",
+     "content": "output"
+    },
+    {
+     "id": "ex",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 540
+     },
+     "parts": [
+      {
+       "latex": "f(3) = 2(3) + 1 = 7"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "For example, put three into f of x equals two x plus one: two times three plus one is seven."
+    },
+    {
+     "id": "dom",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "fontSize": 56,
+     "narration": "The domain is the set of all the inputs the machine is allowed to take.",
+     "segments": [
+      {
+       "text": "Domain",
+       "color": "blue"
+      },
+      {
+       "text": " = all the inputs the machine accepts"
+      }
+     ]
+    },
+    {
+     "id": "ran",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 780
+     },
+     "fontSize": 56,
+     "narration": "And the range is the set of all the outputs that can come out.",
+     "segments": [
+      {
+       "text": "Range",
+       "color": "green"
+      },
+      {
+       "text": " = all the outputs it can give"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Dividing by zero",
+   "events": [
+    {
+     "id": "d",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "To find the domain, look for inputs that would break the machine. With real numbers there are two main dangers.",
+     "content": "Finding the domain: two dangers"
+    },
+    {
+     "id": "d1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "color": "red",
+     "fontSize": 58,
+     "narration": "Danger one: you can never divide by zero.",
+     "content": "Danger 1: you cannot divide by zero"
+    },
+    {
+     "id": "d2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "color": "red",
+     "fontSize": 58,
+     "narration": "Danger two: you cannot take the square root of a negative number, in the real numbers.",
+     "content": "Danger 2: no square root of a negative number"
+    },
+    {
+     "id": "e1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 430
+     },
+     "parts": [
+      {
+       "latex": "f(x) = \\frac{1}{x - 2}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Example one: f of x equals one over x minus two."
+    },
+    {
+     "id": "e1n",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 440
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "narration": "The bottom of the fraction must not be zero.",
+     "content": "bottom must not be 0"
+    },
+    {
+     "id": "e2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 590
+     },
+     "parts": [
+      {
+       "latex": "x - 2 = 0 \\;\\Rightarrow\\; x = 2",
+       "color": "red"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The bottom is zero when x minus two equals zero, which means x equals two. So two is the one input that breaks the machine."
+    },
+    {
+     "id": "e3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "parts": [
+      {
+       "latex": "\\text{Domain: all real } x,\\; x \\neq 2",
+       "color": "green"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "So the domain is all real numbers, except two."
+    },
+    {
+     "id": "e3n",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 850
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "narration": "If you try f of two, you get one over zero, which is undefined.",
+     "content": "f(2) = 1/0 -> undefined!"
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Square roots",
+   "events": [
+    {
+     "id": "r",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now a square root.",
+     "content": "Square roots"
+    },
+    {
+     "id": "q1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "g(x) = \\sqrt{x - 3}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "g of x equals the square root of x minus three."
+    },
+    {
+     "id": "q1n",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 215
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "narration": "The number inside the square root must be zero or more.",
+     "content": "inside must be 0 or more"
+    },
+    {
+     "id": "q2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 350
+     },
+     "parts": [
+      {
+       "latex": "x - 3 \\geq 0"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So x minus three must be greater than or equal to zero."
+    },
+    {
+     "id": "q3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "parts": [
+      {
+       "latex": "x \\geq 3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Add three to both sides: x is greater than or equal to three."
+    },
+    {
+     "id": "nl",
+     "type": "graph",
+     "kind": "numberline",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "size": {
+      "width": 1300,
+      "height": 160
+     },
+     "xRange": [
+      -2,
+      8
+     ],
+     "points": [
+      {
+       "x": 3,
+       "y": 0,
+       "label": "3",
+       "color": "green"
+      }
+     ],
+     "narration": "On a number line, we start at three, with a solid dot because three itself is allowed,"
+    },
+    {
+     "id": "nl_a",
+     "type": "arrow",
+     "from": {
+      "x": 830,
+      "y": 645
+     },
+     "to": {
+      "x": 1450,
+      "y": 645
+     },
+     "color": "green",
+     "narration": "and every number to the right of it is allowed too."
+    },
+    {
+     "id": "q4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 820
+     },
+     "parts": [
+      {
+       "latex": "g(4) = \\sqrt{1} = 1 \\;\\checkmark \\qquad g(2) = \\sqrt{-1} \\;\\text{not real}"
+      }
+     ],
+     "fontSize": 56,
+     "narration": "Check: g of four is the root of one, which is fine. But g of two is the root of minus one, which is not a real number."
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Range from a graph",
+   "events": [
+    {
+     "id": "g",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Finding the range is easiest with a graph. Let's look at f of x equals x squared.",
+     "content": "Finding the range from a graph"
+    },
+    {
+     "id": "gr",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 1000,
+      "y": 190
+     },
+     "size": {
+      "width": 760,
+      "height": 640
+     },
+     "xRange": [
+      -4,
+      4
+     ],
+     "yRange": [
+      -2,
+      10
+     ],
+     "gridStep": 1,
+     "functions": [
+      {
+       "expr": "x^2",
+       "color": "yellow",
+       "label": "y = x^2",
+       "domain": [
+        -3.1,
+        3.1
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": 0,
+       "y": 0,
+       "label": "lowest point (0, 0)",
+       "color": "green"
+      }
+     ],
+     "narration": "Here is the graph of y equals x squared. It's a U shape, called a parabola."
+    },
+    {
+     "id": "g1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "color": "blue",
+     "fontSize": 54,
+     "narration": "Any x can be squared, so the domain is all real numbers.",
+     "content": "Domain: any x works"
+    },
+    {
+     "id": "g2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "fontSize": 54,
+     "narration": "For the range, we look at which heights, which y values, the graph reaches.",
+     "content": "Range: look UP and DOWN the y-axis"
+    },
+    {
+     "id": "g3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 440
+     },
+     "fontSize": 54,
+     "narration": "The lowest point is at y equals zero. From there, the graph goes up forever. It never goes below zero, because a square is never negative.",
+     "content": "lowest y = 0, then it goes up forever"
+    },
+    {
+     "id": "g4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 570
+     },
+     "parts": [
+      {
+       "latex": "\\text{Range: } f(x) \\geq 0",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "So the range is f of x greater than or equal to zero."
+    },
+    {
+     "id": "g5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "color": "purple",
+     "fontSize": 52,
+     "content": "Tip: the range is about y,"
+    },
+    {
+     "id": "g6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "color": "purple",
+     "fontSize": 52,
+     "narration": "Here's a tip to remember: the domain is about x, going left and right. The range is about y, going up and down.",
+     "content": "the domain is about x."
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "A shifted parabola",
+   "events": [
+    {
+     "id": "h",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "One more example, with both domain and range.",
+     "content": "One more: a shifted parabola"
+    },
+    {
+     "id": "h1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "f(x) = (x - 1)^2 + 2"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "f of x equals x minus one, all squared, plus two."
+    },
+    {
+     "id": "gr2",
+     "type": "graph",
+     "kind": "cartesian",
+     "position": {
+      "x": 1000,
+      "y": 190
+     },
+     "size": {
+      "width": 760,
+      "height": 640
+     },
+     "xRange": [
+      -3,
+      5
+     ],
+     "yRange": [
+      -1,
+      11
+     ],
+     "gridStep": 1,
+     "functions": [
+      {
+       "expr": "(x-1)^2 + 2",
+       "color": "yellow",
+       "domain": [
+        -1.9,
+        3.9
+       ]
+      }
+     ],
+     "points": [
+      {
+       "x": 1,
+       "y": 2,
+       "label": "(1, 2)",
+       "color": "green"
+      }
+     ],
+     "lines": [
+      {
+       "y": 2,
+       "label": "y = 2",
+       "dashed": true,
+       "color": "gray"
+      }
+     ],
+     "narration": "Its graph is the same U shape, but moved one to the right and two up. The lowest point is now at one, two."
+    },
+    {
+     "id": "h2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "fontSize": 52,
+     "narration": "Why? x minus one, squared, is never negative. Its smallest value is zero,",
+     "content": "(x - 1)^2 is never negative,"
+    },
+    {
+     "id": "h3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 420
+     },
+     "fontSize": 52,
+     "narration": "when x equals one.",
+     "content": "smallest value 0 (when x = 1)"
+    },
+    {
+     "id": "h4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 500
+     },
+     "fontSize": 52,
+     "narration": "So the smallest output is zero plus two, which is two.",
+     "content": "so the smallest f(x) = 0 + 2 = 2"
+    },
+    {
+     "id": "h5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "\\text{Domain: all real } x",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "The domain is all real numbers,"
+    },
+    {
+     "id": "h6",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 750
+     },
+     "parts": [
+      {
+       "latex": "\\text{Range: } f(x) \\geq 2",
+       "color": "green"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "and the range is f of x greater than or equal to two."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Different notations",
+   "events": [
+    {
+     "id": "n",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Different books and countries write domains and ranges in different ways. They all mean the same thing.",
+     "content": "Writing it in different ways"
+    },
+    {
+     "id": "n0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 56,
+     "narration": "x greater than or equal to three can be written in several ways.",
+     "content": "x >= 3 can be written as:"
+    },
+    {
+     "id": "n1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "parts": [
+      {
+       "latex": "x \\geq 3"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "As an inequality,"
+    },
+    {
+     "id": "n2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 420
+     },
+     "parts": [
+      {
+       "latex": "\\{\\, x : x \\geq 3 \\,\\}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "in set notation, read as: the set of x such that x is at least three,"
+    },
+    {
+     "id": "n3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "parts": [
+      {
+       "latex": "[\\,3, \\infty)"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "or in interval notation: a square bracket at three, because three is included, and a round bracket at infinity, because we never reach infinity."
+    },
+    {
+     "id": "n1c",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 320
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "content": "inequality"
+    },
+    {
+     "id": "n2c",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 430
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "content": "set notation (UK, WAEC, IB)"
+    },
+    {
+     "id": "n3c",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 540
+     },
+     "color": "blue",
+     "fontSize": 50,
+     "content": "interval notation (US, many unis)"
+    },
+    {
+     "id": "n4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "color": "purple",
+     "fontSize": 52,
+     "narration": "Remember: square brackets mean the end point is included, round brackets mean it is not.",
+     "content": "[ ]  = endpoint included        ( )  = not included"
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "su",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 52,
+     "narration": "The domain is the allowed inputs, x. The range is the possible outputs, y.",
+     "content": "Domain = allowed inputs (x).  Range = possible outputs (y)."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 52,
+     "narration": "To find the domain, watch out for dividing by zero and square roots of negative numbers.",
+     "content": "Watch for: dividing by 0, square roots of negatives."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 52,
+     "narration": "To find the range, look at the graph and find its lowest or highest point.",
+     "content": "For the range, find the lowest/highest point of the graph."
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: domain of } \\; h(x) = \\sqrt{5 - x} \\;?",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Your turn: what is the domain of h of x equals the square root of five minus x? Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 3
+    },
+    {
+     "id": "a1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "parts": [
+      {
+       "latex": "5 - x \\geq 0 \\;\\Rightarrow\\; 5 \\geq x"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "The inside must be zero or more: five minus x is at least zero. Add x to both sides: five is at least x."
+    },
+    {
+     "id": "a2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 770
+     },
+     "parts": [
+      {
+       "latex": "\\text{Domain: } x \\leq 5",
+       "color": "green"
+      }
+     ],
+     "fontSize": 68,
+     "narration": "So the domain is x less than or equal to five. Well done! Next time: composite functions, f of g of x."
+    },
+    {
+     "id": "a2c",
+     "type": "circle",
+     "color": "green",
+     "target": "a2"
+    }
+   ]
+  }
+ ]
+}

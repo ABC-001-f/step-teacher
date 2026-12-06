@@ -1,0 +1,1337 @@
+{
+ "title": "Propositions, Truth Values and Logical Connectives",
+ "topic": "Propositions, truth values and logical connectives explained",
+ "description": "What a proposition is, the five logical connectives (not, and, or, implies, iff), translating English into symbols, and truth tables for AND, OR and implication.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "What is a proposition?",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 76,
+     "narration": "Welcome to logic, the foundation of mathematics and computer science. Let's start with the most basic idea: a proposition.",
+     "content": "Propositions and Logical Connectives"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "def",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "fontSize": 56,
+     "narration": "A proposition is a statement that is either true or false. Not both, and not maybe.",
+     "segments": [
+      {
+       "text": "proposition",
+       "color": "purple"
+      },
+      {
+       "text": " = a statement that is either TRUE or FALSE"
+      }
+     ]
+    },
+    {
+     "id": "p1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 350
+     },
+     "fontSize": 54,
+     "narration": "Abuja is the capital of Nigeria.",
+     "content": "\"Abuja is the capital of Nigeria.\""
+    },
+    {
+     "id": "p1v",
+     "type": "write",
+     "position": {
+      "x": 1300,
+      "y": 350
+     },
+     "color": "green",
+     "fontSize": 48,
+     "narration": "That's a proposition, and it's true.",
+     "content": "proposition (true)"
+    },
+    {
+     "id": "p2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 450
+     },
+     "fontSize": 54,
+     "narration": "Two plus two equals five.",
+     "content": "\"2 + 2 = 5\""
+    },
+    {
+     "id": "p2v",
+     "type": "write",
+     "position": {
+      "x": 1300,
+      "y": 450
+     },
+     "color": "green",
+     "fontSize": 48,
+     "narration": "That's also a proposition. It's false, but it is definitely either true or false, so it counts.",
+     "content": "proposition (false)"
+    },
+    {
+     "id": "p3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 550
+     },
+     "fontSize": 54,
+     "narration": "Close the door!",
+     "content": "\"Close the door!\""
+    },
+    {
+     "id": "p3v",
+     "type": "write",
+     "position": {
+      "x": 1300,
+      "y": 550
+     },
+     "color": "red",
+     "fontSize": 48,
+     "narration": "That's a command. It can't be true or false, so it's not a proposition.",
+     "content": "NOT a proposition"
+    },
+    {
+     "id": "p4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "fontSize": 54,
+     "narration": "x plus one equals three.",
+     "content": "\"x + 1 = 3\""
+    },
+    {
+     "id": "p4v",
+     "type": "write",
+     "position": {
+      "x": 1300,
+      "y": 650
+     },
+     "color": "red",
+     "fontSize": 48,
+     "narration": "Not a proposition either, because we don't know x. It's true if x is two, and false otherwise.",
+     "content": "NOT a proposition"
+    },
+    {
+     "id": "letters",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "color": "blue",
+     "fontSize": 48,
+     "narration": "We give propositions short names, like p, q and r. Their truth value is T or F, which computer scientists often write as one and zero.",
+     "content": "Names: p, q, r ...     Values: T or F (1 or 0)"
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "The five connectives",
+   "events": [
+    {
+     "id": "c",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "We build bigger propositions from small ones using connectives. Here are the five you need.",
+     "content": "Logical connectives"
+    },
+    {
+     "id": "cs0",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "\\neg p",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The not symbol, a little hook, means not."
+    },
+    {
+     "id": "cn0",
+     "type": "write",
+     "position": {
+      "x": 640,
+      "y": 215
+     },
+     "color": "purple",
+     "fontSize": 54,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "NOT"
+    },
+    {
+     "id": "cr0",
+     "type": "write",
+     "position": {
+      "x": 1060,
+      "y": 215
+     },
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "read: \"not p\""
+    },
+    {
+     "id": "cs1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 335
+     },
+     "parts": [
+      {
+       "latex": "p \\wedge q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The upside-down V means and. Think of the A in And without the bar."
+    },
+    {
+     "id": "cn1",
+     "type": "write",
+     "position": {
+      "x": 640,
+      "y": 340
+     },
+     "color": "purple",
+     "fontSize": 54,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "AND"
+    },
+    {
+     "id": "cr1",
+     "type": "write",
+     "position": {
+      "x": 1060,
+      "y": 340
+     },
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "read: \"p and q\""
+    },
+    {
+     "id": "cs2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "parts": [
+      {
+       "latex": "p \\vee q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The V shape means or."
+    },
+    {
+     "id": "cn2",
+     "type": "write",
+     "position": {
+      "x": 640,
+      "y": 465
+     },
+     "color": "purple",
+     "fontSize": 54,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "OR"
+    },
+    {
+     "id": "cr2",
+     "type": "write",
+     "position": {
+      "x": 1060,
+      "y": 465
+     },
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "read: \"p or q\""
+    },
+    {
+     "id": "cs3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 585
+     },
+     "parts": [
+      {
+       "latex": "p \\rightarrow q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The arrow means implies: if p, then q."
+    },
+    {
+     "id": "cn3",
+     "type": "write",
+     "position": {
+      "x": 640,
+      "y": 590
+     },
+     "color": "purple",
+     "fontSize": 54,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "IMPLIES"
+    },
+    {
+     "id": "cr3",
+     "type": "write",
+     "position": {
+      "x": 1060,
+      "y": 590
+     },
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "read: \"if p then q\""
+    },
+    {
+     "id": "cs4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 710
+     },
+     "parts": [
+      {
+       "latex": "p \\leftrightarrow q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "And the double arrow means if and only if: both have the same truth value."
+    },
+    {
+     "id": "cn4",
+     "type": "write",
+     "position": {
+      "x": 640,
+      "y": 715
+     },
+     "color": "purple",
+     "fontSize": 54,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "IFF"
+    },
+    {
+     "id": "cr4",
+     "type": "write",
+     "position": {
+      "x": 1060,
+      "y": 715
+     },
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "read: \"p if and only if q\""
+    },
+    {
+     "id": "cnote",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 860
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "Some books and countries use other symbols, like a tilde for not, or an ampersand for and. They mean the same thing.",
+     "content": "Some books write ~p or p' for NOT, and & or . for AND."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "English to symbols",
+   "events": [
+    {
+     "id": "e",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's practise translating between English and symbols.",
+     "content": "From English to symbols"
+    },
+    {
+     "id": "e_p",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 56,
+     "narration": "Let p be: it is raining.",
+     "segments": [
+      {
+       "text": "p",
+       "color": "yellow"
+      },
+      {
+       "text": ": \"It is raining.\""
+      }
+     ]
+    },
+    {
+     "id": "e_q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 56,
+     "narration": "And q be: I take an umbrella.",
+     "segments": [
+      {
+       "text": "q",
+       "color": "yellow"
+      },
+      {
+       "text": ": \"I take an umbrella.\""
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 420
+     },
+     "parts": [
+      {
+       "latex": "\\neg p",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Not p means:"
+    },
+    {
+     "id": "e1t",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 425
+     },
+     "fontSize": 54,
+     "sync": "after",
+     "narration": "it is not raining.",
+     "content": "\"It is not raining.\""
+    },
+    {
+     "id": "e2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "parts": [
+      {
+       "latex": "p \\wedge q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "p and q:"
+    },
+    {
+     "id": "e2t",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 535
+     },
+     "fontSize": 54,
+     "sync": "after",
+     "narration": "it is raining and I take an umbrella.",
+     "content": "\"It is raining and I take an umbrella.\""
+    },
+    {
+     "id": "e3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "p \\rightarrow q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "p implies q:"
+    },
+    {
+     "id": "e3t",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 645
+     },
+     "fontSize": 54,
+     "sync": "after",
+     "narration": "if it rains, then I take an umbrella.",
+     "content": "\"If it rains, then I take an umbrella.\""
+    },
+    {
+     "id": "e4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 750
+     },
+     "parts": [
+      {
+       "latex": "\\neg p \\vee q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "And not p or q:"
+    },
+    {
+     "id": "e4t",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 755
+     },
+     "fontSize": 54,
+     "sync": "after",
+     "narration": "it is not raining, or I take an umbrella. Keep that one in mind, it comes back later!",
+     "content": "\"It is not raining, or I take an umbrella.\""
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "AND and OR truth tables",
+   "events": [
+    {
+     "id": "a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now, when is a compound proposition true? We use a truth table, which lists every possible case.",
+     "content": "When is AND / OR true?"
+    },
+    {
+     "id": "aoh0",
+     "type": "equation",
+     "position": {
+      "x": 200,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "p",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "Two propositions give four cases: both true, first true only, second true only, and both false."
+    },
+    {
+     "id": "aoh1",
+     "type": "equation",
+     "position": {
+      "x": 500,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "sync": "with"
+    },
+    {
+     "id": "aoh2",
+     "type": "equation",
+     "position": {
+      "x": 800,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "p \\wedge q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "sync": "with"
+    },
+    {
+     "id": "aoh3",
+     "type": "equation",
+     "position": {
+      "x": 1100,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "p \\vee q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "sync": "with"
+    },
+    {
+     "id": "aoln",
+     "type": "line",
+     "from": {
+      "x": 180,
+      "y": 285
+     },
+     "to": {
+      "x": 1360,
+      "y": 285
+     },
+     "color": "gray",
+     "sync": "with"
+    },
+    {
+     "id": "aor0c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 310
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "narration": "When both are true, and is true, and or is true."
+    },
+    {
+     "id": "aor0c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 310
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor0c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 310
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor0c3",
+     "type": "write",
+     "position": {
+      "x": 1120,
+      "y": 310
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor1c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 390
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "narration": "When only p is true, and is false, because and needs both. But or is true, because or needs at least one."
+    },
+    {
+     "id": "aor1c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 390
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor1c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 390
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor1c3",
+     "type": "write",
+     "position": {
+      "x": 1120,
+      "y": 390
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor2c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 470
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "narration": "Same when only q is true: and is false, or is true."
+    },
+    {
+     "id": "aor2c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 470
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor2c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 470
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor2c3",
+     "type": "write",
+     "position": {
+      "x": 1120,
+      "y": 470
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor3c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 550
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "narration": "When both are false, both and and or are false."
+    },
+    {
+     "id": "aor3c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 550
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor3c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 550
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "aor3c3",
+     "type": "write",
+     "position": {
+      "x": 1120,
+      "y": 550
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "ao1",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 330
+     },
+     "color": "purple",
+     "fontSize": 46,
+     "content": "AND: true only"
+    },
+    {
+     "id": "ao2",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 390
+     },
+     "color": "purple",
+     "fontSize": 46,
+     "narration": "So, and is true only when both parts are true.",
+     "content": "when BOTH true"
+    },
+    {
+     "id": "ao3",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 520
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "content": "OR: true when AT"
+    },
+    {
+     "id": "ao4",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 580
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "Or is true when at least one part is true. In logic, or includes the case where both are true. That's called inclusive or.",
+     "content": "LEAST ONE true"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "If ... then as a promise",
+   "events": [
+    {
+     "id": "i",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "The trickiest connective is implies. Think of it as a promise.",
+     "content": "If ... then: think of a promise"
+    },
+    {
+     "id": "i0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "I promise you: if it rains, I will take an umbrella. When have I broken my promise?",
+     "content": "Promise: \"If it rains, I will take an umbrella.\""
+    },
+    {
+     "id": "imh0",
+     "type": "equation",
+     "position": {
+      "x": 200,
+      "y": 300
+     },
+     "parts": [
+      {
+       "latex": "p",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "Let's go through the four cases."
+    },
+    {
+     "id": "imh1",
+     "type": "equation",
+     "position": {
+      "x": 500,
+      "y": 300
+     },
+     "parts": [
+      {
+       "latex": "q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "sync": "with"
+    },
+    {
+     "id": "imh2",
+     "type": "equation",
+     "position": {
+      "x": 800,
+      "y": 300
+     },
+     "parts": [
+      {
+       "latex": "p \\rightarrow q",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 54,
+     "sync": "with"
+    },
+    {
+     "id": "imln",
+     "type": "line",
+     "from": {
+      "x": 180,
+      "y": 385
+     },
+     "to": {
+      "x": 1060,
+      "y": 385
+     },
+     "color": "gray",
+     "sync": "with"
+    },
+    {
+     "id": "imr0c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 410
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "narration": "It rains and I take an umbrella. Promise kept: true."
+    },
+    {
+     "id": "imr0c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 410
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr0c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 410
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr1c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 490
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "narration": "It rains and I don't take an umbrella. I broke my promise! This is the only false case."
+    },
+    {
+     "id": "imr1c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 490
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr1c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 490
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr2c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 570
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "narration": "It doesn't rain, but I take an umbrella anyway. Did I break my promise? No. I only promised something about rainy days. True."
+    },
+    {
+     "id": "imr2c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 570
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr2c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 570
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr3c0",
+     "type": "write",
+     "position": {
+      "x": 220,
+      "y": 650
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "narration": "It doesn't rain and I don't take an umbrella. Promise not broken. True."
+    },
+    {
+     "id": "imr3c1",
+     "type": "write",
+     "position": {
+      "x": 520,
+      "y": 650
+     },
+     "color": "red",
+     "fontSize": 52,
+     "content": "F",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imr3c2",
+     "type": "write",
+     "position": {
+      "x": 820,
+      "y": 650
+     },
+     "color": "green",
+     "fontSize": 52,
+     "content": "T",
+     "sync": "after",
+     "gap": 0.05
+    },
+    {
+     "id": "imc",
+     "type": "circle",
+     "color": "red",
+     "target": "imr1c2"
+    },
+    {
+     "id": "i1",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 420
+     },
+     "color": "red",
+     "fontSize": 48,
+     "content": "Only false when"
+    },
+    {
+     "id": "i2",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 480
+     },
+     "color": "red",
+     "fontSize": 48,
+     "narration": "So p implies q is false only when p is true and q is false. In every other case, it is true.",
+     "content": "T -> F"
+    },
+    {
+     "id": "i3",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 640
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "content": "If p is false, p -> q"
+    },
+    {
+     "id": "i4",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 695
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "content": "is automatically true"
+    },
+    {
+     "id": "i5",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 750
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "When p is false, the implication is automatically true. Logicians call that vacuously true.",
+     "content": "(\"vacuously true\")"
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 190
+     },
+     "fontSize": 52,
+     "narration": "A proposition is a statement that is true or false.",
+     "content": "Proposition: a statement that is true or false."
+    },
+    {
+     "id": "u2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 280
+     },
+     "parts": [
+      {
+       "latex": "\\neg\\ \\text{not} \\quad \\wedge\\ \\text{and} \\quad \\vee\\ \\text{or} \\quad \\rightarrow\\ \\text{implies} \\quad \\leftrightarrow\\ \\text{iff}"
+      }
+     ],
+     "fontSize": 52,
+     "narration": "The five connectives are not, and, or, implies, and if and only if."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 390
+     },
+     "fontSize": 50,
+     "narration": "And needs both, or needs at least one, and implies is false only when true leads to false.",
+     "content": "AND: both.  OR: at least one.  p -> q: false only for T -> F."
+    },
+    {
+     "id": "q0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 510
+     },
+     "fontSize": 54,
+     "narration": "Your turn. p is: five is greater than three. q is: two is odd.",
+     "segments": [
+      {
+       "text": "Try it: ",
+       "color": "yellow"
+      },
+      {
+       "text": "p: \"5 > 3\"     q: \"2 is odd\""
+      }
+     ]
+    },
+    {
+     "id": "q1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 610
+     },
+     "parts": [
+      {
+       "latex": "p \\wedge q = \\,?\\qquad p \\vee q = \\,?\\qquad q \\rightarrow p = \\,?",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "Find the truth values of p and q, p or q, and q implies p. Pause and try."
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 4
+    },
+    {
+     "id": "a0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "fontSize": 52,
+     "narration": "First, p is true, and q is false, because two is even.",
+     "segments": [
+      {
+       "text": "p is T,  q is F",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "id": "a1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "parts": [
+      {
+       "latex": "p \\wedge q = F \\qquad p \\vee q = T \\qquad q \\rightarrow p = T",
+       "color": "green"
+      }
+     ],
+     "fontSize": 58,
+     "narration": "So p and q is false, because q is false. p or q is true, because p is true. And q implies p is true, because q is false, so the implication is vacuously true. Next time: negation, and, and or with bigger truth tables."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1696 @@
+{
+ "title": "States of Matter and the Kinetic Particle Theory",
+ "topic": "States of matter and the kinetic particle theory explained with particle diagrams",
+ "description": "Solids, liquids and gases explained with particle diagrams, the kinetic particle theory, and the names of every change of state.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Three states of matter",
+   "events": [
+    {
+     "id": "t",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Hello! Today we look inside everything around us, and see why solids, liquids and gases behave so differently.",
+     "content": "States of Matter"
+    },
+    {
+     "id": "t_ul",
+     "type": "underline",
+     "target": "t",
+     "color": "yellow"
+    },
+    {
+     "id": "m1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 250
+     },
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "First, a word: matter. Matter is anything that has mass and takes up space. Your phone, water, even the air you breathe.",
+     "content": "Matter = anything that has mass and takes up space"
+    },
+    {
+     "id": "m2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 60,
+     "narration": "Matter comes in three main states.",
+     "content": "Matter comes in 3 states:"
+    },
+    {
+     "id": "s_sol",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 490
+     },
+     "fontSize": 60,
+     "narration": "A solid, like ice, wood or a coin.",
+     "segments": [
+      {
+       "text": "solid",
+       "color": "blue"
+      },
+      {
+       "text": "     e.g. ice, wood, a coin"
+      }
+     ]
+    },
+    {
+     "id": "s_liq",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 590
+     },
+     "fontSize": 60,
+     "narration": "A liquid, like water, oil or milk.",
+     "segments": [
+      {
+       "text": "liquid",
+       "color": "green"
+      },
+      {
+       "text": "    e.g. water, oil, milk"
+      }
+     ]
+    },
+    {
+     "id": "s_gas",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 690
+     },
+     "fontSize": 60,
+     "narration": "And a gas, like steam, air or cooking gas.",
+     "segments": [
+      {
+       "text": "gas",
+       "color": "orange"
+      },
+      {
+       "text": "       e.g. steam, air, cooking gas"
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "color": "yellow",
+     "fontSize": 60,
+     "narration": "But why is ice hard, water runny, and steam invisible? The answer is tiny particles.",
+     "content": "Why are they so different?  Particles!"
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Particle diagrams",
+   "events": [
+    {
+     "id": "pd",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Everything is made of particles far too small to see. Let's draw them as little circles.",
+     "content": "Particle diagrams"
+    },
+    {
+     "id": "box0",
+     "type": "rectangle",
+     "position": {
+      "x": 160,
+      "y": 230
+     },
+     "size": {
+      "width": 460,
+      "height": 420
+     },
+     "color": "white",
+     "cornerRadius": 8,
+     "narration": "Here are three boxes: one for a solid, one for a liquid and one for a gas."
+    },
+    {
+     "id": "lab0",
+     "type": "write",
+     "position": {
+      "x": 310,
+      "y": 680
+     },
+     "color": "blue",
+     "fontSize": 58,
+     "sync": "with",
+     "content": "solid"
+    },
+    {
+     "id": "box1",
+     "type": "rectangle",
+     "position": {
+      "x": 720,
+      "y": 230
+     },
+     "size": {
+      "width": 460,
+      "height": 420
+     },
+     "color": "white",
+     "cornerRadius": 8,
+     "sync": "with"
+    },
+    {
+     "id": "lab1",
+     "type": "write",
+     "position": {
+      "x": 870,
+      "y": 680
+     },
+     "color": "green",
+     "fontSize": 58,
+     "sync": "with",
+     "content": "liquid"
+    },
+    {
+     "id": "box2",
+     "type": "rectangle",
+     "position": {
+      "x": 1280,
+      "y": 230
+     },
+     "size": {
+      "width": 460,
+      "height": 420
+     },
+     "color": "white",
+     "cornerRadius": 8,
+     "sync": "with"
+    },
+    {
+     "id": "lab2",
+     "type": "write",
+     "position": {
+      "x": 1430,
+      "y": 680
+     },
+     "color": "orange",
+     "fontSize": 58,
+     "sync": "with",
+     "content": "gas"
+    },
+    {
+     "id": "sol0",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 234,
+      "y": 326
+     },
+     "radius": 30,
+     "narration": "In a solid, the particles are packed tightly together in a neat, regular pattern. They cannot move around. They only vibrate, wobbling on the spot."
+    },
+    {
+     "id": "sol1",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 312,
+      "y": 326
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol2",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 390,
+      "y": 326
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol3",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 468,
+      "y": 326
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol4",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 546,
+      "y": 326
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol5",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 234,
+      "y": 398
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol6",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 312,
+      "y": 398
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol7",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 390,
+      "y": 398
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol8",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 468,
+      "y": 398
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol9",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 546,
+      "y": 398
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol10",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 234,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol11",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 312,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol12",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 390,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol13",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 468,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol14",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 546,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol15",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 234,
+      "y": 542
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol16",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 312,
+      "y": 542
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol17",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 390,
+      "y": 542
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol18",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 468,
+      "y": 542
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol19",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 546,
+      "y": 542
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol20",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 234,
+      "y": 614
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol21",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 312,
+      "y": 614
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol22",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 390,
+      "y": 614
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol23",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 468,
+      "y": 614
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "sol24",
+     "type": "circle",
+     "color": "blue",
+     "duration": 0.15,
+     "position": {
+      "x": 546,
+      "y": 614
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq0",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 790,
+      "y": 600
+     },
+     "radius": 30,
+     "narration": "In a liquid, the particles are still close together, touching, but there's no neat pattern. They can slide past each other. That's why a liquid can flow and be poured."
+    },
+    {
+     "id": "liq1",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 860,
+      "y": 590
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq2",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 935,
+      "y": 605
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq3",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 1010,
+      "y": 592
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq4",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 1085,
+      "y": 600
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq5",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 1110,
+      "y": 530
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq6",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 772,
+      "y": 530
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq7",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 838,
+      "y": 520
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq8",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 912,
+      "y": 535
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq9",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 990,
+      "y": 525
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq10",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 1050,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq11",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 880,
+      "y": 455
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq12",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 810,
+      "y": 460
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq13",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 955,
+      "y": 465
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq14",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 1120,
+      "y": 600
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "liq15",
+     "type": "circle",
+     "color": "green",
+     "duration": 0.15,
+     "position": {
+      "x": 762,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "gas0",
+     "type": "circle",
+     "color": "orange",
+     "duration": 0.15,
+     "position": {
+      "x": 1340,
+      "y": 300
+     },
+     "radius": 30,
+     "narration": "In a gas, the particles are far apart, with lots of empty space between them. They move very fast, in every direction, and bump into the walls."
+    },
+    {
+     "id": "gas1",
+     "type": "circle",
+     "color": "orange",
+     "duration": 0.15,
+     "position": {
+      "x": 1530,
+      "y": 290
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "gas2",
+     "type": "circle",
+     "color": "orange",
+     "duration": 0.15,
+     "position": {
+      "x": 1680,
+      "y": 360
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "gas3",
+     "type": "circle",
+     "color": "orange",
+     "duration": 0.15,
+     "position": {
+      "x": 1400,
+      "y": 470
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "gas4",
+     "type": "circle",
+     "color": "orange",
+     "duration": 0.15,
+     "position": {
+      "x": 1600,
+      "y": 520
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "gas5",
+     "type": "circle",
+     "color": "orange",
+     "duration": 0.15,
+     "position": {
+      "x": 1350,
+      "y": 600
+     },
+     "radius": 30,
+     "sync": "after",
+     "gap": 0.02
+    },
+    {
+     "id": "ga0",
+     "type": "arrow",
+     "from": {
+      "x": 1375,
+      "y": 300
+     },
+     "to": {
+      "x": 1420,
+      "y": 250
+     },
+     "color": "orange",
+     "narration": "These little arrows show the gas particles zooming around."
+    },
+    {
+     "id": "ga1",
+     "type": "arrow",
+     "from": {
+      "x": 1565,
+      "y": 290
+     },
+     "to": {
+      "x": 1600,
+      "y": 240
+     },
+     "color": "orange",
+     "sync": "with"
+    },
+    {
+     "id": "ga2",
+     "type": "arrow",
+     "from": {
+      "x": 1715,
+      "y": 360
+     },
+     "to": {
+      "x": 1730,
+      "y": 450
+     },
+     "color": "orange",
+     "sync": "with"
+    },
+    {
+     "id": "ga3",
+     "type": "arrow",
+     "from": {
+      "x": 1365,
+      "y": 470
+     },
+     "to": {
+      "x": 1330,
+      "y": 410
+     },
+     "color": "orange",
+     "sync": "with"
+    },
+    {
+     "id": "ga4",
+     "type": "arrow",
+     "from": {
+      "x": 1635,
+      "y": 520
+     },
+     "to": {
+      "x": 1690,
+      "y": 600
+     },
+     "color": "orange",
+     "sync": "with"
+    },
+    {
+     "id": "ga5",
+     "type": "arrow",
+     "from": {
+      "x": 1385,
+      "y": 600
+     },
+     "to": {
+      "x": 1440,
+      "y": 620
+     },
+     "color": "orange",
+     "sync": "with"
+    },
+    {
+     "id": "vib",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 780
+     },
+     "fontSize": 48,
+     "color": "white",
+     "narration": "So: solid particles vibrate, liquid particles slide past each other, and gas particles move fast everywhere.",
+     "content": "solid: vibrate only     liquid: slide past     gas: fast, everywhere"
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Comparing the states",
+   "events": [
+    {
+     "id": "ct",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's put it all in one table. This is exactly what exam questions ask for.",
+     "content": "Comparing the three states"
+    },
+    {
+     "id": "ch0",
+     "type": "write",
+     "position": {
+      "x": 590,
+      "y": 200
+     },
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "Solid, liquid, gas.",
+     "content": "Solid"
+    },
+    {
+     "id": "ch1",
+     "type": "write",
+     "position": {
+      "x": 1010,
+      "y": 200
+     },
+     "color": "green",
+     "fontSize": 52,
+     "sync": "with",
+     "content": "Liquid"
+    },
+    {
+     "id": "ch2",
+     "type": "write",
+     "position": {
+      "x": 1420,
+      "y": 200
+     },
+     "color": "orange",
+     "fontSize": 52,
+     "sync": "with",
+     "content": "Gas"
+    },
+    {
+     "id": "cline",
+     "type": "line",
+     "from": {
+      "x": 160,
+      "y": 280
+     },
+     "to": {
+      "x": 1800,
+      "y": 280
+     },
+     "color": "gray"
+    },
+    {
+     "id": "r00",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "Arrangement: solids are regular and close, liquids are random but still close, and gases are random and far apart.",
+     "content": "arrangement"
+    },
+    {
+     "id": "r01",
+     "type": "write",
+     "position": {
+      "x": 590,
+      "y": 310
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "regular, close"
+    },
+    {
+     "id": "r02",
+     "type": "write",
+     "position": {
+      "x": 1010,
+      "y": 310
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "random, close"
+    },
+    {
+     "id": "r03",
+     "type": "write",
+     "position": {
+      "x": 1420,
+      "y": 310
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "random, far apart"
+    },
+    {
+     "id": "r10",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 425
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "Movement: solids vibrate, liquids slide past each other, gases move fast in all directions.",
+     "content": "movement"
+    },
+    {
+     "id": "r11",
+     "type": "write",
+     "position": {
+      "x": 590,
+      "y": 425
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "vibrate only"
+    },
+    {
+     "id": "r12",
+     "type": "write",
+     "position": {
+      "x": 1010,
+      "y": 425
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "slide past"
+    },
+    {
+     "id": "r13",
+     "type": "write",
+     "position": {
+      "x": 1420,
+      "y": 425
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "fast, all directions"
+    },
+    {
+     "id": "r20",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 540
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "The forces holding particles together: very strong in solids, weaker in liquids, almost nothing in gases.",
+     "content": "forces"
+    },
+    {
+     "id": "r21",
+     "type": "write",
+     "position": {
+      "x": 590,
+      "y": 540
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "very strong"
+    },
+    {
+     "id": "r22",
+     "type": "write",
+     "position": {
+      "x": 1010,
+      "y": 540
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "weaker"
+    },
+    {
+     "id": "r23",
+     "type": "write",
+     "position": {
+      "x": 1420,
+      "y": 540
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "almost none"
+    },
+    {
+     "id": "r30",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 655
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "Shape: a solid keeps its own shape, a liquid takes the shape of its container, and a gas spreads out to fill the whole container.",
+     "content": "shape"
+    },
+    {
+     "id": "r31",
+     "type": "write",
+     "position": {
+      "x": 590,
+      "y": 655
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "fixed"
+    },
+    {
+     "id": "r32",
+     "type": "write",
+     "position": {
+      "x": 1010,
+      "y": 655
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "takes container's"
+    },
+    {
+     "id": "r33",
+     "type": "write",
+     "position": {
+      "x": 1420,
+      "y": 655
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "fills container"
+    },
+    {
+     "id": "r40",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 770
+     },
+     "color": "purple",
+     "fontSize": 44,
+     "narration": "Volume: solids and liquids have a fixed volume, but a gas can be squashed into a smaller space, because its particles have lots of space between them.",
+     "content": "volume"
+    },
+    {
+     "id": "r41",
+     "type": "write",
+     "position": {
+      "x": 590,
+      "y": 770
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "fixed"
+    },
+    {
+     "id": "r42",
+     "type": "write",
+     "position": {
+      "x": 1010,
+      "y": 770
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "fixed"
+    },
+    {
+     "id": "r43",
+     "type": "write",
+     "position": {
+      "x": 1420,
+      "y": 770
+     },
+     "fontSize": 40,
+     "sync": "after",
+     "gap": 0.05,
+     "content": "changes (squashable)"
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "The kinetic particle theory",
+   "events": [
+    {
+     "id": "kt",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "All of this is explained by one big idea, called the kinetic particle theory.",
+     "content": "The kinetic particle theory"
+    },
+    {
+     "id": "k0",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 56,
+     "narration": "Kinetic just means to do with movement. Kinetic energy is the energy something has because it is moving.",
+     "segments": [
+      {
+       "text": "kinetic",
+       "color": "purple"
+      },
+      {
+       "text": " = to do with movement"
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 320
+     },
+     "fontSize": 56,
+     "narration": "The theory has three simple ideas. One: all matter is made of tiny particles.",
+     "content": "1. All matter is made of tiny particles."
+    },
+    {
+     "id": "k2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 420
+     },
+     "fontSize": 56,
+     "narration": "Two: the particles are always moving, even in a solid, where they vibrate.",
+     "content": "2. The particles are always moving."
+    },
+    {
+     "id": "k3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "fontSize": 56,
+     "narration": "Three: when we heat the particles, they gain kinetic energy, so they move faster.",
+     "content": "3. Heat them -> they move faster."
+    },
+    {
+     "id": "k3h",
+     "type": "highlight",
+     "target": "k3",
+     "color": "yellow"
+    },
+    {
+     "id": "k4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 660
+     },
+     "fontSize": 50,
+     "narration": "So temperature is really a measure of how fast the particles are moving, on average. Hot means fast. Cold means slow.",
+     "segments": [
+      {
+       "text": "temperature",
+       "color": "orange"
+      },
+      {
+       "text": " tells us how fast the particles move on average"
+      }
+     ]
+    },
+    {
+     "id": "k5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "That's why ice melts when you heat it: the particles vibrate so strongly that they break out of their neat pattern and start to slide past each other.",
+     "content": "Melting: the particles vibrate so much they break out of their pattern."
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Changes of state",
+   "events": [
+    {
+     "id": "cs",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now let's name every change of state.",
+     "content": "Changes of state"
+    },
+    {
+     "id": "st0",
+     "type": "rectangle",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "size": {
+      "width": 330,
+      "height": 130
+     },
+     "color": "blue",
+     "cornerRadius": 8,
+     "narration": "Here are our three states, side by side."
+    },
+    {
+     "id": "stl0",
+     "type": "write",
+     "position": {
+      "x": 230,
+      "y": 430
+     },
+     "color": "blue",
+     "fontSize": 60,
+     "sync": "with",
+     "content": "SOLID"
+    },
+    {
+     "id": "st1",
+     "type": "rectangle",
+     "position": {
+      "x": 800,
+      "y": 400
+     },
+     "size": {
+      "width": 330,
+      "height": 130
+     },
+     "color": "green",
+     "cornerRadius": 8,
+     "sync": "with"
+    },
+    {
+     "id": "stl1",
+     "type": "write",
+     "position": {
+      "x": 870,
+      "y": 430
+     },
+     "color": "green",
+     "fontSize": 60,
+     "sync": "with",
+     "content": "LIQUID"
+    },
+    {
+     "id": "st2",
+     "type": "rectangle",
+     "position": {
+      "x": 1440,
+      "y": 400
+     },
+     "size": {
+      "width": 330,
+      "height": 130
+     },
+     "color": "orange",
+     "cornerRadius": 8,
+     "sync": "with"
+    },
+    {
+     "id": "stl2",
+     "type": "write",
+     "position": {
+      "x": 1510,
+      "y": 430
+     },
+     "color": "orange",
+     "fontSize": 60,
+     "sync": "with",
+     "content": "GAS"
+    },
+    {
+     "id": "a1",
+     "type": "arrow",
+     "from": {
+      "x": 500,
+      "y": 430
+     },
+     "to": {
+      "x": 790,
+      "y": 430
+     },
+     "color": "red",
+     "narration": "Heating a solid turns it into a liquid. That's called melting."
+    },
+    {
+     "id": "a1l",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 340
+     },
+     "color": "red",
+     "fontSize": 48,
+     "sync": "with",
+     "content": "melting"
+    },
+    {
+     "id": "a2",
+     "type": "arrow",
+     "from": {
+      "x": 790,
+      "y": 500
+     },
+     "to": {
+      "x": 500,
+      "y": 500
+     },
+     "color": "cyan",
+     "narration": "Cooling a liquid turns it back into a solid. That's freezing."
+    },
+    {
+     "id": "a2l",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 540
+     },
+     "color": "cyan",
+     "fontSize": 48,
+     "sync": "with",
+     "content": "freezing"
+    },
+    {
+     "id": "a3",
+     "type": "arrow",
+     "from": {
+      "x": 1140,
+      "y": 430
+     },
+     "to": {
+      "x": 1430,
+      "y": 430
+     },
+     "color": "red",
+     "narration": "Heating a liquid turns it into a gas. That's boiling, or evaporation when it happens slowly at the surface, like wet clothes drying."
+    },
+    {
+     "id": "a3l",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 280
+     },
+     "color": "red",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "boiling /"
+    },
+    {
+     "id": "a3m",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 340
+     },
+     "color": "red",
+     "fontSize": 46,
+     "sync": "with",
+     "content": "evaporation"
+    },
+    {
+     "id": "a4",
+     "type": "arrow",
+     "from": {
+      "x": 1430,
+      "y": 500
+     },
+     "to": {
+      "x": 1140,
+      "y": 500
+     },
+     "color": "cyan",
+     "narration": "Cooling a gas turns it back into a liquid. That's condensation, like water drops forming on a cold bottle."
+    },
+    {
+     "id": "a4l",
+     "type": "write",
+     "position": {
+      "x": 1170,
+      "y": 540
+     },
+     "color": "cyan",
+     "fontSize": 48,
+     "sync": "with",
+     "content": "condensation"
+    },
+    {
+     "id": "key",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "fontSize": 50,
+     "narration": "Notice: going right needs heat in. Going left gives heat out.",
+     "segments": [
+      {
+       "text": "red arrows = heat in",
+       "color": "red"
+      },
+      {
+       "text": "      "
+      },
+      {
+       "text": "blue arrows = heat out",
+       "color": "cyan"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "color": "purple",
+     "fontSize": 50,
+     "narration": "And a few solids, like iodine and dry ice, skip the liquid state and turn straight into a gas. That's called sublimation.",
+     "content": "Solid -> gas directly = sublimation (e.g. iodine, dry ice)"
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "su",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up.",
+     "content": "Summary"
+    },
+    {
+     "id": "u1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "fontSize": 52,
+     "color": "blue",
+     "narration": "A solid: particles close and regular, they only vibrate, so it has a fixed shape and volume.",
+     "content": "Solid: close, regular, vibrate. Fixed shape and volume."
+    },
+    {
+     "id": "u2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 290
+     },
+     "fontSize": 52,
+     "color": "green",
+     "narration": "A liquid: particles close but random, they slide, so it has a fixed volume but takes the shape of its container.",
+     "content": "Liquid: close, random, slide. Fixed volume, no fixed shape."
+    },
+    {
+     "id": "u3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "fontSize": 52,
+     "color": "orange",
+     "narration": "A gas: particles far apart and fast, with no fixed shape or volume.",
+     "content": "Gas: far apart, fast. No fixed shape or volume."
+    },
+    {
+     "id": "u4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "fontSize": 52,
+     "narration": "And heating gives the particles more kinetic energy, so they move faster.",
+     "content": "Heating = more kinetic energy = faster particles."
+    },
+    {
+     "id": "q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 610
+     },
+     "color": "yellow",
+     "fontSize": 56,
+     "narration": "Your turn: why can you squash a gas, like in a bicycle pump, but not a solid? Pause and think.",
+     "content": "Try it: why can you squash a gas but not a solid?"
+    },
+    {
+     "id": "qp",
+     "type": "pause",
+     "duration": 3
+    },
+    {
+     "id": "ans1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 730
+     },
+     "color": "green",
+     "fontSize": 50,
+     "narration": "Answer: gas particles have lots of empty space between them,",
+     "content": "Gas particles have lots of empty space between them,"
+    },
+    {
+     "id": "ans2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 810
+     },
+     "color": "green",
+     "fontSize": 50,
+     "narration": "so they can be pushed closer together. In a solid, the particles are already touching, so there's no space to squash. Next time: heating and cooling curves!",
+     "content": "so they can be pushed closer. Solid particles already touch."
+    }
+   ]
+  }
+ ]
+}
