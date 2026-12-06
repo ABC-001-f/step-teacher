@@ -1,7 +1,4 @@
 # Topic queue for the autopilot: one lesson topic per line, made top to bottom.
 # Topics already made successfully are skipped (see history.json); a topic that fails twice is skipped.
 # When the queue is empty, Gemini picks a new topic in the niche from config.json.
-How to solve linear equations with variables on both sides
-Solving quadratic equations by completing the square
-Newton's second law: worked examples with friction
-Balancing chemical equations step by step
+# Add one-off topics below (one per line); they are made before the scheme of work.

@@ -8,7 +8,7 @@ name: Autopilot video
 
 on:
   schedule:
-    - cron: "0 6 * * *" # every day at 06:00 UTC - change to taste (e.g. "0 */8 * * *" = 3 videos/day)
+    - cron: "0 6,18 * * *" # two videos a day, 06:00 and 18:00 UTC (07:00 and 19:00 in Nigeria)
   workflow_dispatch:
     inputs:
       topic:
