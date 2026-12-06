@@ -12,5 +12,19 @@
     "youtubeUrl": "https://youtu.be/9t9y7_g_d0k",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-06T15:21:07+00:00",
+    "status": "success",
+    "topic": "Place value and reading large whole numbers up to billions",
+    "stream": "junior",
+    "course": "Junior Secondary Maths 1",
+    "lessonNo": 1,
+    "title": "Place Value and Reading Large Numbers up to Billions",
+    "duration": 323.1,
+    "video": "place-value-and-reading-large-numbers-up_1920x1080_30fps_20261206-150054.mp4",
+    "youtubeUrl": "https://youtu.be/XjP5tpXNRjk",
+    "step": "done",
+    "error": null
   }
 ]
