@@ -1,0 +1,70 @@
+# title: Discrete Mathematics
+# level: first- and second-year university computer science / mathematics student
+# equivalents: Nigeria CSC/MTH 100-200 level (NUC) · UK first-year CS Discrete Maths · US college Discrete Mathematics · India B.Tech CSE year 1-2 (Discrete Structures) · IB DP Maths AA/AI
+# exams: university exams, GATE CS, A-level Further Mathematics (Decision), Putnam-style practice
+# playlist: Discrete Mathematics for Computer Science | Sets, Counting, Graphs & Number Theory
+#
+# --- Sets ---
+Sets, elements, subsets and set-builder notation
+Union, intersection, difference and complement with Venn diagrams
+Power sets and Cartesian products
+Proving set identities with membership tables and element arguments
+Inclusion-exclusion principle for two and three sets
+#
+# --- Relations ---
+Relations as sets of ordered pairs, digraphs and matrices
+Reflexive, symmetric, antisymmetric and transitive relations
+Equivalence relations and equivalence classes (partitions)
+Partial orders and drawing Hasse diagrams
+Composition of relations and transitive closure with Warshall's algorithm
+#
+# --- Functions ---
+Functions: domain, codomain and range
+Injective, surjective and bijective functions
+Composition of functions and inverse functions
+Floor and ceiling functions in computer science
+Countable and uncountable sets: Cantor's diagonal argument
+#
+# --- Counting ---
+Sum rule and product rule for counting
+Permutations: arrangements with and without repetition
+Combinations and choosing committees
+Permutations of multisets (arranging letters with repeats)
+Stars and bars: combinations with repetition
+Pascal's triangle and the binomial theorem
+Pigeonhole principle and generalised pigeonhole principle
+Introduction to discrete probability: counting outcomes
+#
+# --- Recurrence relations ---
+Recursive sequences and recurrence relations from problems
+Solving recurrences by iteration (unrolling)
+Solving linear homogeneous recurrences with the characteristic equation
+Fibonacci numbers and a closed-form solution
+#
+# --- Graph theory ---
+Graphs: vertices, edges, degree and the handshaking lemma
+Types of graphs: simple, complete, bipartite and directed
+Representing graphs with adjacency matrices and adjacency lists
+Paths, cycles and connectivity in graphs
+Euler paths and circuits: the Königsberg bridges problem
+Hamiltonian paths and cycles
+Graph isomorphism: checking whether two graphs are the same
+Planar graphs and Euler's formula V - E + F = 2
+Graph colouring and chromatic number
+#
+# --- Trees ---
+Trees and their properties: why a tree on n vertices has n - 1 edges
+Rooted trees, spanning trees and terminology
+Prefix, infix and postfix notation from expression trees
+#
+# --- Number theory for computing ---
+Divisibility and the division algorithm
+Primes and prime factorisation for computer science
+Greatest common divisor using the Euclidean algorithm
+Extended Euclidean algorithm and Bézout's identity
+Modular arithmetic and congruences
+Modular inverses and solving linear congruences
+Fast modular exponentiation by repeated squaring
+Fermat's little theorem and Euler's totient function
+Chinese remainder theorem with a worked example
+RSA encryption: generating keys, encrypting and decrypting by hand

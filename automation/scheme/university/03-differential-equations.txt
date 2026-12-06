@@ -1,0 +1,51 @@
+# title: Differential Equations
+# level: second-year university student (200 level, STEM)
+# equivalents: Nigeria 200 level MTH · Ghana Level 200 · Kenya second-year · South Africa second-year · UK first/second-year · US college Differential Equations · India B.Sc/B.Tech year 1-2
+# exams: university exams, GATE, MIT 18.03-style
+# playlist: Differential Equations | First Order · Second Order · Laplace Transforms · Fourier Series · PDEs
+#
+# --- First-order ODEs ---
+Classifying differential equations: order, linearity and verifying solutions
+First-order linear ODEs and the integrating factor method
+Exact differential equations and the test for exactness
+Finding integrating factors that make an equation exact
+Homogeneous first-order ODEs using the substitution y = vx
+Bernoulli differential equations
+Existence and uniqueness theorem for first-order initial value problems
+Autonomous equations, equilibrium solutions and phase lines
+Modelling with first-order ODEs: Newton's law of cooling and mixing tanks
+#
+# --- Second-order linear ODEs ---
+Second-order homogeneous ODEs with constant coefficients: distinct real roots
+Repeated roots and complex roots of the auxiliary equation
+The Wronskian and linear independence of solutions
+Reduction of order
+Method of undetermined coefficients
+Variation of parameters
+Cauchy-Euler equations
+Spring-mass systems: free, damped and forced oscillations
+Resonance and beats in forced oscillations
+#
+# --- Laplace transforms ---
+Laplace transform: definition and transforms of basic functions
+Inverse Laplace transforms using partial fractions
+Solving initial value problems with the Laplace transform
+The unit step function and the second shifting theorem
+The Dirac delta function and impulse response
+The convolution theorem for Laplace transforms
+#
+# --- Systems of ODEs ---
+Systems of first-order linear ODEs using the eigenvalue method
+Phase portraits: nodes, saddles, spirals and centres
+Linear systems with complex or repeated eigenvalues
+Nonlinear systems: linearisation at equilibrium points
+The predator-prey (Lotka-Volterra) model
+#
+# --- Series solutions, Fourier series & PDEs ---
+Power series solutions about an ordinary point
+The Frobenius method about a regular singular point
+Fourier series of periodic functions
+Fourier sine and cosine series (half-range expansions)
+The heat equation solved by separation of variables
+The wave equation solved by separation of variables
+Laplace's equation on a rectangle

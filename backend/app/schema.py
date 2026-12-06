@@ -662,6 +662,22 @@ class Defaults(Model):
     rate: int = Field(0, ge=-50, le=100)
 
 
+class Promo(Model):
+    """Bottom ribbon advertising an app (autopilot adds it for some courses).
+
+    Shown for `show` seconds at `start`, then every `every` seconds, never while the
+    Like & Subscribe card is on screen. `icon` is a data: URL or a project file path.
+    """
+
+    name: str = Field(min_length=1, max_length=60)
+    subtitle: str = Field("", max_length=60)
+    icon: str | None = None
+    messages: list[str] = Field(default_factory=list, max_length=8)
+    start: float = Field(20, ge=0)
+    every: float = Field(150, ge=20)
+    show: float = Field(12, ge=3, le=60)
+
+
 class Script(Model):
     version: int = SCHEMA_VERSION
     title: str = "Untitled lesson"
@@ -672,6 +688,7 @@ class Script(Model):
     defaults: Defaults = Field(default_factory=Defaults)
     scenes: list[Scene] = Field(min_length=1)
     audioTracks: list[AudioTrack] = Field(default_factory=list)
+    promo: Promo | None = None
     duration: float = Field(0, ge=0)  # computed
 
     @field_validator("palette")

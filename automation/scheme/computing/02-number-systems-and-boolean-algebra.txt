@@ -1,0 +1,65 @@
+# title: Number Systems & Boolean Algebra
+# level: secondary school to first-year university computer science student
+# equivalents: Nigeria CSC 100-200 level (NUC) · UK GCSE & A-level Computer Science · US AP CSP & college Computer Organization · India B.Tech CSE year 1 (Digital Logic) · IB DP CS
+# exams: GCSE Computer Science, A-level Computer Science, AP Computer Science Principles, GATE CS, university exams, WAEC/NECO Computer Studies
+# playlist: Number Systems & Boolean Algebra | Binary, Logic Gates & Digital Logic
+#
+# --- Number bases ---
+Place value in denary, binary, octal and hexadecimal
+Converting binary to denary and denary to binary by repeated division
+Converting between binary and hexadecimal using nibbles
+Converting between binary and octal by grouping bits in threes
+Converting any base to any base via denary (base 5, base 7 examples)
+Converting fractional decimal numbers to binary by repeated multiplication
+Bits, bytes, nibbles and units: kibibyte versus kilobyte
+#
+# --- Binary arithmetic ---
+Binary addition with carries and detecting overflow
+Binary subtraction with borrowing
+Binary multiplication by shift-and-add
+Logical and arithmetic binary shifts and their effect on value
+Binary coded decimal (BCD) representation and BCD addition
+#
+# --- Signed numbers ---
+Sign and magnitude representation of negative binary numbers
+One's complement representation and its two zeros
+Two's complement: representing negative integers in 8 bits
+Subtraction using two's complement addition
+Range of signed and unsigned n-bit integers and overflow detection
+#
+# --- Real numbers and characters ---
+Fixed-point binary numbers and their precision
+Floating-point representation: mantissa and exponent in two's complement
+Normalising floating-point binary numbers
+IEEE 754 single precision: converting a decimal number to 32-bit float
+Rounding errors, underflow and why 0.1 + 0.2 is not 0.3
+Character encoding: ASCII, extended ASCII and Unicode (UTF-8) explained
+Error detection with parity bits and checksums
+Hamming code: detecting and correcting a single-bit error
+#
+# --- Boolean algebra and logic gates ---
+Logic gates AND, OR, NOT, NAND, NOR, XOR and XNOR with truth tables
+Drawing logic circuits from Boolean expressions
+Writing a Boolean expression and truth table from a logic circuit
+Boolean algebra laws and identities for simplification
+De Morgan's theorem applied to logic circuits
+Simplifying Boolean expressions algebraically step by step
+Sum of products (SOP) and product of sums (POS) with minterms and maxterms
+Building any circuit using only NAND gates (universal gates)
+#
+# --- Karnaugh maps ---
+Karnaugh maps for two and three variables
+Four-variable Karnaugh maps and grouping rules
+Karnaugh maps with don't-care conditions
+Simplifying product of sums with a Karnaugh map
+Quine-McCluskey tabular minimisation method
+#
+# --- Combinational and sequential circuits ---
+Half adder and full adder circuits traced bit by bit
+Ripple-carry adder and adder-subtractor circuit
+Multiplexers and demultiplexers explained with truth tables
+Decoders and encoders in digital logic
+SR latch built from NOR gates traced step by step
+D flip-flop and clock edge triggering
+JK and T flip-flops with characteristic tables
+Registers and binary counters built from flip-flops

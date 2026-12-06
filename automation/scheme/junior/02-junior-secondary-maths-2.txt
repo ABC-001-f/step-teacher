@@ -1,0 +1,48 @@
+# title: Junior Secondary Maths 2
+# level: second-year junior secondary student (age 11-13)
+# equivalents: Nigeria JSS 2 · Ghana JHS 2 · Kenya Grade 8 · South Africa Grade 8 · UK Year 8 (KS3) · US Grade 7-8 · India Class 7-8 · IB MYP 2
+# exams: BECE, KS3 maths, Common Entrance 13+, state Grade 8 assessments
+# playlist: Junior Secondary Maths 2 | JSS 2 · JHS 2 · Year 8 · Grade 8 · Class 7-8
+#
+# --- Number ---
+Number bases: converting from base ten to binary and other bases
+Converting numbers from other bases to base ten
+Adding and subtracting binary numbers
+Laws of indices for multiplication and division of powers
+Zero and negative indices
+Standard form (scientific notation) for large and small numbers
+Rounding to significant figures and estimating calculations
+# --- Everyday arithmetic ---
+Percentage increase and decrease
+Profit and loss as a percentage of cost price
+Simple interest: finding interest, principal, rate and time
+Discount, VAT and sales tax calculations
+Direct proportion and the unitary method
+Inverse proportion word problems
+Speed, distance and time calculations
+# --- Algebra ---
+Expanding single brackets and simplifying
+Factorising expressions by taking out a common factor
+Solving linear equations with brackets and unknowns on both sides
+Solving linear equations involving fractions
+Solving linear inequalities and showing them on a number line
+Changing the subject of a simple formula
+Number patterns and sequences: term-to-term rules
+Finding the nth term of an arithmetic sequence
+Drawing straight line graphs from a table of values
+Finding the gradient of a straight line from its graph
+# --- Geometry ---
+Angles formed by parallel lines and a transversal: corresponding, alternate and co-interior
+Interior and exterior angles of polygons
+Constructing triangles with a ruler and compasses
+Constructing perpendicular bisectors and angle bisectors
+Area of trapeziums and compound shapes
+Circumference and area of a circle
+Three-figure bearings and scale drawings
+Reflection and translation on a coordinate grid
+Rotation about a point on a coordinate grid
+# --- Statistics and probability ---
+Grouped frequency tables and frequency polygons
+Drawing and interpreting pie charts
+Introduction to probability: the probability scale and outcomes
+Calculating the probability of a single event

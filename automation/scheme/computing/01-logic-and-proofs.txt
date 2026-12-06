@@ -1,0 +1,63 @@
+# title: Logic & Proofs
+# level: first-year university computer science / mathematics student
+# equivalents: Nigeria CSC/MTH 100-200 level (NUC) · UK first-year CS · US college Discrete Math · India B.Tech CSE year 1 · IB DP CS · South Africa/Kenya/Ghana first-year CS
+# exams: university exams, GATE CS, A-level Computer Science, AP Computer Science Principles
+# playlist: Logic & Proofs | Discrete Maths for Computer Science
+#
+# --- Propositional logic ---
+Propositions, truth values and logical connectives explained
+Negation, conjunction and disjunction with truth tables
+Conditional statements: understanding if-then and when an implication is true
+Converse, inverse and contrapositive of an implication with worked examples
+Biconditional (if and only if) and exclusive or (XOR) truth tables
+Building truth tables for compound propositions step by step
+Order of precedence of logical operators and bracketing compound statements
+Translating English sentences into propositional logic
+Tautologies, contradictions and contingencies identified with truth tables
+#
+# --- Logical equivalence ---
+Logical equivalence: proving two statements equivalent with a truth table
+De Morgan's laws for propositions proved and applied
+Laws of logic: identity, domination, idempotent, absorption and distributive laws
+Simplifying compound propositions using the laws of logic step by step
+Rewriting implications as disjunctions and proving equivalences algebraically
+Disjunctive normal form (DNF) and conjunctive normal form (CNF) from a truth table
+Functionally complete sets of connectives: expressing everything with NAND
+#
+# --- Predicate logic ---
+Predicates and propositional functions with domains of discourse
+Universal and existential quantifiers explained with examples
+Negating quantified statements using De Morgan's laws for quantifiers
+Nested quantifiers: reading and translating statements with two quantifiers
+Order of nested quantifiers and why "for all x there exists y" differs from "there exists y for all x"
+Translating English into predicate logic with quantifiers
+Free and bound variables and the scope of a quantifier
+#
+# --- Rules of inference ---
+Valid arguments and argument forms checked with truth tables
+Modus ponens, modus tollens and hypothetical syllogism
+Disjunctive syllogism, addition, simplification and conjunction rules
+Constructing a formal proof of validity using rules of inference
+Spotting fallacies: affirming the consequent and denying the antecedent
+Resolution rule and proof by resolution for clauses
+Rules of inference for quantified statements: instantiation and generalisation
+#
+# --- Proof techniques ---
+Direct proof: proving statements about odd and even integers
+Proof by contrapositive with worked number examples
+Proof by contradiction: proving the square root of 2 is irrational
+Proof that there are infinitely many primes by contradiction
+Proof by cases and exhaustive proof
+Existence proofs and counterexamples to disprove a universal statement
+Proving biconditional (if and only if) statements in two directions
+#
+# --- Mathematical induction ---
+Principle of mathematical induction: base case and inductive step
+Induction proof for the sum of the first n natural numbers
+Induction proof for sums of squares and geometric series
+Proving divisibility results by mathematical induction
+Proving inequalities by induction such as 2^n > n
+Strong induction and proving every integer has a prime factorisation
+Well-ordering principle and its link to induction
+Structural induction on recursively defined sets and strings
+Loop invariants: using induction to prove a loop is correct

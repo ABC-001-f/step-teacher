@@ -1,0 +1,60 @@
+# title: A-level, AP and JEE Physics
+# level: pre-university student (age 17-19)
+# equivalents: UK A-level Physics · US AP Physics 1, 2 and C · India Class 11-12 JEE/NEET · IB DP Physics HL · Nigeria JAMB/Post-UTME and PHY 101 preparation · Ghana/Kenya pre-university
+# exams: A-level, AP Physics 1, AP Physics 2, AP Physics C, JEE Main, JEE Advanced, NEET, IB DP
+# playlist: A-level, AP & JEE Physics | Advanced pre-university problem solving
+#
+# --- Calculus-based kinematics ---
+Velocity and acceleration as derivatives of position: worked calculus problems
+Finding displacement by integrating velocity with variable acceleration
+Relative velocity: rain-umbrella and boat crossing a river problems
+Projectile on an inclined plane: range along the slope
+#
+# --- Advanced dynamics ---
+Atwood machine and pulley-block systems with constraint relations
+Blocks on a rough inclined plane: limiting friction and angle of repose
+Pseudo forces and solving problems in an accelerating frame
+Work done by a variable force and the work-energy theorem
+Conservative forces, potential energy curves and equilibrium points
+Vertical circular motion: minimum speed at the top of the loop
+Banking of roads with and without friction
+#
+# --- Momentum and collisions ---
+Elastic collisions in one dimension: deriving final velocities
+Inelastic collisions and the coefficient of restitution
+Two-dimensional collisions using momentum components
+Centre of mass of a system of particles and motion of the centre of mass
+Variable mass systems: rocket thrust and the rocket equation
+#
+# --- Rotational dynamics ---
+Moment of inertia of rods, rings and discs; parallel and perpendicular axis theorems
+Torque and angular acceleration: tau = I alpha with worked problems
+Rolling without slipping down an incline: acceleration of sphere vs cylinder
+Conservation of angular momentum: spinning skater and merging discs
+Rotational kinetic energy and power in rotating systems
+#
+# --- Fields ---
+Gravitational potential energy and orbital energy of satellites
+Kepler's laws and deriving T squared proportional to r cubed
+Comparing gravitational and electric fields: field strength and potential graphs
+Electric potential of a system of point charges and equipotential surfaces
+Deflection of an electron beam between charged plates
+Mass spectrometer and velocity selector calculations
+Magnetic field of a circular loop and the Biot-Savart law application
+#
+# --- Circuit analysis ---
+Kirchhoff's current and voltage laws: solving a two-loop circuit
+Charging a capacitor through a resistor: exponential growth and time constant
+Discharging a capacitor: Q = Q0 e^(-t/RC) and using log graphs
+RL circuits: growth and decay of current in an inductor
+#
+# --- Thermal physics ---
+Internal energy and the first law of thermodynamics for gases
+PV diagrams: work done in isothermal, isobaric and adiabatic processes
+Kinetic theory: deriving pV = 1/3 Nm c-squared and RMS speed
+#
+# --- Quantum and nuclear numericals ---
+Photon momentum, radiation pressure and photoelectric numericals for JEE
+Bohr model: radius, energy and velocity of electron in the nth orbit
+Radioactive decay law: decay constant, activity and N = N0 e^(-lambda t)
+Q-value of nuclear reactions and binding energy per nucleon curve

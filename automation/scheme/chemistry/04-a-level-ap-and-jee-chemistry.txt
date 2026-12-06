@@ -1,0 +1,58 @@
+# title: A-level, AP and JEE Chemistry
+# level: pre-university chemistry student (age 16-19)
+# equivalents: UK A-level Chemistry · US AP Chemistry · India Class 11-12 (JEE/NEET) · IB DP Chemistry HL · Nigeria JAMB/Post-UTME & IJMB · South Africa Grade 12 extension · Kenya/Ghana pre-university
+# exams: A-level, AP Chemistry, JEE Main, JEE Advanced, NEET, IB DP, JAMB UTME, Cambridge International AS & A Level
+# playlist: A-level, AP & JEE Chemistry | Pre-university Physical, Inorganic & Organic Chemistry
+#
+# --- Advanced energetics ---
+Hess's law and enthalpy cycles using enthalpies of formation and combustion
+Lattice enthalpy and Born-Haber cycle calculations
+Enthalpy of solution and hydration energy cycles
+Entropy: predicting signs of ΔS and calculating ΔS from standard entropies
+Gibbs free energy ΔG = ΔH - TΔS and feasibility of reactions
+Finding the temperature at which a reaction becomes feasible
+# --- Equilibrium constants ---
+Writing Kc expressions and calculating Kc from equilibrium amounts
+ICE table calculations for equilibrium concentrations
+Kp from partial pressures and mole fractions
+Relationship between Kp and Kc using Δn
+# --- Acid-base equilibria ---
+Brønsted-Lowry acids, bases and conjugate pairs
+Ka, pKa and calculating pH of weak acids
+Kw and pH of strong bases and pOH calculations
+Buffer solutions: Henderson-Hasselbalch pH calculations
+pH titration curves and choosing an indicator
+Solubility product Ksp and the common ion effect
+# --- Kinetics ---
+Rate equations: orders of reaction from initial-rate data
+Concentration-time and rate-concentration graphs for zero, first and second order
+Half-life of first-order reactions and the rate constant
+Rate-determining step and proposing reaction mechanisms
+Effect of temperature on k: introduction to the Arrhenius equation
+# --- Electrochemistry ---
+Standard electrode potentials and the standard hydrogen electrode
+Calculating EMF of electrochemical cells and predicting feasibility
+Fuel cells and rechargeable batteries with half-equations
+# --- Transition metals ---
+Transition metal electron configurations and variable oxidation states
+Complex ions: ligands, coordination number and shapes
+Why transition metal complexes are coloured: d-orbital splitting
+Ligand substitution reactions and the chelate effect
+Redox titrations with potassium manganate(VII) calculations
+Iodine-thiosulfate titration calculations
+# --- Organic mechanisms ---
+Free radical substitution of alkanes: initiation, propagation and termination
+Electrophilic addition to alkenes and Markovnikov's rule
+Nucleophilic substitution of halogenoalkanes: SN1 and SN2 introduced
+Elimination of halogenoalkanes to form alkenes
+Nucleophilic addition to aldehydes and ketones with HCN
+Electrophilic substitution of benzene: nitration mechanism
+Friedel-Crafts alkylation and acylation mechanisms
+Optical isomerism and chiral centres
+Amines, amides and amino acids: basicity and peptide bonds
+Organic synthesis routes: multi-step conversion problems
+# --- Spectroscopy basics ---
+Mass spectrometry: molecular ion peak and fragmentation patterns
+Infrared spectroscopy: identifying functional groups from absorption bands
+Carbon-13 NMR: counting carbon environments
+Proton NMR: chemical shift, integration and splitting patterns

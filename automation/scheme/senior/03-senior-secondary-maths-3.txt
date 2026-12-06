@@ -1,0 +1,43 @@
+# title: Senior Secondary Maths 3
+# level: final-year senior secondary student (age 16-18)
+# equivalents: Nigeria SSS 3 · Ghana SHS 3 · Kenya Form 4 · South Africa Grade 12 (matric) · UK Year 11 / Year 12 · US Algebra 2-Precalculus (Grade 11-12) · India Class 11-12 · IB DP
+# exams: WAEC, NECO, WASSCE, JAMB UTME, KCSE, NSC matric, GCSE, IGCSE, SAT, CBSE boards
+# playlist: Senior Secondary Maths 3 | SSS 3 · SHS 3 · Form 4 · Grade 12 matric · exam revision
+#
+# --- Algebra and functions ---
+Algebraic proof: odd, even and consecutive numbers
+Introduction to complex numbers: i, adding, subtracting and multiplying
+Rational functions: sketching graphs and finding asymptotes
+Exponential and logarithmic models: growth, decay and half-life problems
+Recurrence relations and sequences defined by u(n+1) = f(u(n))
+Series word problems: savings, loans and population growth
+Solving equations numerically by iteration
+Transformations of the plane using 2x2 matrices
+# --- Binomial expansion ---
+Expanding (a + b)^n using Pascal's triangle
+The binomial theorem: finding a specific term in an expansion
+# --- Trigonometry ---
+Radian measure: converting between degrees and radians
+Compound angle formulas for sin(A + B) and cos(A + B)
+# --- Calculus ---
+Introduction to differentiation: the gradient of a curve from first principles
+Differentiating polynomials using the power rule
+Equations of tangents and normals to a curve
+Stationary points: finding maxima and minima
+Optimisation word problems using differentiation
+Introduction to integration as the reverse of differentiation
+Definite integrals and the area under a curve
+Kinematics: displacement, velocity and acceleration using calculus
+# --- Graphs of motion and rates ---
+Velocity-time graphs: acceleration and distance travelled
+Estimating area under a curve with the trapezium rule
+# --- Statistics and probability ---
+The binomial probability distribution
+Linear regression: finding the equation of the line of best fit
+# --- Exam revision ---
+WAEC/WASSCE-style past question walkthrough: indices, logarithms and surds
+WAEC/NECO-style past question walkthrough: quadratic equations and graphs
+GCSE/IGCSE-style past question walkthrough: circle theorems and trigonometry
+KCSE/NSC-style past question walkthrough: sequences, series and calculus
+JAMB/SAT-style multiple choice speed techniques: algebra and statistics
+Exam revision: mixed mensuration and coordinate geometry problems

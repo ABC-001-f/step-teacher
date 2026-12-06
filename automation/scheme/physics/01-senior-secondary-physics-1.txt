@@ -1,0 +1,68 @@
+# title: Senior Secondary Physics 1
+# level: senior secondary student (age 14-16)
+# equivalents: Nigeria SSS 1 Physics · Ghana SHS 1 · Kenya Form 2 · South Africa Grade 10 Physical Sciences · UK GCSE Physics · US Physics 1 · India Class 9-10 · IB MYP Sciences
+# exams: WAEC, NECO, WASSCE, KCSE, GCSE, IGCSE, NSC
+# playlist: Senior Secondary Physics 1 | SSS 1 · GCSE · Grade 10
+#
+# --- Measurement and units ---
+SI base units, derived units and checking equations with dimensions
+Converting units and using prefixes from nano to giga with worked examples
+Standard form and significant figures in physics calculations
+Reading a vernier caliper and micrometer screw gauge with zero error correction
+Measurement errors: random vs systematic errors, accuracy and precision
+#
+# --- Scalars and vectors ---
+Scalar and vector quantities with examples and how to represent vectors as arrows
+Adding two vectors by the triangle and parallelogram method (scale drawing)
+Resolving a force into horizontal and vertical components using sine and cosine
+Finding the resultant of perpendicular forces with Pythagoras and bearing
+#
+# --- Motion in a straight line ---
+Distance vs displacement and speed vs velocity with worked problems
+Acceleration and solving problems with v = u + at
+The four equations of uniformly accelerated motion and choosing the right one
+Reading distance-time graphs: gradient as speed
+Velocity-time graphs: finding acceleration from the gradient and distance from the area
+Free fall and objects thrown vertically upward: time to reach maximum height
+#
+# --- Forces and Newton's laws ---
+Types of forces: weight, normal reaction, tension, friction and drawing free-body diagrams
+Newton's first law, inertia and balanced forces
+Newton's second law F = ma: resultant force problems step by step
+Newton's third law: identifying action-reaction pairs correctly
+Mass vs weight and calculating weight on Earth and the Moon
+Static and kinetic friction: coefficient of friction calculations
+Objects in a lift: apparent weight when accelerating up and down
+Two connected blocks on a table pulled by a string: finding acceleration and tension
+Momentum, impulse and force-time graphs with worked examples
+Conservation of linear momentum in simple collisions and explosions
+Moments, the principle of moments and balancing a metre rule
+Centre of gravity, stability and conditions for equilibrium
+Hooke's law, spring constant and the force-extension graph
+#
+# --- Work, energy and power ---
+Work done by a force, including force at an angle to displacement
+Kinetic energy and gravitational potential energy calculations
+Conservation of mechanical energy: falling objects and a swinging pendulum
+Power as rate of doing work and efficiency of energy transfers
+#
+# --- Simple machines ---
+Mechanical advantage, velocity ratio and efficiency of machines
+Levers, pulleys and pulley systems: velocity ratio and effort calculations
+Inclined plane and screw jack as machines: worked examples
+#
+# --- Density and pressure ---
+Density calculations and finding density of irregular solids by displacement
+Pressure in solids and liquids: P = F/A and P = h rho g
+Atmospheric pressure, the mercury barometer and the U-tube manometer
+Pascal's principle and the hydraulic press calculation
+Archimedes' principle, upthrust and apparent loss in weight
+Law of flotation and relative density with the hydrometer
+#
+# --- Heat basics ---
+Temperature scales: converting between Celsius, Kelvin and Fahrenheit
+Specific heat capacity and calculating heat energy Q = mc delta T
+Method of mixtures: final temperature when hot and cold substances mix
+Specific latent heat of fusion and vaporisation with heating curve graphs
+Linear expansivity of solids and gaps in railway lines
+Heat transfer by conduction, convection and radiation explained with diagrams

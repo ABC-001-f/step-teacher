@@ -1,0 +1,1142 @@
+{
+ "title": "SI Base Units, Derived Units and Dimensional Analysis",
+ "topic": "SI base units, derived units and checking equations with dimensions",
+ "description": "Learn the seven SI base units, build derived units like the newton and joule, and use dimensions to check if a physics equation is consistent.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Number times unit",
+   "events": [
+    {
+     "id": "title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "SI Units and Dimensions",
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Welcome! Today we learn the SI units that every physicist in the world uses, and a clever trick for checking equations."
+    },
+    {
+     "id": "title_ul",
+     "type": "underline",
+     "target": "title",
+     "color": "yellow"
+    },
+    {
+     "id": "q1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 260
+     },
+     "segments": [
+      {
+       "text": "\"The table is 2 long.\"  "
+      },
+      {
+       "text": "2 what?",
+       "color": "red"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "If I say the table is two long, you should ask: two what? Two metres? Two centimetres? Two feet?"
+    },
+    {
+     "id": "q2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "segments": [
+      {
+       "text": "quantity  =  "
+      },
+      {
+       "text": "number",
+       "color": "blue"
+      },
+      {
+       "text": "  x  "
+      },
+      {
+       "text": "unit",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "A physical quantity always has two parts: a number, and a unit."
+    },
+    {
+     "id": "q3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "segments": [
+      {
+       "text": "length  =  "
+      },
+      {
+       "text": "2",
+       "color": "blue"
+      },
+      {
+       "text": "  x  "
+      },
+      {
+       "text": "metre",
+       "color": "green"
+      },
+      {
+       "text": "  =  2 m"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "So the length is two times one metre, which we write as two m."
+    },
+    {
+     "id": "si1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "segments": [
+      {
+       "text": "SI",
+       "color": "purple"
+      },
+      {
+       "text": " = International System of Units"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "So that scientists everywhere agree, the world uses one system called the SI, the International System of Units."
+    },
+    {
+     "id": "si2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 780
+     },
+     "content": "used in Nigeria, the UK, India, Kenya, South Africa, the USA labs...",
+     "color": "blue",
+     "fontSize": 48,
+     "narration": "It is used in every physics syllabus, from WAEC and GCSE to JEE."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "The seven base units",
+   "events": [
+    {
+     "id": "b_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "content": "The 7 SI base units",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "The SI is built on just seven base units. Every other unit is made from these."
+    },
+    {
+     "id": "h1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "content": "Quantity",
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "For each quantity, we have a unit and a symbol."
+    },
+    {
+     "id": "h2",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 200
+     },
+     "content": "Unit",
+     "color": "purple",
+     "fontSize": 56,
+     "sync": "with"
+    },
+    {
+     "id": "h3",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 200
+     },
+     "content": "Symbol",
+     "color": "purple",
+     "fontSize": 56,
+     "sync": "with"
+    },
+    {
+     "id": "h_line",
+     "type": "line",
+     "from": {
+      "x": 160,
+      "y": 285
+     },
+     "to": {
+      "x": 1700,
+      "y": 285
+     },
+     "color": "gray"
+    },
+    {
+     "id": "t0a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "content": "length",
+     "fontSize": 54,
+     "narration": "Length is measured in metres, symbol small m."
+    },
+    {
+     "id": "t0b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 310
+     },
+     "content": "metre",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t0c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 310
+     },
+     "content": "m",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t1a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 398
+     },
+     "content": "mass",
+     "fontSize": 54,
+     "narration": "Mass in kilograms, k g. Notice the base unit of mass is the kilogram, not the gram."
+    },
+    {
+     "id": "t1b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 398
+     },
+     "content": "kilogram",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t1c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 398
+     },
+     "content": "kg",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t2a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 486
+     },
+     "content": "time",
+     "fontSize": 54,
+     "narration": "Time in seconds, small s."
+    },
+    {
+     "id": "t2b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 486
+     },
+     "content": "second",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t2c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 486
+     },
+     "content": "s",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t3a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 574
+     },
+     "content": "electric current",
+     "fontSize": 54,
+     "narration": "Electric current in amperes, capital A."
+    },
+    {
+     "id": "t3b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 574
+     },
+     "content": "ampere",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t3c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 574
+     },
+     "content": "A",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t4a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 662
+     },
+     "content": "temperature",
+     "fontSize": 54,
+     "narration": "Temperature in kelvin, capital K."
+    },
+    {
+     "id": "t4b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 662
+     },
+     "content": "kelvin",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t4c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 662
+     },
+     "content": "K",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t5a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 750
+     },
+     "content": "amount of substance",
+     "fontSize": 54,
+     "narration": "Amount of substance, which chemists use a lot, in moles, m o l."
+    },
+    {
+     "id": "t5b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 750
+     },
+     "content": "mole",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t5c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 750
+     },
+     "content": "mol",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t6a",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 838
+     },
+     "content": "luminous intensity",
+     "fontSize": 54,
+     "narration": "And luminous intensity, the brightness of a light source, in candelas, c d."
+    },
+    {
+     "id": "t6b",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 838
+     },
+     "content": "candela",
+     "fontSize": 54,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "t6c",
+     "type": "write",
+     "position": {
+      "x": 1450,
+      "y": 838
+     },
+     "content": "cd",
+     "fontSize": 54,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "kg_c",
+     "type": "circle",
+     "target": "t1b",
+     "color": "yellow",
+     "narration": "Remember this one: kilogram is a base unit. Exam questions love it."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Derived units",
+   "events": [
+    {
+     "id": "d_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "content": "Derived units",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "All other units are called derived units. We derive them from the base units, using the formula for the quantity."
+    },
+    {
+     "id": "d1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "content": "area = length x length",
+     "fontSize": 58,
+     "narration": "Area is length times length,"
+    },
+    {
+     "id": "d1e",
+     "type": "equation",
+     "position": {
+      "x": 1050,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "\\mathrm{m} \\times \\mathrm{m} = "
+      },
+      {
+       "latex": "\\mathrm{m}^2",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so its unit is metre times metre, metre squared."
+    },
+    {
+     "id": "d2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "content": "volume = length x length x length",
+     "fontSize": 58,
+     "narration": "Volume is three lengths multiplied,"
+    },
+    {
+     "id": "d2e",
+     "type": "equation",
+     "position": {
+      "x": 1250,
+      "y": 340
+     },
+     "parts": [
+      {
+       "latex": "\\mathrm{m}^3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so metre cubed."
+    },
+    {
+     "id": "d3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "content": "speed = distance / time",
+     "fontSize": 58,
+     "narration": "Speed is distance divided by time,"
+    },
+    {
+     "id": "d3e",
+     "type": "equation",
+     "position": {
+      "x": 1050,
+      "y": 470
+     },
+     "parts": [
+      {
+       "latex": "\\frac{\\mathrm{m}}{\\mathrm{s}} = "
+      },
+      {
+       "latex": "\\mathrm{m\\,s^{-1}}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so metres divided by seconds. Scientists write it as m s to the minus one."
+    },
+    {
+     "id": "d3n",
+     "type": "narration",
+     "narration": "Don't worry about the little minus one. It is just a short way of writing divided by, or per. So m s to the minus one simply means metres per second, like a car going ten metres every second."
+    },
+    {
+     "id": "d_tip",
+     "type": "equation",
+     "position": {
+      "x": 1150,
+      "y": 100
+     },
+     "parts": [
+      {
+       "latex": "\\text{tip: } \\mathrm{s^{-1}} \\text{ means per second}",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 46,
+     "sync": "with"
+    },
+    {
+     "id": "d4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 630
+     },
+     "content": "acceleration = change in velocity / time",
+     "fontSize": 58,
+     "narration": "Acceleration is change in velocity divided by time,"
+    },
+    {
+     "id": "d4e",
+     "type": "equation",
+     "position": {
+      "x": 1350,
+      "y": 620
+     },
+     "parts": [
+      {
+       "latex": "\\mathrm{m\\,s^{-2}}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so metres per second, per second: m s to the minus two."
+    },
+    {
+     "id": "d5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 760
+     },
+     "content": "density = mass / volume",
+     "fontSize": 58,
+     "narration": "And density is mass divided by volume,"
+    },
+    {
+     "id": "d5e",
+     "type": "equation",
+     "position": {
+      "x": 1050,
+      "y": 760
+     },
+     "parts": [
+      {
+       "latex": "\\mathrm{kg\\,m^{-3}}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so kilograms per metre cubed."
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "The newton and the joule",
+   "events": [
+    {
+     "id": "n_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "content": "Units with special names",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Some derived units are used so often that they get their own names. Let's build the newton."
+    },
+    {
+     "id": "n1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "F = m\\,a"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Newton's second law says force equals mass times acceleration."
+    },
+    {
+     "id": "n2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "parts": [
+      {
+       "latex": "\\text{unit of } F = \\mathrm{kg} \\times \\mathrm{m\\,s^{-2}}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So the unit of force is kilogram times metre per second squared."
+    },
+    {
+     "id": "n3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "parts": [
+      {
+       "latex": "= \\mathrm{kg\\,m\\,s^{-2}}"
+      },
+      {
+       "latex": "= \\mathrm{N}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "That's kilogram metre per second squared, and we call it one newton, capital N."
+    },
+    {
+     "id": "n3c",
+     "type": "circle",
+     "target": "n3#1",
+     "color": "green"
+    },
+    {
+     "id": "j1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 620
+     },
+     "parts": [
+      {
+       "latex": "W = F \\times d"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Work done is force times distance moved."
+    },
+    {
+     "id": "j2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 750
+     },
+     "parts": [
+      {
+       "latex": "\\text{unit} = \\mathrm{N\\,m} = \\mathrm{kg\\,m^2\\,s^{-2}}"
+      },
+      {
+       "latex": "= \\mathrm{J}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "So its unit is newton metre, which is kilogram metre squared per second squared. We call it the joule, capital J."
+    },
+    {
+     "id": "j_note",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 620
+     },
+     "content": "named after scientists:",
+     "color": "blue",
+     "fontSize": 46
+    },
+    {
+     "id": "j_note2",
+     "type": "write",
+     "position": {
+      "x": 1250,
+      "y": 685
+     },
+     "content": "Newton, Joule, Watt...",
+     "color": "blue",
+     "fontSize": 46,
+     "narration": "These units are named after scientists, so the symbol is a capital letter, but the word newton is written in small letters."
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Dimensions",
+   "events": [
+    {
+     "id": "m_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "content": "Dimensions",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now for the clever trick. Forget the units for a moment and look only at what kind of quantity something is. That's called its dimensions."
+    },
+    {
+     "id": "m1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "segments": [
+      {
+       "text": "mass  ->  "
+      },
+      {
+       "text": "[M]",
+       "color": "purple"
+      },
+      {
+       "text": "     length  ->  "
+      },
+      {
+       "text": "[L]",
+       "color": "purple"
+      },
+      {
+       "text": "     time  ->  "
+      },
+      {
+       "text": "[T]",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "Mass has dimension capital M, length is L, and time is T. The square brackets just mean: the dimension of. Think of them as labels for the kind of thing we are measuring."
+    },
+    {
+     "id": "m2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "content": "velocity = length / time",
+     "fontSize": 56,
+     "narration": "Velocity is length divided by time,"
+    },
+    {
+     "id": "m2e",
+     "type": "equation",
+     "position": {
+      "x": 1000,
+      "y": 335
+     },
+     "parts": [
+      {
+       "latex": "[L\\,T^{-1}]",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so its dimensions are L T to the minus one."
+    },
+    {
+     "id": "m3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "content": "acceleration = velocity / time",
+     "fontSize": 56,
+     "narration": "Acceleration is velocity divided by time,"
+    },
+    {
+     "id": "m3e",
+     "type": "equation",
+     "position": {
+      "x": 1000,
+      "y": 455
+     },
+     "parts": [
+      {
+       "latex": "[L\\,T^{-2}]",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so L T to the minus two."
+    },
+    {
+     "id": "m4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 580
+     },
+     "content": "force = mass x acceleration",
+     "fontSize": 56,
+     "narration": "Force is mass times acceleration,"
+    },
+    {
+     "id": "m4e",
+     "type": "equation",
+     "position": {
+      "x": 1000,
+      "y": 575
+     },
+     "parts": [
+      {
+       "latex": "[M\\,L\\,T^{-2}]",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "so M L T to the minus two."
+    },
+    {
+     "id": "m5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 730
+     },
+     "content": "Pure numbers (like 2 or 1/2) have NO dimensions.",
+     "color": "blue",
+     "fontSize": 54,
+     "narration": "Pure numbers, like two or one half, have no dimensions at all. Keep that in mind."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Checking an equation",
+   "events": [
+    {
+     "id": "c_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "content": "Checking an equation",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Here's the rule: in a correct equation, every term must have the same dimensions. Let's check a famous one."
+    },
+    {
+     "id": "c_eq",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 200
+     },
+     "parts": [
+      {
+       "latex": "s"
+      },
+      {
+       "latex": "="
+      },
+      {
+       "latex": "u\\,t",
+       "color": "blue"
+      },
+      {
+       "latex": "+"
+      },
+      {
+       "latex": "\\tfrac{1}{2}\\,a\\,t^2",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "s equals u t plus one half a t squared. s is displacement, u is starting velocity, a is acceleration and t is time."
+    },
+    {
+     "id": "c1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "parts": [
+      {
+       "latex": "[s] = [L]"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The left side, s, is a length: L."
+    },
+    {
+     "id": "c2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 450
+     },
+     "parts": [
+      {
+       "latex": "[u\\,t] = [L\\,T^{-1}]\\,[T] = [L]",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "u t is velocity times time: L T to the minus one, times T. The T's cancel, leaving L."
+    },
+    {
+     "id": "c3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "[\\tfrac{1}{2}\\,a\\,t^2] = [L\\,T^{-2}]\\,[T^2] = [L]",
+       "color": "orange"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "One half a t squared: the half has no dimensions, and L T to the minus two times T squared gives L."
+    },
+    {
+     "id": "c_ok",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "content": "Every term is [L]  ->  the equation is consistent  ✓",
+     "color": "green",
+     "fontSize": 56,
+     "narration": "Every term is a length, so the equation is dimensionally consistent. It passes the test."
+    },
+    {
+     "id": "c_bad",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "content": "Is  v = u + a t²  correct?",
+     "fontSize": 56,
+     "narration": "What about v equals u plus a t squared?"
+    },
+    {
+     "id": "c_bad2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 880
+     },
+     "parts": [
+      {
+       "latex": "[a\\,t^2] = [L] \\;\\neq\\; [v] = [L\\,T^{-1}] \\quad \\text{wrong!}",
+       "color": "red"
+      }
+     ],
+     "fontSize": 56,
+     "narration": "a t squared is a length, but v is a velocity. They don't match, so this equation must be wrong."
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary",
+   "events": [
+    {
+     "id": "s_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 90
+     },
+     "content": "Summary",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up."
+    },
+    {
+     "id": "s1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "content": "1. 7 SI base units: m, kg, s, A, K, mol, cd",
+     "fontSize": 58,
+     "narration": "One: there are seven SI base units: metre, kilogram, second, ampere, kelvin, mole and candela."
+    },
+    {
+     "id": "s2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "content": "2. Derived units come from formulas, e.g. the newton",
+     "fontSize": 58,
+     "narration": "Two: derived units come from the formulas, like the newton, kilogram metre per second squared."
+    },
+    {
+     "id": "s3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 410
+     },
+     "content": "3. Dimensions: [M], [L], [T]",
+     "fontSize": 58,
+     "narration": "Three: dimensions tell us what kind of quantity something is: mass, length or time."
+    },
+    {
+     "id": "s4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 510
+     },
+     "content": "4. Every term in a correct equation has the same dimensions",
+     "fontSize": 58,
+     "narration": "Four: every term in a correct equation has the same dimensions."
+    },
+    {
+     "id": "s5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "content": "Warning: dimensions cannot check numbers like 1/2 !",
+     "color": "red",
+     "fontSize": 56,
+     "narration": "But be careful: dimensions can't tell you if a number like one half is right, because numbers have no dimensions. So a consistent equation can still be wrong."
+    },
+    {
+     "id": "s6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "content": "Next: converting units with prefixes, from nano to giga",
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "Next time, we'll convert units using prefixes, from nano to giga. See you there!"
+    }
+   ]
+  }
+ ]
+}

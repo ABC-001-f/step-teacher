@@ -1,0 +1,60 @@
+# title: University Waves, Optics and Thermodynamics
+# level: first/second-year university physics or engineering student
+# equivalents: Nigeria PHY 103/PHY 203/PHY 205 (NUC) · UK first/second-year Waves, Optics and Thermal Physics · US Physics 2/3 and Thermal Physics · India B.Sc./B.Tech year 1-2 · Ghana/Kenya/South Africa university physics
+# exams: university exams, GATE Physics, JAM Physics, Physics GRE
+# playlist: University Waves, Optics & Thermodynamics | PHY 103 · PHY 203 · Thermal Physics
+#
+# --- Waves ---
+Deriving the wave equation for a stretched string
+Travelling wave solutions y = A sin(kx - omega t): phase, wave number and phase velocity
+Energy and power transmitted by a wave on a string
+Superposition, standing waves and normal modes of a string fixed at both ends
+Reflection and transmission of waves at a boundary between two strings
+Group velocity vs phase velocity and dispersion relations
+Fourier series of a square wave and a sawtooth wave
+Sound intensity, the decibel scale and the inverse square law
+Relativistic Doppler effect for light and redshift
+#
+# --- Geometrical optics ---
+Fermat's principle and deriving the laws of reflection and refraction
+Refraction at a single spherical surface and the lensmaker's equation
+Thick lenses and combinations of thin lenses: equivalent focal length
+Matrix methods in paraxial optics: ray transfer matrices
+Spherical and chromatic aberration and the achromatic doublet
+#
+# --- Interference ---
+Young's double-slit experiment: fringe spacing and intensity distribution
+Thin-film interference: soap films and anti-reflection coatings
+Newton's rings: finding the radius of curvature of a lens
+Michelson interferometer: fringe counting and measuring wavelength
+#
+# --- Diffraction and polarisation ---
+Single-slit Fraunhofer diffraction: minima positions and intensity pattern
+Diffraction grating: orders, resolving power and dispersion
+Rayleigh criterion and the resolving power of a telescope
+Polarisation: Malus's law and Brewster's angle
+Birefringence, quarter-wave plates and circular polarisation
+#
+# --- Thermodynamics ---
+Zeroth law, temperature and the equation of state
+Work in quasi-static processes and the first law of thermodynamics
+Heat capacities Cp and Cv of an ideal gas and Mayer's relation
+Adiabatic process: deriving PV^gamma = constant and work done
+Heat engines and the Carnot cycle efficiency
+Otto and Diesel cycles: efficiency calculations
+Refrigerators and heat pumps: coefficient of performance
+Second law of thermodynamics: Kelvin-Planck and Clausius statements
+Entropy change in reversible and irreversible processes
+Entropy change of mixing and free expansion of a gas
+Thermodynamic potentials: internal energy, enthalpy, Helmholtz and Gibbs functions
+Maxwell's thermodynamic relations and how to derive them
+Clausius-Clapeyron equation and phase transitions
+Van der Waals equation and the critical point
+#
+# --- Kinetic theory and statistical physics ---
+Maxwell-Boltzmann speed distribution: most probable, mean and RMS speeds
+Equipartition of energy and molar heat capacity of gases
+Mean free path and transport phenomena: viscosity and thermal conduction
+Boltzmann distribution and the partition function of a two-level system
+Blackbody radiation: Stefan-Boltzmann law and Wien's displacement law
+Thermal conduction: Fourier's law and heat flow through composite walls

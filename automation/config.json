@@ -1,10 +1,32 @@
 {
   "_help": "Settings for the GitHub autopilot (python -m app.autopilot). Edit and commit to change what gets made.",
-  "niche": "all school and university subjects: maths, physics, chemistry, biology, computer science, economics, accounting, geography and English",
-  "level": "high-school and first-year university student",
+  "niche": "maths, physics, chemistry, logic and computer science, from junior secondary school to university",
+  "level": "senior secondary / first-year university student",
   "sceneCount": null,
   "aspect": "16:9",
-  "notes": "Teach like a friendly tutor: one idea per step, fully worked examples, finish with a short recap.",
+  "notes": "Teach a complete novice so that anyone can follow: easy, clear, short sentences, everyday words and everyday examples (money, food, football, phones). One new idea at a time; define every new word and every symbol the first time it appears; never skip a step; say WHY before HOW; finish with a short recap and one practice question. Viewers come from many countries (Nigeria, Ghana, Kenya, South Africa, UK, US, India and more): use SI units, neutral examples with varied names, and when notation or words differ between countries mention both (e.g. 'gradient, also called slope').",
+  "scheme": {
+    "_help": "Lessons come from automation/scheme/<stream>/*.txt (one topic per line). Each run takes the next stream in 'rotation'; inside a stream, courses go in file-name order. topics.txt still goes first, for one-off requests.",
+    "enabled": true,
+    "rotation": [
+      "junior",
+      "physics",
+      "senior",
+      "chemistry",
+      "advanced",
+      "computing",
+      "university",
+      "physics-university",
+      "chemistry-university"
+    ]
+  },
+  "frameCheck": {
+    "_help": "After rendering, Gemini looks at still frames (one request) and the scenes with major layout/maths problems are rewritten and rendered again once.",
+    "enabled": true,
+    "maxFrames": 14,
+    "fix": true,
+    "maxFixScenes": 4
+  },
   "render": {
     "width": 1920,
     "height": 1080,
@@ -32,5 +54,25 @@
       "Step Teacher"
     ],
     "descriptionFooter": "▶ More lessons: subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.\n#StepTeacher #StepByStep #Education"
-  }
+  },
+  "promos": [
+    {
+      "_help": "For courses whose title/level/equivalents/exams match 'match' (a regular expression): add 'description' to the YouTube description and show 'banner' as a ribbon at the bottom of the video.",
+      "match": "JAMB|\\b1\\d\\d\\b",
+      "description": "📲 Want to understand this better and practise CBT tests? Get the Decode100 learning app on Google Play: https://play.google.com/store/apps/details?id=ng.com.sochibuike.decode100",
+      "banner": {
+        "name": "Decode100",
+        "subtitle": "On Google Play",
+        "icon": "branding/decode100-icon.png",
+        "messages": [
+          "JAMB Master: notes for every topic, practice questions with explanations and UTME exam simulations",
+          "University 100 level: lectures, tutorials, notes and CBT practice tests",
+          "Search \"Decode100\" on Google Play"
+        ],
+        "start": 20,
+        "every": 150,
+        "show": 12
+      }
+    }
+  ]
 }

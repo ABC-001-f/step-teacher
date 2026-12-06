@@ -1,0 +1,71 @@
+# title: Senior Secondary Physics 2
+# level: senior secondary student (age 15-17)
+# equivalents: Nigeria SSS 2 Physics · Ghana SHS 2 · Kenya Form 3 · South Africa Grade 11 Physical Sciences · UK GCSE/IGCSE Physics (higher) · US Physics 1 · India Class 11 · IB DP Physics SL
+# exams: WAEC, NECO, WASSCE, KCSE, GCSE, IGCSE, NSC, JAMB UTME
+# playlist: Senior Secondary Physics 2 | SSS 2 · IGCSE · Grade 11
+#
+# --- Projectiles ---
+Horizontal projectile: object thrown off a cliff, time of flight and range
+Projectile launched at an angle: maximum height, time of flight and range formulas
+Maximum range at 45 degrees and complementary launch angles
+#
+# --- Circular motion and gravitation ---
+Angular velocity, period and frequency in uniform circular motion
+Centripetal acceleration and centripetal force calculations
+Car rounding a bend and a stone whirled in a vertical circle
+Newton's law of universal gravitation and calculating gravitational force
+Acceleration due to gravity at height h above the Earth's surface
+Satellite orbits, orbital speed and geostationary satellites
+Escape velocity derivation and calculation for Earth and the Moon
+#
+# --- Simple harmonic motion ---
+Simple harmonic motion: displacement, amplitude, period and frequency
+Simple pendulum period and finding g from a T-squared vs length graph
+Mass on a spring: period of oscillation and energy in SHM
+#
+# --- Waves and sound ---
+Transverse and longitudinal waves: wavelength, amplitude and wave speed v = f lambda
+Reading displacement-distance and displacement-time graphs of waves
+Reflection, refraction, diffraction and interference of waves
+Stationary waves: nodes, antinodes and harmonics on a stretched string
+Sound waves: speed of sound, echoes and calculating distance from echo time
+Resonance tube: closed pipe and open pipe harmonics with end correction
+Pitch, loudness, quality of sound and beats frequency
+Doppler effect for sound: moving source and moving observer
+#
+# --- Light, reflection and refraction ---
+Laws of reflection and images formed by a plane mirror
+Images in two inclined plane mirrors: number of images formula
+Concave and convex mirrors: ray diagrams and the mirror formula
+Magnification by curved mirrors with worked numerical examples
+Laws of refraction, Snell's law and refractive index calculations
+Real and apparent depth calculations
+Critical angle and total internal reflection in optical fibres
+Refraction through a triangular prism and minimum deviation
+Converging and diverging lenses: drawing ray diagrams for all object positions
+Lens formula 1/f = 1/u + 1/v and magnification with sign convention
+Power of a lens and correcting short sight and long sight
+Simple microscope, compound microscope and astronomical telescope magnification
+Dispersion of white light and the electromagnetic spectrum
+#
+# --- Thermal physics and gas laws ---
+Kinetic theory of matter and explaining gas pressure
+Boyle's law: pressure-volume calculations and the P vs 1/V graph
+Charles's law and absolute zero from a volume-temperature graph
+Pressure law and the general gas equation PV/T = constant
+Ideal gas equation PV = nRT with worked examples
+Vapour pressure, boiling point and relative humidity
+#
+# --- Current electricity ---
+Electric charge, current and potential difference: Q = It and V = W/Q
+Ohm's law and the current-voltage graphs of resistor, lamp and diode
+Resistivity and how length and area affect resistance
+Resistors in series and parallel: finding equivalent resistance
+EMF, internal resistance and terminal voltage of a cell
+Cells in series and parallel and the maximum power transfer
+Solving a mixed series-parallel circuit for every current and voltage
+Electrical energy and power: P = IV, kWh and electricity bill calculations
+Metre bridge and Wheatstone bridge: finding an unknown resistance
+Potentiometer: comparing EMFs of two cells
+Ammeter and voltmeter conversion using shunt and multiplier resistors
+Electrolysis and Faraday's laws of electrolysis calculations

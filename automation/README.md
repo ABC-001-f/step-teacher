@@ -4,14 +4,19 @@ The workflow [`.github/workflows/autopilot.yml`](../.github/workflows/autopilot.
 one lesson video on GitHub. Nobody has to be at a computer. Each run goes through these
 steps:
 
-1. **Choose a topic.** It takes the next line of [`topics.txt`](topics.txt). When that list
-   is used up, Gemini suggests a new topic from the niche in [`config.json`](config.json).
+1. **Choose a topic.** One-off topics in [`topics.txt`](topics.txt) go first. Then comes the
+   scheme of work in [`scheme/`](scheme/) (see "Scheme of work" below). If both are used up,
+   Gemini suggests a topic from the niche in [`config.json`](config.json).
 2. **Write the script.** Gemini writes the lesson script, and the script is validated.
    - If Gemini returns an error (overloaded, rate limit, network), the run waits a little and
      sends the request again, with backoff.
    - If the script is invalid, Gemini gets the exact errors and is asked to fix them.
 3. **Add narration** with free Microsoft Edge voices.
 4. **Render** the MP4 at 1920x1080 with the Like & Subscribe animation.
+   - **Visual check:** still frames of every full board go to Gemini in one request. Gemini
+     looks for overlapping or cut-off text, broken maths and wrong working. Scenes with major
+     problems are rewritten and the video is rendered once more. If the check fails, the
+     first video is kept. Turn it off with `frameCheck.enabled` in `config.json`.
 5. **Make the YouTube extras:** a thumbnail, a Gemini-written title, description and tags,
    chapters and SRT subtitles.
 6. **Upload to YouTube** with the title, description, tags and thumbnail. It checks first
@@ -19,6 +24,22 @@ steps:
 7. **Save the result.** The files are kept as a workflow artifact for 14 days, and the run is
    recorded in [`history.json`](history.json).
 8. **E-mail you** whether the run succeeded or failed.
+
+## Scheme of work
+
+Each course is one text file in `scheme/<stream>/`. The header lines are `# title:`,
+`# level:`, `# equivalents:` (the matching class in each country), `# exams:` and
+`# playlist:`. After the header comes one lesson topic per line. Other `#` lines and blank
+lines are ignored.
+
+- Each run moves on to the next stream in `scheme.rotation` in `config.json` (junior maths →
+  physics → senior maths → chemistry → advanced maths → computing → university maths →
+  university physics → university chemistry).
+- Inside a stream, courses go in file-name order and lessons go top to bottom.
+- A lesson that is made is never repeated. A lesson that fails twice is skipped.
+- Every video is added to its course's YouTube playlist, named by `# playlist:`. The playlist
+  is created the first time it is needed.
+- To add a course, create a new file. To reorder lessons, move lines.
 
 ## One-time setup
 

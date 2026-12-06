@@ -14,6 +14,7 @@ import { type ComposedFx, composeEffects, emptyFx } from './effects/compose';
 import { EffectLayer } from './effects/EffectLayer';
 import { buildSceneTimeline, clamp01, itemState, type ItemState, type TimedItem } from './timeline';
 import { SubscribeCta } from './SubscribeCta';
+import { PromoRibbon } from './PromoRibbon';
 
 /** Frame ranges of every scene (from, durationInFrames) for a retimed script. */
 export function sceneFrames(script: Script, fps: number): { scene: Scene; from: number; durationInFrames: number; offset: number }[] {
@@ -301,6 +302,7 @@ export const Lesson: React.FC<LessonProps> = ({ script: rawScript, assetBase, ap
         ))}
       </div>
       {subscribeCta !== false ? <SubscribeCta durationInFrames={durationInFrames} /> : null}
+      {script.promo ? <PromoRibbon promo={script.promo} durationInFrames={durationInFrames} assetBase={assetBase} /> : null}
       <NarrationAudio script={script} assetBase={assetBase} fps={fps} />
       {(script.audioTracks ?? []).map((tr) => (
         <TrackAudio key={tr.id} track={tr} assetBase={assetBase} fps={fps} totalFrames={durationInFrames} />

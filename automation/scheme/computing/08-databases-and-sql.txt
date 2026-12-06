@@ -1,0 +1,54 @@
+# title: Databases & SQL
+# level: secondary school to second-year university computer science student
+# equivalents: Nigeria CSC 200-300 level (NUC) · UK GCSE & A-level Computer Science, second-year CS Databases · US AP CSP & college Database Systems · India B.Tech CSE year 2-3 (DBMS) · IB DP CS
+# exams: A-level Computer Science, GCSE Computer Science, GATE CS, university exams
+# playlist: Databases & SQL | Relational Model, SQL Queries, Joins & Normalisation
+#
+# --- Relational model ---
+Flat files versus relational databases
+Tables, records, fields and data types in the relational model
+Primary keys, candidate keys and composite keys
+Foreign keys and referential integrity
+Entity-relationship diagrams: entities, attributes and relationships
+One-to-one, one-to-many and many-to-many relationships
+Resolving many-to-many relationships with a link table
+Converting an ER diagram into relational tables
+#
+# --- Relational algebra ---
+Relational algebra: selection and projection
+Relational algebra: union, difference and Cartesian product
+Relational algebra joins: natural join and theta join
+Writing relational algebra expressions for queries
+#
+# --- SQL queries ---
+SQL SELECT, FROM and WHERE on a small table
+Sorting results with ORDER BY and filtering with LIKE, IN and BETWEEN
+Aggregate functions COUNT, SUM, AVG, MIN and MAX
+GROUP BY and HAVING with worked examples
+INNER JOIN traced row by row on two tables
+LEFT, RIGHT and FULL OUTER JOIN compared
+Self joins and joining three tables
+Subqueries and nested SELECT statements
+NULL values and three-valued logic in SQL
+#
+# --- SQL data definition and manipulation ---
+CREATE TABLE with constraints in SQL
+INSERT, UPDATE and DELETE statements
+ALTER TABLE, DROP and views in SQL
+Indexes and how they speed up queries
+#
+# --- Normalisation ---
+Data redundancy and update, insert and delete anomalies
+Functional dependencies explained with examples
+Attribute closure and finding candidate keys
+First normal form (1NF): removing repeating groups
+Second normal form (2NF): removing partial dependencies
+Third normal form (3NF): removing transitive dependencies
+Boyce-Codd normal form (BCNF) with a worked decomposition
+Lossless-join decomposition and dependency preservation
+#
+# --- Transactions ---
+Transactions and ACID properties
+Concurrency problems: lost update, dirty read and unrepeatable read
+Serialisability and precedence graphs for schedules
+Two-phase locking and deadlock in databases

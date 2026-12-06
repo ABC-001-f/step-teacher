@@ -1,0 +1,61 @@
+# title: Senior Secondary Chemistry 2
+# level: senior secondary student (age 15-17)
+# equivalents: Nigeria SSS 2 Chemistry · Ghana SHS 2 · Kenya Form 3 · South Africa Grade 11 Physical Sciences · UK GCSE/IGCSE Chemistry · US High-school Chemistry · India Class 10-11 · IB MYP 5 / DP Chemistry year 1
+# exams: WAEC, NECO, WASSCE, JAMB UTME, KCSE, GCSE, IGCSE, NSC
+# playlist: Senior Secondary Chemistry 2 | SSS 2 · GCSE/IGCSE · Grade 11 · Class 10-11
+#
+# --- Stoichiometry ---
+Reacting masses: calculating mass of product from a balanced equation
+Limiting reagent and excess reactant calculations
+Percentage yield and atom economy calculations
+Molar volume of gases: volume-mole calculations at STP and RTP
+Gay-Lussac's law of combining volumes with worked examples
+# --- Gas laws ---
+Boyle's law: pressure-volume calculations and graphs
+Charles's law: volume-temperature calculations and absolute zero
+The combined gas law and converting to standard conditions
+The ideal gas equation PV = nRT with worked examples
+Graham's law of diffusion: comparing rates and molar masses
+Dalton's law of partial pressures and collecting gas over water
+# --- Solutions and solubility ---
+Concentration in g/dm3 and mol/dm3: converting between them
+Solubility and solubility curves: reading and calculating from graphs
+Calculating mass of crystals deposited on cooling a saturated solution
+Dilution calculations using C1V1 = C2V2
+# --- Acids, bases and salts ---
+Properties of acids and bases and the Arrhenius definitions
+The pH scale, indicators and calculating pH of strong acids
+Strong vs weak acids and bases: degree of ionisation
+Reactions of acids with metals, bases and carbonates: writing equations
+Preparing soluble and insoluble salts: titration and precipitation methods
+Solubility rules for salts and predicting precipitates
+Hydrolysis of salts: acidic, basic and neutral salt solutions
+# --- Volumetric analysis ---
+Acid-base titration: procedure, burette readings and average titre
+Titration calculations: finding concentration of an unknown acid
+Titration calculations: finding molar mass and water of crystallisation
+Back titration calculations step by step
+# --- Redox ---
+Oxidation and reduction in terms of oxygen, hydrogen and electrons
+Oxidation numbers: rules and worked examples
+Identifying oxidising and reducing agents in redox equations
+Balancing redox equations using half-equations
+# --- Electrolysis ---
+Electrolysis basics: electrolytes, electrodes and ion movement
+Electrolysis of molten compounds and predicting products
+Electrolysis of aqueous solutions: brine, copper(II) sulfate and dilute acid
+Faraday's laws of electrolysis: mass and volume calculations
+Electroplating and purification of copper
+Simple electrochemical cells and the reactivity series
+# --- Energy changes ---
+Exothermic and endothermic reactions with energy profile diagrams
+Calculating enthalpy change from bond energies
+Calorimetry: calculating enthalpy change using q = mcΔT
+# --- Rates of reaction ---
+Collision theory and factors affecting rate of reaction
+Measuring rate: gas volume and mass loss graphs interpreted
+Catalysts, activation energy and the Maxwell-Boltzmann distribution
+# --- Chemical equilibrium ---
+Reversible reactions and dynamic equilibrium explained
+Le Chatelier's principle: effect of concentration, pressure and temperature
+The Haber process and Contact process: choosing optimum conditions

@@ -1,0 +1,65 @@
+# title: University Mechanics
+# level: first/second-year university physics or engineering student
+# equivalents: Nigeria PHY 101/PHY 201 (NUC) · UK first-year Physics/Engineering mechanics · US calculus-based Physics 1 and Classical Mechanics · India B.Sc./B.Tech year 1-2 · Ghana/Kenya/South Africa first-year physics
+# exams: university exams, GATE Physics, JAM Physics, Physics GRE
+# playlist: University Mechanics | Calculus-based Physics · PHY 101 · Classical Mechanics
+#
+# --- Mathematical tools ---
+Vector algebra for mechanics: dot product, cross product and unit vectors
+Dimensional analysis to derive formulas: period of a pendulum and drag force
+Motion in polar coordinates: radial and transverse acceleration
+#
+# --- Particle dynamics ---
+Newton's laws with velocity-dependent drag: terminal velocity by solving the ODE
+Projectile motion with linear air resistance
+Motion on a rotating turntable: centrifugal and Coriolis forces
+Work as a line integral and testing whether a force is conservative with curl
+Potential energy, force as negative gradient and stability of equilibrium
+Energy diagrams: turning points and bound vs unbound motion
+#
+# --- Systems of particles ---
+Centre of mass of continuous bodies by integration: rod, semicircle and cone
+Impulse-momentum theorem and collisions in the centre-of-mass frame
+Rocket motion in gravity: integrating the rocket equation
+#
+# --- Rigid body rotation ---
+Moment of inertia by integration: solid sphere, hollow sphere and cone
+Torque as a cross product and angular momentum of a particle
+Rigid body equilibrium: ladder leaning against a wall with friction
+Pulley with mass: combining translation and rotation equations
+Yo-yo and rolling objects: friction direction and energy method
+Gyroscope precession: angular momentum vector and precession rate
+Inertia tensor and principal axes for a simple rigid body
+#
+# --- Oscillations ---
+Simple harmonic oscillator: solving x'' + omega^2 x = 0 with initial conditions
+Physical pendulum and torsion pendulum periods
+Damped oscillations: underdamped, critically damped and overdamped solutions
+Forced oscillations, resonance curve and quality factor Q
+Coupled oscillators: normal modes of two masses and three springs
+#
+# --- Gravitation and central forces ---
+Gravitational field of a spherical shell using Gauss's law for gravity
+Central forces, effective potential and conservation of angular momentum
+Deriving Kepler's orbits: the orbit equation and conic sections
+Orbital transfers: Hohmann transfer orbit energy and delta-v
+#
+# --- Lagrangian and Hamiltonian mechanics ---
+Generalised coordinates and the Euler-Lagrange equation
+Lagrangian of a simple pendulum and a bead on a rotating hoop
+Lagrangian for the double Atwood machine and a sliding wedge
+Cyclic coordinates, conserved quantities and Noether's theorem idea
+Hamiltonian and Hamilton's equations for a harmonic oscillator
+#
+# --- Special relativity ---
+Postulates of special relativity and time dilation calculations
+Length contraction and the muon decay problem
+Lorentz transformations and relativistic velocity addition
+Relativistic momentum and energy: E^2 = (pc)^2 + (mc^2)^2
+Spacetime diagrams, simultaneity and the twin paradox
+#
+# --- Fluid mechanics ---
+Equation of continuity and Bernoulli's equation: Venturi meter and Torricelli's law
+Viscosity, Stokes' law and Poiseuille flow in a pipe
+Surface tension, capillary rise and excess pressure in a drop and bubble
+Stress, strain, Young's modulus and elastic energy in a stretched wire

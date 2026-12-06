@@ -1,0 +1,54 @@
+# title: Theory of Computation
+# level: second- and third-year university computer science student
+# equivalents: Nigeria CSC 300 level (NUC) · UK second-year CS Models of Computation · US college Theory of Computation / Automata · India B.Tech CSE year 2-3 (Formal Languages and Automata Theory) · A-level CS (FSMs, Turing machines)
+# exams: GATE CS, university exams, A-level Computer Science
+# playlist: Theory of Computation | Automata, Regular Expressions, Grammars & Turing Machines
+#
+# --- Foundations ---
+Alphabets, strings and languages in automata theory
+Operations on languages: concatenation, union and Kleene star
+Finite state machines with outputs: Mealy and Moore machines
+#
+# --- Finite automata ---
+Deterministic finite automata (DFA): states, transitions and acceptance
+Designing a DFA for strings ending in a given pattern
+Designing a DFA for binary numbers divisible by 3
+Transition tables and tracing a DFA on input strings
+Nondeterministic finite automata (NFA) explained
+NFA with epsilon transitions and epsilon closure
+Converting an NFA to a DFA by subset construction
+Minimising a DFA by partitioning states
+Closure properties of regular languages: product construction
+#
+# --- Regular expressions ---
+Regular expressions: syntax and the languages they describe
+Writing regular expressions for given languages
+Converting a regular expression to an NFA (Thompson's construction)
+Converting a DFA to a regular expression by state elimination
+#
+# --- Non-regular languages ---
+The pumping lemma for regular languages explained
+Proving a^n b^n is not regular with the pumping lemma
+Myhill-Nerode theorem and distinguishable strings
+#
+# --- Context-free languages ---
+Context-free grammars: variables, terminals and productions
+Derivations, parse trees and leftmost derivations
+Ambiguous grammars and removing ambiguity
+Backus-Naur form (BNF) and syntax diagrams
+Chomsky normal form conversion step by step
+CYK parsing algorithm with a worked table
+Pushdown automata: using a stack to recognise a^n b^n
+Converting a context-free grammar to a pushdown automaton
+Pumping lemma for context-free languages
+Chomsky hierarchy of languages and machines
+#
+# --- Turing machines and computability ---
+Turing machines: tape, head and transition function
+Designing a Turing machine to add one to a binary number
+Tracing a Turing machine that recognises a^n b^n c^n
+Turing machine variants and the Church-Turing thesis
+Universal Turing machine idea
+Decidable and recognisable languages
+The halting problem is undecidable: proof by diagonalisation
+Reductions between problems and Rice's theorem

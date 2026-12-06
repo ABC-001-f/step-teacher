@@ -1,0 +1,57 @@
+# title: Junior Secondary Maths 1
+# level: first-year junior secondary student (age 10-12)
+# equivalents: Nigeria JSS 1 · Ghana JHS 1 · Kenya Grade 7 · South Africa Grade 7 · UK Year 7 (KS3) · US Grade 6-7 · India Class 6-7 · IB MYP 1
+# exams: BECE, Common Entrance, KS3 maths, 11+ maths
+# playlist: Junior Secondary Maths 1 | JSS 1 · JHS 1 · Year 7 · Grade 7 · Class 6-7
+#
+# --- Whole numbers ---
+Place value and reading large whole numbers up to billions
+Rounding whole numbers to the nearest ten, hundred and thousand
+Roman numerals: reading and writing numbers up to 3000
+Order of operations (BODMAS / PEMDAS) with whole numbers
+Divisibility rules for 2, 3, 4, 5, 6, 8, 9 and 10
+Factors, multiples and prime numbers
+Prime factorisation using factor trees and the division ladder
+Finding the HCF (GCF) of two or three numbers
+Finding the LCM of two or three numbers
+Word problems using HCF and LCM
+Square numbers, square roots, cube numbers and cube roots
+# --- Fractions, decimals and percentages ---
+Equivalent fractions and simplifying fractions to lowest terms
+Comparing and ordering fractions
+Adding and subtracting fractions with different denominators
+Multiplying and dividing fractions and mixed numbers
+Adding, subtracting, multiplying and dividing decimals
+Rounding decimals to a given number of decimal places
+Converting between fractions, decimals and percentages
+Finding a percentage of a quantity
+# --- Integers ---
+Introduction to negative numbers on the number line
+Adding and subtracting integers using a number line
+Multiplying and dividing integers: the sign rules
+# --- Algebra ---
+Using letters for numbers: algebraic expressions, terms and coefficients
+Simplifying algebraic expressions by collecting like terms
+Substituting values into algebraic expressions
+Solving one-step linear equations
+Solving two-step linear equations
+Writing and solving equations from word problems
+# --- Ratio ---
+Introduction to ratio and simplifying ratios
+Sharing a quantity in a given ratio
+# --- Geometry and measurement ---
+Types of angles and measuring angles with a protractor
+Angles on a straight line and angles at a point
+Vertically opposite angles
+Properties of triangles and the angle sum of a triangle
+Properties of quadrilaterals: square, rectangle, rhombus, parallelogram, trapezium, kite
+Perimeter of rectangles, squares and composite shapes
+Area of rectangles, triangles and parallelograms
+Converting metric units of length, mass and capacity
+Volume of cubes and cuboids
+Time calculations with the 12-hour and 24-hour clock
+Plotting points on a coordinate grid in all four quadrants
+# --- Data handling ---
+Collecting data with tally charts and frequency tables
+Drawing and reading bar charts and pictograms
+Mean, median, mode and range of a small data set

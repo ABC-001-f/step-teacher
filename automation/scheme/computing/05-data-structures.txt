@@ -1,0 +1,57 @@
+# title: Data Structures
+# level: first- and second-year university computer science student
+# equivalents: Nigeria CSC 200-300 level (NUC) · UK A-level Computer Science & second-year CS · US AP CSA, CS2 & Data Structures · India B.Tech CSE year 2 · IB DP CS HL
+# exams: A-level Computer Science, AP Computer Science A, GATE CS, university exams, technical coding interviews
+# playlist: Data Structures | Arrays, Lists, Stacks, Queues, Trees, Heaps & Hash Tables
+#
+# --- Foundations ---
+Abstract data types versus data structures
+Static arrays and how array indexing works in memory
+Dynamic arrays: resizing and amortised cost of append
+Row-major and column-major order for 2D arrays: computing addresses
+Records, structs and pointers explained with memory boxes
+#
+# --- Linked lists ---
+Singly linked lists: nodes and pointers drawn step by step
+Inserting a node at the head, tail and middle of a linked list
+Deleting a node from a singly linked list
+Reversing a linked list iteratively traced pointer by pointer
+Doubly linked lists and circular linked lists
+Detecting a cycle in a linked list with Floyd's tortoise and hare
+#
+# --- Stacks and queues ---
+Stacks: push, pop and peek with an array implementation
+Stack using a linked list
+Checking balanced brackets with a stack
+Converting infix to postfix with the shunting-yard algorithm
+Evaluating postfix expressions using a stack
+Queues: enqueue and dequeue with a linear array
+Circular queues and the wrap-around pointer
+Priority queues and double-ended queues (deques)
+#
+# --- Trees ---
+Binary trees: terminology, height and depth
+Preorder, inorder and postorder traversal traced by hand
+Level-order (breadth-first) traversal of a binary tree with a queue
+Binary search trees: inserting and searching
+Deleting a node from a binary search tree (three cases)
+AVL trees: balance factors and single rotations
+AVL trees: double rotations with worked insertions
+B-trees: insertion and node splitting
+Tries (prefix trees) for storing words
+#
+# --- Heaps ---
+Binary heaps: the heap property and array representation
+Inserting into a min-heap with sift-up
+Extracting the minimum from a heap with sift-down
+Building a heap from an array in linear time
+#
+# --- Hashing ---
+Hash tables and hash functions explained
+Collision resolution by chaining
+Open addressing: linear probing and quadratic probing
+Double hashing and load factor
+#
+# --- Graphs and sets ---
+Graph data structures: adjacency matrix versus adjacency list trade-offs
+Disjoint set union (union-find) with path compression

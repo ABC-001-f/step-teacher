@@ -1,0 +1,54 @@
+# title: Linear Algebra
+# level: first/second-year university student (100-200 level, STEM)
+# equivalents: Nigeria 100-200 level MTH · Ghana Level 200 · Kenya first/second-year · South Africa first/second-year · UK first-year · US college Linear Algebra · India B.Sc/B.Tech year 1
+# exams: university exams, JEE Advanced, GATE, MIT 18.06-style
+# playlist: Linear Algebra | Matrices · Vector Spaces · Eigenvalues · SVD · MIT 18.06-style
+#
+# --- Linear systems ---
+Gaussian elimination and row echelon form
+Reduced row echelon form and Gauss-Jordan elimination
+Consistency of linear systems: unique, infinitely many or no solutions
+Finding a matrix inverse by row reducing [A | I]
+Elementary matrices and LU decomposition
+#
+# --- Vector spaces ---
+Vector spaces and subspaces: the axioms and the subspace test
+Linear combinations and span
+Linear independence and dependence of vectors
+Basis and dimension of a vector space
+Column space, row space and null space of a matrix
+The rank-nullity theorem with examples
+Change of basis and coordinate vectors
+#
+# --- Linear transformations ---
+Linear transformations: definition, kernel and image
+Matrix of a linear transformation relative to a basis
+Composition of linear transformations and matrix multiplication
+#
+# --- Determinants ---
+Properties of determinants and the effect of row operations
+Cofactor expansion of n x n determinants
+Cramer's rule for solving linear systems
+The determinant as an area and volume scale factor
+#
+# --- Eigenvalues & eigenvectors ---
+Eigenvalues and eigenvectors from the characteristic polynomial
+Eigenspaces and algebraic versus geometric multiplicity
+Diagonalisation A = PDP^-1 and computing matrix powers
+The Cayley-Hamilton theorem and using it to find inverses
+Complex eigenvalues and rotation-scaling matrices
+Symmetric matrices and orthogonal diagonalisation
+Quadratic forms and classifying conics using eigenvalues
+#
+# --- Orthogonality ---
+Inner product spaces, norms and orthogonality
+Orthogonal projection onto a subspace
+The Gram-Schmidt process for an orthonormal basis
+QR decomposition
+Least squares solutions and the normal equations
+#
+# --- Further topics ---
+Singular value decomposition (SVD) with a 2x2 worked example
+Jordan canonical form for 2x2 and 3x3 matrices
+Markov chains and steady-state vectors
+Positive definite matrices and Cholesky factorisation

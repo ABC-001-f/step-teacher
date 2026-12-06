@@ -1,0 +1,73 @@
+# title: Programming Fundamentals with Python
+# level: beginner programmer (secondary school or first-year university)
+# equivalents: Nigeria CSC 100 level (NUC) · UK GCSE & A-level Computer Science · US AP CSP & AP CSA, CS1 · India B.Tech CSE year 1 · IB DP CS
+# exams: GCSE Computer Science, A-level Computer Science, AP Computer Science Principles, AP Computer Science A, university exams, WAEC/NECO Computer Studies
+# playlist: Programming Fundamentals with Python | Learn to Code by Tracing
+#
+# --- Algorithms and design ---
+What is an algorithm: inputs, processing and outputs
+Writing pseudocode for simple problems
+Drawing flowcharts with decision and loop symbols
+Decomposition and abstraction in computational thinking
+#
+# --- Basics ---
+Variables, assignment and data types in Python
+Input and output in Python with type conversion
+Arithmetic operators, integer division and modulus in Python
+Operator precedence and evaluating expressions by hand
+Tracing code with a trace table step by step
+#
+# --- Selection ---
+If, elif and else statements in Python
+Boolean expressions and comparison operators in conditions
+Nested if statements and logical operators and, or, not
+#
+# --- Iteration ---
+For loops and the range function traced by hand
+While loops and loop conditions
+Counting, totalling and finding the maximum with loops
+Nested loops: printing patterns and multiplication tables
+Break, continue and avoiding infinite loops
+Input validation using a while loop
+#
+# --- Functions ---
+Defining functions with parameters and return values
+Local and global scope in Python functions
+Procedures versus functions and passing arguments
+#
+# --- Strings ---
+String indexing and slicing in Python
+String methods and traversing a string character by character
+Checking for palindromes and counting vowels in a string
+#
+# --- Lists ---
+Python lists: creating, indexing and modifying
+Traversing lists to compute sum, average and maximum
+List methods: append, insert, remove and pop
+Two-dimensional lists (matrices) and nested loop traversal
+List comprehensions in Python explained
+Mutable versus immutable values and list aliasing
+#
+# --- Dictionaries and tuples ---
+Tuples and unpacking in Python
+Dictionaries: keys, values and counting word frequencies
+Sets in Python and removing duplicates
+#
+# --- Recursion ---
+Recursion explained: tracing factorial on the call stack
+Recursive Fibonacci and the recursion tree
+Recursive sum of a list and string reversal
+#
+# --- Files and errors ---
+Reading from and writing to text files in Python
+Processing CSV data line by line
+Syntax, runtime and logic errors with examples
+Exception handling with try and except
+Debugging strategies: print statements and dry runs
+Testing with normal, boundary and erroneous test data
+#
+# --- Object-oriented basics ---
+Classes and objects in Python: attributes and methods
+Constructors and the self parameter
+Inheritance and method overriding in Python
+Encapsulation and getters and setters

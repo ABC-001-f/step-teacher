@@ -1,0 +1,875 @@
+{
+ "title": "Fractional Indices Made Easy: Laws of Indices",
+ "topic": "Laws of indices with fractional indices",
+ "description": "Learn what fractional and negative fractional indices mean, why a power of one half is a square root, and how to evaluate expressions like 8^(2/3) and (0.008)^(-1/3) step by step.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Base, index and two rules",
+   "events": [
+    {
+     "id": "title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Fractional Indices made easy",
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Hi! Today we learn what a fraction in a power means, like eight to the power of two thirds. Don't worry, we'll go slowly, one step at a time."
+    },
+    {
+     "id": "title_ul",
+     "type": "underline",
+     "target": "title",
+     "color": "yellow"
+    },
+    {
+     "id": "p1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 260
+     },
+     "parts": [
+      {
+       "latex": "2^{3}"
+      },
+      {
+       "latex": "= 2 \\times 2 \\times 2",
+       "color": "blue"
+      },
+      {
+       "latex": "= 8",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "First, a quick reminder. Two to the power of three means two times two times two, which is eight."
+    },
+    {
+     "id": "p_base",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 250
+     },
+     "segments": [
+      {
+       "text": "2",
+       "color": "orange"
+      },
+      {
+       "text": " = the base"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "The big number at the bottom, two, is called the base."
+    },
+    {
+     "id": "p_index",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 330
+     },
+     "segments": [
+      {
+       "text": "3",
+       "color": "purple"
+      },
+      {
+       "text": " = the index (power)"
+      }
+     ],
+     "fontSize": 54,
+     "narration": "The small number at the top, three, is called the index, or the power. It tells us how many times to multiply the base."
+    },
+    {
+     "id": "laws",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 450
+     },
+     "content": "Two rules we need today:",
+     "color": "yellow",
+     "fontSize": 60,
+     "narration": "We only need two rules today."
+    },
+    {
+     "id": "law1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 560
+     },
+     "parts": [
+      {
+       "latex": "a^{m} \\times a^{n} = a^{m+n}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Rule one: when we multiply powers of the same base, we add the indices."
+    },
+    {
+     "id": "law1n",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 565
+     },
+     "content": "multiply -> add the powers",
+     "color": "blue",
+     "fontSize": 50
+    },
+    {
+     "id": "law1e",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 680
+     },
+     "parts": [
+      {
+       "latex": "2^{2} \\times 2^{3} = 2^{5}",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "For example, two squared times two cubed is two to the five. That's because two times two, times two times two times two, is five twos."
+    },
+    {
+     "id": "law2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 800
+     },
+     "parts": [
+      {
+       "latex": "\\left(a^{m}\\right)^{n} = a^{m \\times n}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Rule two: a power of a power means we multiply the indices."
+    },
+    {
+     "id": "law2n",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 810
+     },
+     "content": "power of a power -> multiply",
+     "color": "blue",
+     "fontSize": 50
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "What a power of one half means",
+   "events": [
+    {
+     "id": "h_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "What does a power of 1/2 mean?",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now the big question. What could nine to the power of one half possibly mean? You can't multiply nine by itself half a time!"
+    },
+    {
+     "id": "h1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 240
+     },
+     "parts": [
+      {
+       "latex": "9^{\\frac{1}{2}} \\times 9^{\\frac{1}{2}}"
+      },
+      {
+       "latex": "= 9^{\\frac{1}{2} + \\frac{1}{2}}",
+       "color": "blue"
+      },
+      {
+       "latex": "= 9^{1} = 9"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Let's use rule one. Nine to the half, times nine to the half. We add the powers: a half plus a half is one. So we get nine to the power one, which is just nine."
+    },
+    {
+     "id": "h2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "content": "So 9^(1/2) is a number that, times itself, gives 9.",
+     "fontSize": 56,
+     "narration": "So nine to the half is a number that, multiplied by itself, gives nine."
+    },
+    {
+     "id": "h3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 510
+     },
+     "parts": [
+      {
+       "latex": "3 \\times 3 = 9"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "What number times itself makes nine? Three!"
+    },
+    {
+     "id": "h4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "9^{\\frac{1}{2}} = \\sqrt{9} = 3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 84,
+     "narration": "So nine to the power of one half is the square root of nine, which is three."
+    },
+    {
+     "id": "h4c",
+     "type": "circle",
+     "target": "h4",
+     "color": "green"
+    },
+    {
+     "id": "h5",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 820
+     },
+     "parts": [
+      {
+       "latex": "\\text{power } \\tfrac{1}{2} \\;=\\; \\text{square root} \\qquad \\text{power } \\tfrac{1}{3} \\;=\\; \\text{cube root}",
+       "color": "purple"
+      }
+     ],
+     "fontSize": 56,
+     "narration": "In the same way, a power of one half means square root, and a power of one third means cube root."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "The bottom number is the root",
+   "events": [
+    {
+     "id": "c_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "The bottom number is the root",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's check the cube root idea."
+    },
+    {
+     "id": "c1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 230
+     },
+     "parts": [
+      {
+       "latex": "8^{\\frac{1}{3}} = \\sqrt[3]{8} = 2",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Eight to the one third is the cube root of eight. Which number, times itself three times, gives eight? Two times two times two is eight. So the answer is two."
+    },
+    {
+     "id": "c2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 370
+     },
+     "parts": [
+      {
+       "latex": "8^{\\frac{1}{3}} \\times 8^{\\frac{1}{3}} \\times 8^{\\frac{1}{3}} = 8^{1} = 8",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "And it works with rule one: three thirds add up to one whole."
+    },
+    {
+     "id": "c3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "parts": [
+      {
+       "latex": "a^{\\frac{1}{n}} = \\sqrt[n]{a}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 88,
+     "narration": "In general, a to the one over n is the n-th root of a."
+    },
+    {
+     "id": "c3c",
+     "type": "circle",
+     "target": "c3",
+     "color": "yellow"
+    },
+    {
+     "id": "tree1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 720
+     },
+     "content": "Memory trick: the root of a tree is at the BOTTOM.",
+     "color": "purple",
+     "fontSize": 58,
+     "narration": "Here's an easy way to remember: the root of a tree is at the bottom of the tree."
+    },
+    {
+     "id": "tree2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 810
+     },
+     "content": "The bottom of the fraction tells you which root.",
+     "color": "purple",
+     "fontSize": 58,
+     "narration": "And the bottom number of the fraction tells you which root to take."
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Top is power, bottom is root",
+   "events": [
+    {
+     "id": "t_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Top = power, bottom = root",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now, what if the top of the fraction is not one? Like eight to the power of two thirds."
+    },
+    {
+     "id": "t1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 230
+     },
+     "parts": [
+      {
+       "latex": "8^{\\frac{2}{3}}"
+      },
+      {
+       "latex": "= \\left(8^{\\frac{1}{3}}\\right)^{2}",
+       "color": "blue"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Using rule two backwards, two thirds is one third times two. So eight to the two thirds is: eight to the one third, then squared."
+    },
+    {
+     "id": "t_why",
+     "type": "write",
+     "position": {
+      "x": 1150,
+      "y": 240
+     },
+     "content": "1/3 x 2 = 2/3",
+     "color": "blue",
+     "fontSize": 52
+    },
+    {
+     "id": "t2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 380
+     },
+     "parts": [
+      {
+       "latex": "= \\left(\\sqrt[3]{8}\\right)^{2}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Eight to the one third is the cube root of eight."
+    },
+    {
+     "id": "t3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 530
+     },
+     "parts": [
+      {
+       "latex": "= 2^{2}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "The cube root of eight is two,"
+    },
+    {
+     "id": "t4",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "parts": [
+      {
+       "latex": "= 4",
+       "color": "green"
+      }
+     ],
+     "fontSize": 84,
+     "narration": "and two squared is four."
+    },
+    {
+     "id": "t4c",
+     "type": "circle",
+     "target": "t4",
+     "color": "green"
+    },
+    {
+     "id": "t_rule",
+     "type": "equation",
+     "position": {
+      "x": 900,
+      "y": 500
+     },
+     "parts": [
+      {
+       "latex": "a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^{m}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "So here is the full rule: the bottom number, n, is the root. The top number, m, is the power."
+    },
+    {
+     "id": "t_tip",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 680
+     },
+     "content": "Do the root FIRST:",
+     "color": "purple",
+     "fontSize": 54
+    },
+    {
+     "id": "t_tip2",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 760
+     },
+     "content": "the numbers stay small!",
+     "color": "purple",
+     "fontSize": 54,
+     "narration": "Tip: always take the root first. Then the numbers stay small and easy."
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Practice and a common mistake",
+   "events": [
+    {
+     "id": "e_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Let's practise",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's practise with two more."
+    },
+    {
+     "id": "e1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 230
+     },
+     "parts": [
+      {
+       "latex": "27^{\\frac{2}{3}}"
+      },
+      {
+       "latex": "= \\left(\\sqrt[3]{27}\\right)^{2}",
+       "color": "blue"
+      },
+      {
+       "latex": "= 3^{2}"
+      },
+      {
+       "latex": "= 9",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Twenty-seven to the two thirds. The bottom is three, so take the cube root: three times three times three is twenty-seven, so the cube root is three. The top is two, so square it: three squared is nine."
+    },
+    {
+     "id": "e2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "parts": [
+      {
+       "latex": "16^{\\frac{3}{4}}"
+      },
+      {
+       "latex": "= \\left(\\sqrt[4]{16}\\right)^{3}",
+       "color": "blue"
+      },
+      {
+       "latex": "= 2^{3}"
+      },
+      {
+       "latex": "= 8",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Sixteen to the three quarters. The bottom is four, so the fourth root: two times two times two times two is sixteen, so the fourth root is two. The top is three, so cube it: two cubed is eight."
+    },
+    {
+     "id": "mist",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "content": "Common mistake:",
+     "color": "red",
+     "fontSize": 60,
+     "narration": "Now, a very common mistake."
+    },
+    {
+     "id": "mist1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "parts": [
+      {
+       "latex": "8^{\\frac{2}{3}} \\neq 8 \\times \\tfrac{2}{3}",
+       "color": "red"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Eight to the two thirds is NOT eight times two thirds. The fraction is a power, not something to multiply by."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Negative fractional indices",
+   "events": [
+    {
+     "id": "n_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "What about a minus sign?",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Last idea. What if the power has a minus sign?"
+    },
+    {
+     "id": "n_rule",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "parts": [
+      {
+       "latex": "a^{-n} = \\frac{1}{a^{n}}",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "A negative power means: flip it. One over the same thing, with a positive power."
+    },
+    {
+     "id": "n_rule2",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 240
+     },
+     "content": "minus = flip it over",
+     "color": "blue",
+     "fontSize": 54
+    },
+    {
+     "id": "n1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "parts": [
+      {
+       "latex": "4^{-\\frac{1}{2}}"
+      },
+      {
+       "latex": "= \\frac{1}{4^{\\frac{1}{2}}}",
+       "color": "blue"
+      },
+      {
+       "latex": "= \\frac{1}{\\sqrt{4}}"
+      },
+      {
+       "latex": "= \\frac{1}{2}",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Four to the minus a half. Flip it: one over four to the half. Four to the half is the square root of four, which is two. So the answer is one half. Notice: the answer is not negative! The minus sign only means flip."
+    },
+    {
+     "id": "exam",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "content": "Exam style (WAEC / GCSE):",
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "Here's an exam-style question that appears in WAEC and GCSE papers."
+    },
+    {
+     "id": "x1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 700
+     },
+     "parts": [
+      {
+       "latex": "(0.008)^{-\\frac{1}{3}}"
+      },
+      {
+       "latex": "= \\left(\\tfrac{8}{1000}\\right)^{-\\frac{1}{3}}",
+       "color": "blue"
+      },
+      {
+       "latex": "= \\left(\\tfrac{1000}{8}\\right)^{\\frac{1}{3}}"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Nought point nought nought eight to the minus one third. First, write the decimal as a fraction: eight over one thousand. The minus sign means flip it: one thousand over eight, to the one third."
+    },
+    {
+     "id": "x2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 840
+     },
+     "parts": [
+      {
+       "latex": "= \\frac{\\sqrt[3]{1000}}{\\sqrt[3]{8}} = \\frac{10}{2}"
+      },
+      {
+       "latex": "= 5",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Now take the cube root of the top and the bottom. The cube root of one thousand is ten, and the cube root of eight is two. Ten over two is five!"
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Summary",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up."
+    },
+    {
+     "id": "s1",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "parts": [
+      {
+       "latex": "a^{\\frac{1}{n}} = \\sqrt[n]{a}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "One: a power of one over n means the n-th root."
+    },
+    {
+     "id": "s1n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 215
+     },
+     "content": "bottom = root",
+     "color": "blue",
+     "fontSize": 54
+    },
+    {
+     "id": "s2",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 330
+     },
+     "parts": [
+      {
+       "latex": "a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^{m}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Two: for m over n, take the n-th root first, then the power m."
+    },
+    {
+     "id": "s2n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 345
+     },
+     "content": "top = power",
+     "color": "blue",
+     "fontSize": 54
+    },
+    {
+     "id": "s3",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 470
+     },
+     "parts": [
+      {
+       "latex": "a^{-n} = \\frac{1}{a^{n}}"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Three: a minus sign in the power means flip it over."
+    },
+    {
+     "id": "s3n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 480
+     },
+     "content": "minus = flip",
+     "color": "blue",
+     "fontSize": 54
+    },
+    {
+     "id": "q",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "parts": [
+      {
+       "latex": "\\text{Try it: } 32^{\\frac{3}{5}} = \\;?",
+       "color": "yellow"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "Now you try: thirty-two to the power of three fifths. Pause the video and work it out."
+    },
+    {
+     "id": "q_pause",
+     "type": "pause",
+     "duration": 3
+    },
+    {
+     "id": "a",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 790
+     },
+     "parts": [
+      {
+       "latex": "\\left(\\sqrt[5]{32}\\right)^{3} = 2^{3}"
+      },
+      {
+       "latex": "= 8",
+       "color": "green"
+      }
+     ],
+     "fontSize": 72,
+     "narration": "The bottom is five, so take the fifth root of thirty-two, which is two, because two times itself five times is thirty-two. The top is three, so two cubed is eight. Well done! Next time, we'll use these rules to solve exponential equations."
+    },
+    {
+     "id": "a_c",
+     "type": "circle",
+     "target": "a#1",
+     "color": "green"
+    }
+   ]
+  }
+ ]
+}

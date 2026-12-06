@@ -1,0 +1,64 @@
+# title: Algorithms & Complexity
+# level: second- and third-year university computer science student
+# equivalents: Nigeria CSC 200-300 level (NUC) · UK A-level Computer Science & second-year CS Algorithms · US AP CSA & college Algorithms · India B.Tech CSE year 2-3 (Design and Analysis of Algorithms) · IB DP CS HL
+# exams: A-level Computer Science, AP Computer Science A, GATE CS, university exams, technical coding interviews
+# playlist: Algorithms & Complexity | Big-O, Sorting, Searching, Greedy, DP & Graph Algorithms
+#
+# --- Analysing algorithms ---
+Why we analyse algorithms: counting basic operations
+Big-O notation: formal definition with worked examples
+Big-Omega and Big-Theta notation explained
+Comparing growth rates: constant, log, linear, n log n, quadratic, exponential
+Finding the time complexity of loops and nested loops
+Best, worst and average case analysis
+Space complexity and auxiliary memory
+#
+# --- Searching ---
+Linear search traced and analysed
+Binary search traced on a sorted array
+Binary search: iterative versus recursive versions
+#
+# --- Sorting ---
+Bubble sort traced pass by pass
+Selection sort traced step by step
+Insertion sort traced step by step
+Merge sort: divide, conquer and merge traced on an array
+Quick sort with Lomuto partitioning traced
+Quick sort worst case and choosing a good pivot
+Heap sort traced using a max-heap
+Counting sort and radix sort for integers
+Stable versus unstable sorting algorithms compared
+#
+# --- Divide and conquer ---
+Divide and conquer strategy and recurrence relations for algorithms
+The master theorem for solving divide-and-conquer recurrences
+Recursion tree method for solving recurrences
+#
+# --- Greedy algorithms ---
+Greedy algorithms: the coin change problem and when greedy fails
+Activity selection problem with a greedy choice
+Fractional knapsack by value-to-weight ratio
+Huffman coding: building the tree and encoding a message
+#
+# --- Dynamic programming ---
+Dynamic programming: memoisation versus tabulation with Fibonacci
+0/1 knapsack problem with a dynamic programming table
+Longest common subsequence filled in a DP table
+Edit distance (Levenshtein distance) by dynamic programming
+Matrix chain multiplication by dynamic programming
+#
+# --- Graph algorithms ---
+Breadth-first search traced on a graph
+Depth-first search traced with a stack and recursion
+Topological sorting of a directed acyclic graph
+Dijkstra's shortest path algorithm traced step by step
+Bellman-Ford algorithm and negative edge weights
+Floyd-Warshall all-pairs shortest paths
+Prim's algorithm for minimum spanning trees
+Kruskal's algorithm for minimum spanning trees with union-find
+#
+# --- Backtracking and complexity classes ---
+Backtracking: the N-Queens problem traced on a small board
+Tractable and intractable problems
+P, NP and NP-complete problems introduced
+Reductions and why the travelling salesman problem is hard

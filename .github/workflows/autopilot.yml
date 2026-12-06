@@ -1,6 +1,6 @@
 # Makes one blackboard lesson video with Gemini, renders the MP4, uploads it to YouTube and e-mails the result.
 # Secrets (Settings -> Secrets and variables -> Actions):
-#   GEMINI_API_KEY                       required
+#   GEMINI_API_KEY                       required (lesson scripts + visual check of the frames)
 #   SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, NOTIFY_EMAIL   for e-mail notifications
 #   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN      for YouTube upload
 # Optional variable: GEMINI_MODEL (e.g. "gemini-2.5-flash"; comma separated = fallback order)
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "Lesson topic (empty = next one in automation/topics.txt, or Gemini picks)"
+        description: "Lesson topic (empty = next in topics.txt, then the scheme of work in automation/scheme/)"
         required: false
         default: ""
 
@@ -32,7 +32,7 @@ jobs:
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       AUTOPILOT_OUT: ${{ github.workspace }}/autopilot-out
       # Windows handwriting fonts do not exist on Linux: use free Google fonts instead
-      STEP_TEACHER_FONT_ALIASES: "Ink Free=Kalam;Segoe Print=Kalam;Segoe Script=Kalam;Comic Sans MS=Kalam;Segoe UI Symbol=Noto Sans Symbols 2"
+      STEP_TEACHER_FONT_ALIASES: "Ink Free=Kalam;Segoe Print=Kalam;Segoe Script=Kalam;Comic Sans MS=Kalam;Segoe UI Symbol=Noto Sans Symbols 2;Consolas=Cousine;Courier New=Cousine;Cascadia Code=Cousine"
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +61,7 @@ jobs:
           mkdir -p fonts
           curl -fsSL --retry 3 -o fonts/Kalam-Regular.ttf https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Regular.ttf
           curl -fsSL --retry 3 -o fonts/NotoSansSymbols2-Regular.ttf https://github.com/google/fonts/raw/main/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf
+          curl -fsSL --retry 3 -o fonts/Cousine-Regular.ttf https://github.com/google/fonts/raw/main/ofl/cousine/Cousine-Regular.ttf
 
       - name: Install dependencies
         run: |

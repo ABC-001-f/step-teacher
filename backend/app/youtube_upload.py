@@ -147,6 +147,33 @@ def _upload_file(http: httpx.Client, session_url: str, video: Path, headers: dic
                 pass
 
 
+def ensure_playlist(http: httpx.Client, headers: dict, title: str, description: str = "",
+                    privacy: str = "public") -> str:
+    """Id of the channel's playlist with this title; creates it when missing."""
+    title = _clean(title)[:150]
+    token = None
+    for _ in range(20):  # up to 1000 playlists
+        params = {"part": "snippet", "mine": "true", "maxResults": "50"}
+        if token:
+            params["pageToken"] = token
+        r = http.get(f"{API}/playlists", params=params, headers=headers)
+        if r.status_code != 200:
+            raise YouTubeError(f"could not list playlists: {_err(r)}")
+        data = r.json()
+        for item in data.get("items") or []:
+            if (item.get("snippet") or {}).get("title", "").strip().lower() == title.lower():
+                return item["id"]
+        token = data.get("nextPageToken")
+        if not token:
+            break
+    r = http.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=headers,
+                  json={"snippet": {"title": title, "description": _clean(description)[:4900]},
+                        "status": {"privacyStatus": privacy}})
+    if r.status_code != 200:
+        raise YouTubeError(f"could not create playlist '{title}': {_err(r)}")
+    return r.json()["id"]
+
+
 def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
            log: Callable[[str], None] = print, sleep: Callable[[float], None] = time.sleep,
            client: httpx.Client | None = None) -> dict:
@@ -178,6 +205,13 @@ def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
             if t.status_code != 200:
                 warnings.append(f"thumbnail not set: {_err(t)} (custom thumbnails need a phone-verified channel)")
         playlist = settings.get("playlistId")
+        if meta.get("playlistTitle"):  # course playlist, found by title or created
+            try:
+                playlist = ensure_playlist(http, headers, meta["playlistTitle"], meta.get("playlistDescription") or "",
+                                           settings.get("playlistPrivacy") or "public")
+            except YouTubeError as exc:
+                warnings.append(f"course playlist: {exc}")
+                playlist = None
         if playlist:
             p = http.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=headers,
                           json={"snippet": {"playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}})

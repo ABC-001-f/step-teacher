@@ -35,6 +35,8 @@ DEFAULT_CONFIG = {
     "scriptAttempts": 3,
     "narrationAttempts": 3,
     "renderTimeoutMinutes": 300,
+    "scheme": {"enabled": True, "rotation": []},
+    "frameCheck": {"enabled": True, "maxFrames": 14, "fix": True, "maxFixScenes": 4},
 }
 
 
@@ -87,9 +89,13 @@ def queued_topics() -> list[str]:
     return out
 
 
-def pick_topic(cfg: dict, history: list[dict]) -> tuple[str, str]:
-    """(topic, source). Queue first (skipping done topics and ones that failed twice), else Gemini."""
-    from . import gemini
+def pick_topic(cfg: dict, history: list[dict]):
+    """(topic, source, scheme lesson or None).
+
+    Order: automation/topics.txt (manual queue), then the scheme of work in automation/scheme/
+    (rotating between streams), then a topic suggested by Gemini.
+    """
+    from . import gemini, scheme
 
     # a video that was made but failed to upload is not made again (it is in the run's artifacts)
     done = {h["topic"].strip().lower() for h in history
@@ -102,7 +108,12 @@ def pick_topic(cfg: dict, history: list[dict]) -> tuple[str, str]:
     for t in queued_topics():
         k = t.lower()
         if k not in done and fails.get(k, 0) < 2:
-            return t, "topics.txt"
+            return t, "topics.txt", None
+    sch = cfg.get("scheme") or {}
+    if sch.get("enabled", True):
+        lesson = scheme.next_lesson(AUTOMATION / "scheme", list(sch.get("rotation") or []), history)
+        if lesson:
+            return lesson.topic, "scheme", lesson
     past = [h.get("topic") for h in history if h.get("topic")][-150:]
     prompt = (
         "You plan videos for an educational YouTube channel that teaches with step-by-step blackboard lessons.\n"
@@ -117,17 +128,84 @@ def pick_topic(cfg: dict, history: list[dict]) -> tuple[str, str]:
     topic = str((data or {}).get("topic", "")).strip() if isinstance(data, dict) else ""
     if not topic:
         raise RuntimeError("Gemini did not return a topic")
-    return topic, "gemini"
+    return topic, "gemini", None
 
 
 # --------------------------------------------------------------------------- steps
-def make_script(topic: str, cfg: dict) -> tuple[dict, str, list[str]]:
-    """Ask Gemini for the lesson; on validation errors ask it to fix them. Returns (script, model, warnings)."""
-    from . import gemini
+def promo_for(lesson, cfg: dict) -> dict | None:
+    """The first rule in config.json "promos" whose "match" regex fits the lesson's course."""
+    import re
+
+    if lesson is None:
+        return None
+    c = lesson.course
+    text = " ".join([c.title, c.level, c.equivalents, c.exams])
+    for rule in cfg.get("promos") or []:
+        try:
+            if rule.get("match") and re.search(rule["match"], text, re.IGNORECASE):
+                return rule
+        except re.error:
+            log(f"promo rule has a bad 'match' pattern: {rule.get('match')!r}")
+    return None
+
+
+def promo_banner(rule: dict) -> dict | None:
+    """The script's "promo" ribbon, with the icon embedded as a data: URL."""
+    import base64
+    import mimetypes
+
+    b = dict(rule.get("banner") or {})
+    if not b.get("name"):
+        return None
+    icon = b.get("icon")
+    if icon and not str(icon).startswith(("data:", "http")):
+        path = REPO / icon
+        if path.exists():
+            mime = mimetypes.guess_type(path.name)[0] or "image/png"
+            b["icon"] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+        else:
+            log(f"promo icon not found: {path}")
+            b["icon"] = None
+    return b
+
+
+def ready_script(topic: str) -> tuple[dict, list[str], Path] | None:
+    """A finished, checked script in automation/ready/*.json whose "topic" is this topic."""
+    from .normalize import validate
+
+    key = " ".join(topic.lower().split())
+    for path in sorted((AUTOMATION / "ready").glob("*.json")):
+        try:
+            text = path.read_text(encoding="utf-8")
+            if " ".join(str(json.loads(text).get("topic", "")).lower().split()) != key:
+                continue
+        except (OSError, ValueError, AttributeError):
+            continue
+        report = validate(text)
+        if report.ok and report.script:
+            return report.script, report.warnings, path
+        log(f"Ready script {path.name} does not validate; asking Gemini instead")
+    return None
+
+
+def make_script(topic: str, cfg: dict, lesson=None) -> tuple[dict, str, list[str]]:
+    """Use a ready script when there is one; else ask Gemini (and on validation errors ask it to fix
+    them). Returns (script, source/model, warnings)."""
+    from . import gemini, scheme
     from .normalize import validate
     from .prompts import fix_prompt, lesson_prompt
 
-    prompt = lesson_prompt(topic, cfg.get("level"), cfg.get("sceneCount"), cfg.get("notes"), cfg.get("aspect"))
+    ready = ready_script(topic)
+    if ready:
+        script, warnings, path = ready
+        log(f"Using the ready script {path.name}")
+        return script, f"ready:{path.name}", warnings
+
+    level, notes = cfg.get("level"), cfg.get("notes") or ""
+    if lesson is not None:
+        level = lesson.course.level or level
+        notes = (notes + "\n\n" + scheme.lesson_notes(lesson)).strip()
+    prompt = lesson_prompt(topic, level, cfg.get("sceneCount"), notes, cfg.get("aspect"))
     last_errors: list = []
     for attempt in range(1, int(cfg["scriptAttempts"]) + 1):
         log(f"Asking Gemini for the lesson script (attempt {attempt})")
@@ -217,7 +295,7 @@ def render(pid: str, kind: str, cfg: dict, width: int, height: int) -> Path:
     return job.output
 
 
-def youtube_metadata(pid: str) -> dict:
+def youtube_metadata(pid: str, lesson=None, promo: dict | None = None) -> dict:
     """Gemini-written title/description/tags, plus chapters and subtitles from the script."""
     from . import gemini, storage
     from .prompts import youtube_prompt
@@ -229,7 +307,13 @@ def youtube_metadata(pid: str) -> dict:
     pkg = youtube_package(script)
     meta = {"title": pkg["title"], "description": pkg["description"], "tags": pkg["tags"], "pinnedComment": ""}
     try:
-        prompt = youtube_prompt(data) + (
+        course_hint = ""
+        if lesson is not None:
+            c = lesson.course
+            course_hint = (f'\n\nThis video is lesson {lesson.index + 1} of the course "{c.title}" for {c.level}. '
+                           f"Viewers come from many countries: {c.equivalents}. Exams: {c.exams}. "
+                           "Mention the most relevant exams/classes in the description and tags, without stuffing.")
+        prompt = youtube_prompt(data) + course_hint + (
             '\n\nRespond with ONLY JSON: {"title": "best of the five titles", "description": "...", '
             '"tags": ["..."], "pinnedComment": "..."}'
         )
@@ -246,9 +330,64 @@ def youtube_metadata(pid: str) -> dict:
         chap = "\n".join(f"{c['time']} {c['title']}" for c in pkg["chapters"])
         if len(pkg["chapters"]) >= 3 and pkg["chapters"][0]["time"] in ("0:00", "00:00"):
             meta["description"] += "\n\nChapters:\n" + chap
+    if lesson is not None:
+        c = lesson.course
+        meta["description"] += f"\n\n📚 Course: {c.title} (lesson {lesson.index + 1} of {len(c.lessons)})"
+        if c.equivalents:
+            meta["description"] += f"\n🌍 For: {c.equivalents}"
+        if promo and promo.get("description"):
+            meta["description"] += "\n\n" + promo["description"]
+        meta["playlistTitle"] = c.playlist
+        meta["playlistDescription"] = (f"{c.title}: step-by-step lessons for {c.level}. "
+                                       + (f"Matches {c.equivalents}." if c.equivalents else ""))
     meta["chapters"] = pkg["chapters"]
     meta["srt"] = build_srt(script)
     return meta
+
+
+def visual_check(pid: str, video: Path, script: dict, cfg: dict, summary: dict,
+                 dims: tuple[int, int]) -> tuple[str, Path]:
+    """Gemini looks at frames of the video; scenes with major problems are rewritten and the video
+    is rendered again. Never fails the run: on any error the first video is kept."""
+    from . import review, storage
+
+    fc = cfg.get("frameCheck") or {}
+    if not fc.get("enabled", True):
+        return pid, video
+    try:
+        data, _ = storage.load_script(pid)
+        problems = review.check(video, data, OUT / "frames", max_frames=int(fc.get("maxFrames", 14)), log=log)
+    except Exception as exc:
+        summary["warnings"].append(f"visual check skipped: {exc}")
+        log(f"Visual check skipped: {exc}")
+        return pid, video
+    major = [p for p in problems if p["severity"] == "major"]
+    summary["visualCheck"] = {"problems": len(problems), "major": len(major)}
+    for p in problems:
+        log(f"Visual check [{p['severity']}] {p['scene']}: {p['issue']}")
+    if not major or not fc.get("fix", True):
+        return pid, video
+    try:
+        new_script, fixed = review.fix_scenes(script, problems, max_scenes=int(fc.get("maxFixScenes", 4)), log=log)
+        if not fixed:
+            return pid, video
+        from .normalize import validate
+
+        report = validate(json.dumps(new_script, ensure_ascii=False))
+        if not (report.ok and report.script):
+            raise RuntimeError("fixed script did not validate: "
+                               + "; ".join(f"{e['path']}: {e['message']}" for e in report.errors[:4]))
+        log(f"Visual check: re-rendering with fixed scenes {', '.join(fixed)}")
+        new_pid, _ = create_project(report.script)
+        narrate(new_pid, cfg)
+        new_video = render(new_pid, "video", cfg, *dims)
+        summary["visualCheck"]["fixedScenes"] = fixed
+        summary["projectId"] = new_pid
+        return new_pid, new_video
+    except Exception as exc:
+        summary["warnings"].append(f"visual check fix failed, kept the first video: {exc}")
+        log(f"Visual check fix failed, keeping the first video: {exc}")
+        return pid, video
 
 
 def upload_to_youtube(video: Path, thumb: Path | None, meta: dict, cfg: dict, summary: dict) -> str | None:
@@ -283,15 +422,23 @@ def run(topic: str | None = None) -> dict:
             # stop before picking a topic so an unconfigured run does not mark topics as failed
             raise RuntimeError("GEMINI_API_KEY is not set (add it as a GitHub repository secret)")
         summary["step"] = "topic"
+        lesson = None
         if topic:
             summary["topicSource"] = "manual"
         else:
-            topic, summary["topicSource"] = pick_topic(cfg, history)
+            topic, summary["topicSource"], lesson = pick_topic(cfg, history)
         summary["topic"] = topic
-        log(f"Topic: {topic} ({summary['topicSource']})")
+        if lesson is not None:
+            summary.update(stream=lesson.course.stream, course=lesson.course.title, lessonNo=lesson.index + 1)
+        log(f"Topic: {topic} ({summary['topicSource']}"
+            + (f", {lesson.course.title} lesson {lesson.index + 1}" if lesson is not None else "") + ")")
 
         summary["step"] = "script"
-        script, model, warnings = make_script(topic, cfg)
+        script, model, warnings = make_script(topic, cfg, lesson)
+        promo = promo_for(lesson, cfg)
+        if promo and promo_banner(promo):
+            script["promo"] = promo_banner(promo)
+            summary["promo"] = script["promo"]["name"]
         summary.update(model=model, title=script.get("title"), scenes=len(script.get("scenes") or []))
         summary["warnings"] += warnings
 
@@ -317,6 +464,10 @@ def run(topic: str | None = None) -> dict:
         if cw == ch:
             rw = rh = min(rw, rh)
         video = render(pid, "video", cfg, rw, rh)
+
+        summary["step"] = "visual check"
+        pid, video = visual_check(pid, video, script, cfg, summary, (rw, rh))
+        data, _ = storage.load_script(pid)
         summary["duration"] = round(float(data.get("duration") or 0), 1)
 
         summary["step"] = "thumbnail"
@@ -328,7 +479,7 @@ def run(topic: str | None = None) -> dict:
             summary["warnings"].append(f"thumbnail failed: {exc}")
 
         summary["step"] = "metadata"
-        meta = youtube_metadata(pid)
+        meta = youtube_metadata(pid, lesson, promo)
         base = video.stem
         final_video = OUT / f"{base}.mp4"
         final_video.write_bytes(video.read_bytes())
@@ -353,7 +504,8 @@ def run(topic: str | None = None) -> dict:
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     if summary.get("topic"):
         entry = {k: summary.get(k) for k in
-                 ("finishedAt", "status", "topic", "title", "duration", "video", "youtubeUrl", "step", "error")}
+                 ("finishedAt", "status", "topic", "stream", "course", "lessonNo", "title", "duration", "video",
+                  "youtubeUrl", "step", "error")}
         if summary["status"] != "success" and summary.get("step") == "youtube":
             entry["status"] = "upload_failed"
         history.append(entry)
@@ -368,7 +520,7 @@ def _github_summary(s: dict) -> None:
         return
     icon = "✅" if s["status"] == "success" else "❌"
     rows = [f"## {icon} Autopilot {s['status']}", "", "| | |", "|---|---|"]
-    for k in ("topic", "title", "model", "duration", "video", "sizeMB", "minutes", "step", "error"):
+    for k in ("topic", "course", "lessonNo", "title", "model", "duration", "video", "sizeMB", "minutes", "step", "error"):
         if s.get(k) not in (None, ""):
             rows.append(f"| {k} | {str(s[k]).replace('|', '/')} |")
     with open(path, "a", encoding="utf-8") as fh:
@@ -377,7 +529,8 @@ def _github_summary(s: dict) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Generate, narrate and render one lesson video with Gemini.")
-    ap.add_argument("--topic", help="lesson topic (default: next in automation/topics.txt, else Gemini picks one)")
+    ap.add_argument("--topic", help="lesson topic (default: next in automation/topics.txt, then the scheme of work, "
+                    "else Gemini picks one)")
     args = ap.parse_args(argv)
     summary = run((args.topic or "").strip() or None)
     return 0 if summary["status"] == "success" else 1

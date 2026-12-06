@@ -10,6 +10,7 @@ Bad requests / invalid keys fail fast.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import random
@@ -83,6 +84,7 @@ def generate(
     json_mode: bool = True,
     temperature: float = 0.7,
     max_output_tokens: int = 65536,
+    images: list[tuple[str, bytes]] | None = None,
     attempts: int = 8,
     base_delay: float = 5.0,
     max_delay: float = 90.0,
@@ -91,13 +93,19 @@ def generate(
     sleep: Callable[[float], None] = time.sleep,
     client: httpx.Client | None = None,
 ) -> tuple[str, str]:
-    """Send one prompt and return ``(answer text, model used)``; retries transient failures."""
+    """Send one prompt and return ``(answer text, model used)``; retries transient failures.
+
+    ``images``: optional ``(mime type, bytes)`` pairs sent with the prompt (one request in all).
+    """
     key = api_key or os.environ.get("GEMINI_API_KEY", "")
     if not key:
         raise GeminiError("GEMINI_API_KEY is not set")
     queue = list(models or models_from_env())
+    parts: list[dict] = [{"text": prompt}]
+    for mime, data in images or []:
+        parts.append({"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode("ascii")}})
     body: dict = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_output_tokens},
     }
     if json_mode:

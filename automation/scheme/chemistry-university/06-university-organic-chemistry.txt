@@ -1,0 +1,58 @@
+# title: University Organic Chemistry
+# level: first/second-year university chemistry, pharmacy or life-science student
+# equivalents: Nigeria CHM 102-301 Organic Chemistry (NUC) · UK first/second-year university Organic Chemistry · US college Organic Chemistry I & II · India B.Sc Chemistry · South Africa/Kenya/Ghana university Organic Chemistry
+# exams: university exams, MCAT, DAT, GRE Chemistry, IIT JAM, GATE Chemistry
+# playlist: University Organic Chemistry | Nomenclature, Stereochemistry, Mechanisms, Synthesis, Spectroscopy
+#
+# --- Nomenclature and structure ---
+IUPAC naming of branched alkanes and cycloalkanes step by step
+IUPAC naming of compounds with multiple functional groups and priority order
+Skeletal formulae, formal charges and drawing Lewis structures of organic molecules
+Resonance structures and curly-arrow pushing rules
+Acidity of organic compounds: pKa, inductive and resonance effects
+Conformations of ethane and butane: Newman projections and energy diagrams
+Cyclohexane chair conformations and axial vs equatorial substituents
+# --- Stereochemistry ---
+Assigning R and S configuration using Cahn-Ingold-Prelog rules
+E/Z nomenclature of alkenes with CIP priorities
+Enantiomers, diastereomers and meso compounds
+Fischer projections and converting to wedge-hash structures
+Optical rotation, specific rotation and enantiomeric excess calculations
+# --- Substitution and elimination ---
+SN2 mechanism: kinetics, backside attack and inversion of configuration
+SN1 mechanism: carbocation stability, rearrangements and racemisation
+E2 elimination: anti-periplanar geometry and Zaitsev vs Hofmann products
+E1 elimination and competition with SN1
+Choosing between SN1, SN2, E1 and E2: decision flowchart with examples
+# --- Additions to alkenes and alkynes ---
+Hydrohalogenation and carbocation rearrangements in alkenes
+Hydration of alkenes: acid-catalysed, oxymercuration and hydroboration-oxidation
+Halogenation of alkenes: bromonium ion and anti addition
+Epoxidation, dihydroxylation and ozonolysis of alkenes
+Reactions of alkynes: reduction with Lindlar catalyst and Na/NH3
+Diels-Alder reaction: predicting products and stereochemistry
+# --- Aromatic chemistry ---
+Aromaticity and Hückel's 4n+2 rule
+Electrophilic aromatic substitution: halogenation and sulfonation mechanisms
+Directing effects of substituents: ortho/para vs meta directors
+Nucleophilic aromatic substitution and benzyne mechanism
+# --- Carbonyl chemistry ---
+Nucleophilic addition to carbonyls: hydrides and Grignard reagents
+Acetals, imines and enamines: formation mechanisms
+Nucleophilic acyl substitution: reactivity of carboxylic acid derivatives
+Ester hydrolysis mechanisms under acid and base conditions
+Keto-enol tautomerism and enolate formation
+Aldol addition and condensation mechanism
+Claisen condensation and the malonic ester synthesis
+Michael addition and Robinson annulation
+Wittig reaction for alkene synthesis
+Oxidation and reduction in organic chemistry: PCC, KMnO4, NaBH4 and LiAlH4
+# --- Synthesis problems ---
+Retrosynthetic analysis: disconnections and synthons
+Multi-step synthesis problems with protecting groups
+# --- Spectroscopic interpretation ---
+Degree of unsaturation (index of hydrogen deficiency) calculations
+Interpreting IR spectra: worked identification of unknowns
+Mass spectrometry: M+2 isotope peaks and McLafferty rearrangement
+Proton NMR: n+1 rule, coupling constants and complex splitting
+Combined structure determination from IR, MS, 1H and 13C NMR

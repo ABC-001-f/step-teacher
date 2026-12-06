@@ -92,7 +92,7 @@ def test_pick_topic_uses_queue_and_skips_done(monkeypatch, tmp_path):
         {"topic": "B", "status": "failed"},
         {"topic": "B", "status": "failed"},
     ]
-    assert autopilot.pick_topic(autopilot.load_config(), history) == ("C", "topics.txt")
+    assert autopilot.pick_topic(autopilot.load_config(), history) == ("C", "topics.txt", None)
 
 
 def test_pick_topic_asks_gemini_when_queue_empty(monkeypatch, tmp_path):
@@ -104,7 +104,7 @@ def test_pick_topic_asks_gemini_when_queue_empty(monkeypatch, tmp_path):
         return {"topic": "Vectors"}, "m"
 
     monkeypatch.setattr(gemini, "generate_json", fake)
-    assert autopilot.pick_topic(autopilot.load_config(), [{"topic": "Old one", "status": "success"}]) == ("Vectors", "gemini")
+    assert autopilot.pick_topic(autopilot.load_config(), [{"topic": "Old one", "status": "success"}]) == ("Vectors", "gemini", None)
     assert "Old one" in prompts[0]
 
 
@@ -131,3 +131,81 @@ def test_missing_key_fails_without_touching_history(monkeypatch, tmp_path):
     s = autopilot.run()
     assert s["status"] == "failed" and "GEMINI_API_KEY" in s["error"]
     assert not (tmp_path / "history.json").exists()
+
+
+# --------------------------------------------------------------------------- scheme of work
+def _course(root, stream, name, title, lessons):
+    d = root / "scheme" / stream
+    d.mkdir(parents=True, exist_ok=True)
+    head = (f"# title: {title}\n# level: lvl {title}\n# equivalents: eq\n# exams: ex\n"
+            f"# playlist: PL {title}\n#\n# --- unit ---\n")
+    (d / name).write_text(head + "\n".join(lessons) + "\n", encoding="utf-8")
+
+
+def test_scheme_rotates_streams_and_keeps_course_order(monkeypatch, tmp_path):
+    from app import scheme
+
+    _course(tmp_path, "junior", "01-a.txt", "J1", ["j1", "j2"])
+    _course(tmp_path, "junior", "02-b.txt", "J2", ["j3"])
+    _course(tmp_path, "senior", "01-a.txt", "S1", ["s1", "s2"])
+    root = tmp_path / "scheme"
+    history: list[dict] = []
+    got = []
+    for _ in range(5):
+        lesson = scheme.next_lesson(root, ["senior", "junior"], history)
+        got.append(lesson.topic)
+        history.append({"topic": lesson.topic, "status": "success", "stream": lesson.course.stream})
+    assert got == ["s1", "j1", "s2", "j2", "j3"]  # senior exhausted -> junior continues
+    assert scheme.next_lesson(root, ["senior", "junior"], history) is None
+    c = scheme.load(root)["junior"][0]
+    assert (c.title, c.level, c.playlist, c.lessons) == ("J1", "lvl J1", "PL J1", ["j1", "j2"])
+
+
+def test_scheme_skips_lessons_that_failed_twice(tmp_path):
+    from app import scheme
+
+    _course(tmp_path, "junior", "01-a.txt", "J1", ["j1", "j2"])
+    hist = [{"topic": "j1", "status": "failed"}]
+    assert scheme.next_lesson(tmp_path / "scheme", [], hist).topic == "j1"  # one failure: try again
+    hist.append({"topic": "J1 ", "status": "failed"})  # case and spacing do not matter
+    assert scheme.next_lesson(tmp_path / "scheme", [], hist).topic == "j2"
+
+
+def test_pick_topic_uses_scheme_after_queue(monkeypatch, tmp_path):
+    _course(tmp_path, "junior", "01-a.txt", "J1", ["j1"])
+    monkeypatch.setattr(autopilot, "AUTOMATION", tmp_path)
+    topic, source, lesson = autopilot.pick_topic(autopilot.load_config(), [])
+    assert (topic, source, lesson.course.title, lesson.index) == ("j1", "scheme", "J1", 0)
+
+
+def test_snapshot_times_before_clears_and_at_scene_ends():
+    from app import review
+
+    data = {"scenes": [
+        {"id": "s1", "duration": 10, "tail": 1.0,
+         "events": [{"id": "a", "type": "write", "start": 0}, {"id": "t", "type": "transition", "start": 5}]},
+        {"id": "s2", "duration": 6, "tail": 1.0, "events": [{"id": "b", "type": "write", "start": 0}]},
+    ]}
+    shots = review.snapshot_times(data)
+    assert [(s["scene"], round(s["t"], 2)) for s in shots] == [("s1", 4.85), ("s1", 9.3), ("s2", 15.3)]
+    assert len(review.snapshot_times(data, max_frames=2)) == 2
+
+
+def test_fix_scenes_rewrites_only_major_scenes(monkeypatch):
+    from app import review
+
+    script = {"title": "T", "scenes": [{"id": "s1", "events": [{"id": "a", "type": "pause"}]},
+                                       {"id": "s2", "events": [{"id": "b", "type": "pause"}]}]}
+    asked = []
+
+    def fake(prompt, **_kw):
+        asked.append(prompt)
+        return {"id": "wrong", "title": "new", "events": [{"id": "a2", "type": "pause"}]}, "m"
+
+    monkeypatch.setattr(gemini, "generate_json", fake)
+    probs = [{"scene": "s1", "severity": "major", "issue": "overlap", "fix": "move"},
+             {"scene": "s2", "severity": "minor", "issue": "meh", "fix": ""}]
+    new, fixed = review.fix_scenes(script, probs, log=lambda m: None)
+    assert fixed == ["s1"] and len(asked) == 1 and "overlap" in asked[0]
+    assert new["scenes"][0] == {"id": "s1", "title": "new", "events": [{"id": "a2", "type": "pause"}]}
+    assert new["scenes"][1] == script["scenes"][1]

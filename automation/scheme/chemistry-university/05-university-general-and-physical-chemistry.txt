@@ -1,0 +1,55 @@
+# title: University General & Physical Chemistry
+# level: first/second-year university chemistry or life-science student
+# equivalents: Nigeria CHM 101-202 (NUC) · UK first/second-year university Chemistry · US college General Chemistry & Physical Chemistry · India B.Sc Chemistry · South Africa/Kenya/Ghana first/second-year Chemistry
+# exams: university exams, GRE Chemistry, IIT JAM, GATE Chemistry, CSIR NET
+# playlist: University General & Physical Chemistry | Quantum, Thermodynamics, Kinetics, Electrochemistry
+#
+# --- Quantum atom ---
+Electromagnetic radiation: wavelength, frequency and photon energy calculations
+The hydrogen emission spectrum and the Rydberg equation
+De Broglie wavelength and wave-particle duality calculations
+Heisenberg uncertainty principle with worked numerical examples
+Particle in a one-dimensional box: energy levels and wavefunctions
+Quantum numbers n, l, ml and ms and allowed orbital sets
+Shapes of s, p and d orbitals and radial nodes
+Effective nuclear charge and Slater's rules calculations
+# --- Molecular orbital theory ---
+Valence bond theory and hybridisation: sp, sp2 and sp3
+Molecular orbital diagrams for H2 and He2 and bond order
+MO diagrams for second-period diatomics: N2, O2 and paramagnetism
+Heteronuclear MO diagrams: CO and HF
+# --- Thermodynamics ---
+First law of thermodynamics: work, heat and internal energy calculations
+Enthalpy vs internal energy: ΔH = ΔU + ΔnRT
+Reversible and irreversible isothermal expansion work of an ideal gas
+Heat capacities Cp and Cv and adiabatic processes
+Kirchhoff's law: enthalpy change at different temperatures
+Second law: entropy change for phase changes and heating
+Gibbs energy and the equilibrium constant: ΔG° = -RT ln K
+Van 't Hoff equation: K at different temperatures
+Real gases: van der Waals equation and compressibility factor
+# --- Kinetics ---
+Integrated rate law for zero-order reactions
+Integrated rate law for first-order reactions and linear plots
+Integrated rate law for second-order reactions
+Arrhenius equation: finding activation energy from two temperatures
+Arrhenius plot: ln k vs 1/T to find Ea and A
+Steady-state approximation for consecutive reactions
+Pre-equilibrium approximation and Lindemann mechanism
+Enzyme kinetics: Michaelis-Menten and Lineweaver-Burk plots
+# --- Equilibria ---
+Reaction quotient Q vs K: predicting direction of shift
+Polyprotic acids: pH and species distribution calculations
+Exact pH calculations: weak acid with the quadratic formula
+Complex-ion and solubility equilibria combined calculations
+# --- Electrochemistry ---
+Relating ΔG°, E°cell and K for electrochemical cells
+Nernst equation: cell potential at non-standard concentrations
+Concentration cells and pH measurement with the Nernst equation
+Conductivity, molar conductivity and Kohlrausch's law
+# --- Phase equilibria and solutions ---
+Phase diagrams of water and carbon dioxide interpreted
+Clausius-Clapeyron equation: vapour pressure calculations
+Raoult's law and ideal solutions: vapour pressure of mixtures
+Colligative properties: boiling point elevation and freezing point depression
+Osmotic pressure and determining molar mass

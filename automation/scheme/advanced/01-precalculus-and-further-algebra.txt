@@ -1,0 +1,66 @@
+# title: Precalculus & Further Algebra
+# level: final-year secondary / pre-university student (age 16-18)
+# equivalents: Nigeria SSS 2-3 Further Maths · Ghana Elective Maths · Kenya Form 4 · South Africa Grade 11-12 · UK A-level Year 12 · US Precalculus · India Class 11 · IB DP AA SL/HL
+# exams: WAEC Further Maths, NECO, JAMB, A-level, AP Precalculus, JEE Main, NSC, IB
+# playlist: Precalculus & Further Algebra | A-level · Further Maths · JEE
+#
+# --- Functions ---
+Domain and range of a function from its formula and graph
+Composite functions f(g(x)) and finding their domains
+Inverse functions: finding f^-1(x) algebraically and reflecting in y = x
+One-to-one and many-to-one functions and restricting the domain for an inverse
+Even and odd functions: algebraic test and graph symmetry
+Graph transformations: translations, stretches and reflections of y = f(x)
+Sketching y = |f(x)| and y = f(|x|) from the graph of y = f(x)
+Solving modulus equations and inequalities such as |2x - 3| < |x + 1|
+#
+# --- Polynomials & inequalities ---
+Polynomial long division and synthetic division
+The remainder theorem and factor theorem with worked examples
+Factorising cubic polynomials and solving cubic equations
+Sum and product of roots of a quadratic equation (alpha and beta)
+Forming new quadratic equations whose roots are related to the roots of a given one
+Roots of cubic and quartic equations: symmetric functions of the roots
+Quadratic inequalities and the sign diagram method
+Rational inequalities: solving (x + 1)/(x - 2) > 3 using critical values
+#
+# --- Rational functions & partial fractions ---
+Graphs of rational functions: vertical, horizontal and oblique asymptotes
+Partial fractions with distinct linear factors in the denominator
+Partial fractions with repeated linear factors
+Partial fractions with an irreducible quadratic factor
+Partial fractions for improper algebraic fractions (numerator degree >= denominator)
+#
+# --- Exponentials & logarithms ---
+Laws of logarithms and the change of base formula
+Solving exponential equations using logarithms
+Equations reducible to quadratics in e^x or 2^x
+The natural logarithm ln x and the exponential function e^x: properties and graphs
+Reducing y = ax^n and y = ab^x to straight-line form using logarithms
+#
+# --- Sequences & series ---
+Arithmetic progressions: harder problems on the sum of n terms and forming equations
+Geometric progressions: nth term, sum of n terms and sum to infinity
+Sigma notation and the standard sums of r, r^2 and r^3
+#
+# --- Trigonometry ---
+Radian measure, arc length and area of a sector
+Exact trigonometric values and the unit circle (CAST diagram)
+Graphs of sine, cosine and tangent with amplitude, period and phase shift
+Solving trigonometric equations in a given interval
+Reciprocal trig functions sec, cosec and cot and the identities 1 + tan^2 x = sec^2 x
+Inverse trigonometric functions: principal values, domains and graphs
+Compound angle formulae sin(A ± B), cos(A ± B) and tan(A ± B)
+Double angle formulae and their use in trigonometric equations and identities
+Expressing a cos x + b sin x as R cos(x - alpha) or R sin(x + alpha)
+Sine rule, cosine rule and area of a triangle, including the ambiguous case
+#
+# --- Coordinate geometry ---
+Equation of a circle: centre-radius form and completing the square
+Tangents to a circle and the intersection of a line and a circle
+Conic sections: parabola, ellipse and hyperbola with foci and directrices
+Parametric equations of curves and converting to Cartesian form
+#
+# --- Counting & binomial ---
+Permutations and combinations: nPr, nCr and arrangements with restrictions
+Binomial theorem for positive integer powers and finding a specific term

@@ -196,7 +196,20 @@ export interface Script {
   defaults: Defaults;
   scenes: Scene[];
   audioTracks: AudioTrack[];
+  /** Optional app ribbon at the bottom of the video (see video/PromoRibbon.tsx). */
+  promo?: Promo | null;
   duration: number; // computed
+}
+
+export interface Promo {
+  name: string;
+  subtitle?: string;
+  /** data: URL or project-relative path */
+  icon?: string | null;
+  messages?: string[];
+  start?: number;
+  every?: number;
+  show?: number;
 }
 
 /** Output settings for preview/render (may differ from the script canvas). */

@@ -1,0 +1,58 @@
+# title: University Electricity and Magnetism
+# level: first/second-year university physics or engineering student
+# equivalents: Nigeria PHY 102/PHY 202 (NUC) · UK first/second-year Electromagnetism · US calculus-based Physics 2 and Electricity & Magnetism · India B.Sc./B.Tech year 1-2 · Ghana/Kenya/South Africa university physics
+# exams: university exams, GATE Physics, GATE EE, JAM Physics, Physics GRE
+# playlist: University Electricity & Magnetism | PHY 102 · E&M · Maxwell's equations
+#
+# --- Vector calculus for E&M ---
+Gradient, divergence and curl with physical meaning and worked examples
+Divergence theorem and Stokes' theorem checked on a simple field
+#
+# --- Electrostatics ---
+Electric field of a line of charge by integration
+Electric field on the axis of a charged ring and a charged disc
+Electric flux and Gauss's law: choosing a Gaussian surface
+Gauss's law for a sphere, an infinite line and an infinite plane of charge
+Field inside and outside a uniformly charged solid sphere with E vs r graph
+Electric potential from the field by line integration
+Potential of a charged ring, disc and spherical shell
+Electric dipole: field, potential and torque in a uniform field
+Conductors in electrostatic equilibrium and surface charge density
+Poisson's and Laplace's equations and the method of images for a point charge near a plane
+#
+# --- Capacitance and dielectrics ---
+Capacitance of spherical and cylindrical capacitors from Gauss's law
+Energy density of the electric field and energy stored in a capacitor
+Dielectrics: polarisation, bound charges and the displacement field D
+Capacitor partially filled with a dielectric slab
+#
+# --- Current and circuits ---
+Current density, drift velocity and microscopic Ohm's law
+Mesh and nodal analysis of DC circuits
+Thevenin's and Norton's theorems with worked examples
+RC circuit differential equation: charging and discharging solved
+LC oscillations and energy exchange between capacitor and inductor
+Series RLC transient response: underdamped, critically damped and overdamped
+AC circuits with complex impedance and phasors
+Power in AC circuits: real, reactive and apparent power
+#
+# --- Magnetostatics ---
+Biot-Savart law: field of a finite straight wire
+Magnetic field on the axis of a circular current loop and Helmholtz coils
+Ampere's law: long wire, solenoid and toroid
+Force between two parallel current-carrying wires and the definition of the ampere
+Torque on a current loop and magnetic dipole moment
+Hall effect: Hall voltage and finding charge carrier density
+Magnetic vector potential and the field of an infinite solenoid
+Magnetic materials: magnetisation, H field and the hysteresis loop
+#
+# --- Electrodynamics ---
+Faraday's law in integral and differential form: motional and transformer EMF
+Inductance of a solenoid and a toroid; energy stored in a magnetic field
+Mutual inductance of two coaxial coils
+Displacement current and the Ampere-Maxwell law
+Maxwell's equations in integral and differential form explained
+Deriving the electromagnetic wave equation from Maxwell's equations
+Plane electromagnetic waves: relation between E, B and the speed of light
+Poynting vector, intensity and radiation pressure of EM waves
+Boundary conditions for E and B fields at an interface

@@ -1,0 +1,1257 @@
+{
+ "title": "Place Value and Reading Large Numbers up to Billions",
+ "topic": "Place value and reading large whole numbers up to billions",
+ "description": "Use a place value chart to read and write whole numbers up to billions, find the value of a digit, and see how different countries write big numbers.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Ten digits and place value",
+   "events": [
+    {
+     "id": "title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 110
+     },
+     "content": "Place Value up to Billions",
+     "color": "yellow",
+     "fontSize": 84,
+     "narration": "Hi! Today we learn how to read and write really big numbers, all the way up to billions."
+    },
+    {
+     "id": "title_ul",
+     "type": "underline",
+     "target": "title",
+     "color": "yellow"
+    },
+    {
+     "id": "digits_lbl",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 270
+     },
+     "content": "We only have ten digits:",
+     "fontSize": 64,
+     "narration": "Here is something amazing. In maths we only have ten digits."
+    },
+    {
+     "id": "digits",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 370
+     },
+     "content": "0  1  2  3  4  5  6  7  8  9",
+     "color": "blue",
+     "fontSize": 72,
+     "narration": "Zero, one, two, three, four, five, six, seven, eight and nine. That's all of them."
+    },
+    {
+     "id": "q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 500
+     },
+     "content": "So how do we write 4,052,300,718 ?",
+     "fontSize": 64,
+     "narration": "So how can ten digits write a huge number like this one? The secret is called place value."
+    },
+    {
+     "id": "eg333",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 650
+     },
+     "segments": [
+      {
+       "text": "333",
+       "color": "yellow"
+      },
+      {
+       "text": " = "
+      },
+      {
+       "text": "300",
+       "color": "purple"
+      },
+      {
+       "text": " + "
+      },
+      {
+       "text": "30",
+       "color": "orange"
+      },
+      {
+       "text": " + "
+      },
+      {
+       "text": "3",
+       "color": "green"
+      }
+     ],
+     "fontSize": 80,
+     "narration": "Look at three hundred and thirty-three. It has three threes, but they are not worth the same."
+    },
+    {
+     "id": "eg333_hl",
+     "type": "highlight",
+     "target": "eg333#2",
+     "color": "purple",
+     "narration": "The first three is worth three hundred."
+    },
+    {
+     "id": "eg333_hl2",
+     "type": "highlight",
+     "target": "eg333#4",
+     "color": "orange",
+     "narration": "The middle three is worth thirty, and the last three is worth just three."
+    },
+    {
+     "id": "note333",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 660
+     },
+     "content": "same digit,",
+     "color": "blue",
+     "fontSize": 52
+    },
+    {
+     "id": "note333b",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 730
+     },
+     "content": "different value!",
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "Same digit, different value. What a digit is worth depends on its place. That is place value."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "The place value chart",
+   "events": [
+    {
+     "id": "chart_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "The place value chart",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's build a place value chart. Big numbers are split into groups of three places, called periods."
+    },
+    {
+     "id": "box0",
+     "type": "rectangle",
+     "position": {
+      "x": 185,
+      "y": 230
+     },
+     "size": {
+      "width": 380,
+      "height": 300
+     },
+     "color": "purple",
+     "cornerRadius": 10,
+     "narration": "There are four periods: billions, millions, thousands and ones."
+    },
+    {
+     "id": "box1",
+     "type": "rectangle",
+     "position": {
+      "x": 575,
+      "y": 230
+     },
+     "size": {
+      "width": 380,
+      "height": 300
+     },
+     "color": "orange",
+     "cornerRadius": 10,
+     "sync": "with"
+    },
+    {
+     "id": "box2",
+     "type": "rectangle",
+     "position": {
+      "x": 965,
+      "y": 230
+     },
+     "size": {
+      "width": 380,
+      "height": 300
+     },
+     "color": "blue",
+     "cornerRadius": 10,
+     "sync": "with"
+    },
+    {
+     "id": "box3",
+     "type": "rectangle",
+     "position": {
+      "x": 1355,
+      "y": 230
+     },
+     "size": {
+      "width": 380,
+      "height": 300
+     },
+     "color": "green",
+     "cornerRadius": 10,
+     "sync": "with"
+    },
+    {
+     "id": "ph0",
+     "type": "write",
+     "position": {
+      "x": 275,
+      "y": 245
+     },
+     "content": "Billions",
+     "color": "purple",
+     "fontSize": 50,
+     "narration": "Billions, millions, thousands, and ones."
+    },
+    {
+     "id": "ph1",
+     "type": "write",
+     "position": {
+      "x": 665,
+      "y": 245
+     },
+     "content": "Millions",
+     "color": "orange",
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "ph2",
+     "type": "write",
+     "position": {
+      "x": 1042,
+      "y": 245
+     },
+     "content": "Thousands",
+     "color": "blue",
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "ph3",
+     "type": "write",
+     "position": {
+      "x": 1495,
+      "y": 245
+     },
+     "content": "Ones",
+     "color": "green",
+     "fontSize": 50,
+     "sync": "after",
+     "gap": 0.1
+    },
+    {
+     "id": "sub0",
+     "type": "write",
+     "position": {
+      "x": 235,
+      "y": 330
+     },
+     "content": "H",
+     "fontSize": 52,
+     "color": "white",
+     "narration": "Every period has three places: hundreds, tens and ones. H for hundreds, T for tens and O for ones."
+    },
+    {
+     "id": "sub1",
+     "type": "write",
+     "position": {
+      "x": 365,
+      "y": 330
+     },
+     "content": "T",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub2",
+     "type": "write",
+     "position": {
+      "x": 495,
+      "y": 330
+     },
+     "content": "O",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub3",
+     "type": "write",
+     "position": {
+      "x": 625,
+      "y": 330
+     },
+     "content": "H",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub4",
+     "type": "write",
+     "position": {
+      "x": 755,
+      "y": 330
+     },
+     "content": "T",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub5",
+     "type": "write",
+     "position": {
+      "x": 885,
+      "y": 330
+     },
+     "content": "O",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub6",
+     "type": "write",
+     "position": {
+      "x": 1015,
+      "y": 330
+     },
+     "content": "H",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub7",
+     "type": "write",
+     "position": {
+      "x": 1145,
+      "y": 330
+     },
+     "content": "T",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub8",
+     "type": "write",
+     "position": {
+      "x": 1275,
+      "y": 330
+     },
+     "content": "O",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub9",
+     "type": "write",
+     "position": {
+      "x": 1405,
+      "y": 330
+     },
+     "content": "H",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub10",
+     "type": "write",
+     "position": {
+      "x": 1535,
+      "y": 330
+     },
+     "content": "T",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "sub11",
+     "type": "write",
+     "position": {
+      "x": 1665,
+      "y": 330
+     },
+     "content": "O",
+     "fontSize": 52,
+     "color": "white",
+     "sync": "with"
+    },
+    {
+     "id": "d2",
+     "type": "write",
+     "position": {
+      "x": 482,
+      "y": 420
+     },
+     "content": "4",
+     "fontSize": 84,
+     "color": "purple",
+     "narration": "Now let's put our number in. Four goes in the ones place of the billions."
+    },
+    {
+     "id": "d3",
+     "type": "write",
+     "position": {
+      "x": 612,
+      "y": 420
+     },
+     "content": "0",
+     "fontSize": 84,
+     "color": "orange",
+     "narration": "Zero, five, two go in the millions period."
+    },
+    {
+     "id": "d4",
+     "type": "write",
+     "position": {
+      "x": 742,
+      "y": 420
+     },
+     "content": "5",
+     "fontSize": 84,
+     "color": "orange",
+     "sync": "after",
+     "gap": 0.15
+    },
+    {
+     "id": "d5",
+     "type": "write",
+     "position": {
+      "x": 872,
+      "y": 420
+     },
+     "content": "2",
+     "fontSize": 84,
+     "color": "orange",
+     "sync": "after",
+     "gap": 0.15
+    },
+    {
+     "id": "d6",
+     "type": "write",
+     "position": {
+      "x": 1002,
+      "y": 420
+     },
+     "content": "3",
+     "fontSize": 84,
+     "color": "blue",
+     "narration": "Three, zero, zero go in the thousands period."
+    },
+    {
+     "id": "d7",
+     "type": "write",
+     "position": {
+      "x": 1132,
+      "y": 420
+     },
+     "content": "0",
+     "fontSize": 84,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.15
+    },
+    {
+     "id": "d8",
+     "type": "write",
+     "position": {
+      "x": 1262,
+      "y": 420
+     },
+     "content": "0",
+     "fontSize": 84,
+     "color": "blue",
+     "sync": "after",
+     "gap": 0.15
+    },
+    {
+     "id": "d9",
+     "type": "write",
+     "position": {
+      "x": 1392,
+      "y": 420
+     },
+     "content": "7",
+     "fontSize": 84,
+     "color": "green",
+     "narration": "And seven, one, eight go in the ones period."
+    },
+    {
+     "id": "d10",
+     "type": "write",
+     "position": {
+      "x": 1522,
+      "y": 420
+     },
+     "content": "1",
+     "fontSize": 84,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.15
+    },
+    {
+     "id": "d11",
+     "type": "write",
+     "position": {
+      "x": 1652,
+      "y": 420
+     },
+     "content": "8",
+     "fontSize": 84,
+     "color": "green",
+     "sync": "after",
+     "gap": 0.15
+    },
+    {
+     "id": "units_note",
+     "type": "write",
+     "position": {
+      "x": 200,
+      "y": 570
+     },
+     "content": "O = Ones (also called Units)",
+     "color": "blue",
+     "fontSize": 50,
+     "narration": "In some countries the ones place is called the units place. It means the same thing."
+    },
+    {
+     "id": "big",
+     "type": "write",
+     "position": {
+      "x": 200,
+      "y": 700
+     },
+     "segments": [
+      {
+       "text": "4",
+       "color": "purple"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "052",
+       "color": "orange"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "300",
+       "color": "blue"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "718",
+       "color": "green"
+      }
+     ],
+     "fontSize": 100,
+     "narration": "When we write the number, a comma separates each period. Four, comma, zero five two, comma, three zero zero, comma, seven one eight."
+    },
+    {
+     "id": "comma_note",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 730
+     },
+     "content": "commas separate",
+     "color": "blue",
+     "fontSize": 52
+    },
+    {
+     "id": "comma_note2",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 800
+     },
+     "content": "the periods",
+     "color": "blue",
+     "fontSize": 52,
+     "narration": "So the commas are like walls between the periods."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Reading a big number",
+   "events": [
+    {
+     "id": "r_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Reading a big number",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now let's read it. Here is the rule: read each group of three, then say the name of its period."
+    },
+    {
+     "id": "r_num",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "segments": [
+      {
+       "text": "4",
+       "color": "purple"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "052",
+       "color": "orange"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "300",
+       "color": "blue"
+      },
+      {
+       "text": ","
+      },
+      {
+       "text": "718",
+       "color": "green"
+      }
+     ],
+     "fontSize": 96
+    },
+    {
+     "id": "r1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 370
+     },
+     "segments": [
+      {
+       "text": "4",
+       "color": "purple"
+      },
+      {
+       "text": "  ->  four billion"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The first group is just four, in the billions period. So we say four billion."
+    },
+    {
+     "id": "r2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "segments": [
+      {
+       "text": "052",
+       "color": "orange"
+      },
+      {
+       "text": "  ->  fifty-two million"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The next group is zero five two, which is fifty-two. It is in the millions, so fifty-two million."
+    },
+    {
+     "id": "r3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 550
+     },
+     "segments": [
+      {
+       "text": "300",
+       "color": "blue"
+      },
+      {
+       "text": "  ->  three hundred thousand"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Then three hundred, in the thousands period. Three hundred thousand."
+    },
+    {
+     "id": "r4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 640
+     },
+     "segments": [
+      {
+       "text": "718",
+       "color": "green"
+      },
+      {
+       "text": "  ->  seven hundred and eighteen"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "The last group is seven hundred and eighteen. The ones period has no name to say, so we stop there."
+    },
+    {
+     "id": "r_full1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 770
+     },
+     "content": "Four billion, fifty-two million,",
+     "color": "green",
+     "fontSize": 58,
+     "narration": "Put it all together: four billion, fifty-two million,"
+    },
+    {
+     "id": "r_full2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 850
+     },
+     "content": "three hundred thousand, seven hundred and eighteen",
+     "color": "green",
+     "fontSize": 58,
+     "narration": "three hundred thousand, seven hundred and eighteen. In America people often leave out the word and, and say seven hundred eighteen. Both are fine."
+    }
+   ]
+  },
+  {
+   "id": "scene_4",
+   "title": "Words to numbers",
+   "events": [
+    {
+     "id": "w_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Words to numbers",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Now let's go the other way, from words to a number."
+    },
+    {
+     "id": "w_q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 210
+     },
+     "content": "Seven million, forty thousand and six",
+     "fontSize": 60,
+     "narration": "Write seven million, forty thousand and six."
+    },
+    {
+     "id": "w1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 340
+     },
+     "content": "millions:",
+     "fontSize": 64,
+     "narration": "The millions period has seven."
+    },
+    {
+     "id": "w1n",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 340
+     },
+     "content": "7",
+     "color": "orange",
+     "fontSize": 64,
+     "sync": "with"
+    },
+    {
+     "id": "w2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 430
+     },
+     "content": "thousands:",
+     "fontSize": 64,
+     "narration": "The thousands period has forty. But every period after the first needs exactly three digits, so we write zero four zero."
+    },
+    {
+     "id": "w2n",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 430
+     },
+     "content": "040",
+     "color": "blue",
+     "fontSize": 64,
+     "sync": "with"
+    },
+    {
+     "id": "w3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 520
+     },
+     "content": "ones:",
+     "fontSize": 64,
+     "narration": "The ones period has six, so we write zero zero six."
+    },
+    {
+     "id": "w3n",
+     "type": "write",
+     "position": {
+      "x": 560,
+      "y": 520
+     },
+     "content": "006",
+     "color": "green",
+     "fontSize": 64,
+     "sync": "with"
+    },
+    {
+     "id": "w_note1",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 430
+     },
+     "content": "every period needs",
+     "color": "blue",
+     "fontSize": 50
+    },
+    {
+     "id": "w_note2",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 495
+     },
+     "content": "3 digits - zeros fill",
+     "color": "blue",
+     "fontSize": 50
+    },
+    {
+     "id": "w_note3",
+     "type": "write",
+     "position": {
+      "x": 1000,
+      "y": 560
+     },
+     "content": "the empty places",
+     "color": "blue",
+     "fontSize": 50,
+     "narration": "These zeros are called placeholders. They keep every digit in its correct place."
+    },
+    {
+     "id": "w_ans",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 660
+     },
+     "content": "7,040,006",
+     "color": "green",
+     "fontSize": 100,
+     "narration": "So the number is seven million, forty thousand and six: seven, comma, zero four zero, comma, zero zero six."
+    },
+    {
+     "id": "w_ans_c",
+     "type": "circle",
+     "target": "w_ans",
+     "color": "green"
+    },
+    {
+     "id": "w_wrong",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "content": "Not 746 and not 7,406 !",
+     "color": "red",
+     "fontSize": 60,
+     "narration": "A common mistake is to forget the zeros and write seven four six. That is a much smaller number!"
+    }
+   ]
+  },
+  {
+   "id": "scene_5",
+   "title": "Value of a digit",
+   "events": [
+    {
+     "id": "v_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Place and value of a digit",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Exam questions often ask for the value of a digit. Let's try one."
+    },
+    {
+     "id": "v_q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "segments": [
+      {
+       "text": "In 3,5"
+      },
+      {
+       "text": "8",
+       "color": "yellow"
+      },
+      {
+       "text": "6,214,907 what is the value of 8 ?"
+      }
+     ],
+     "fontSize": 60,
+     "narration": "In three billion, five hundred and eighty-six million, two hundred and fourteen thousand, nine hundred and seven, what is the value of the eight?"
+    },
+    {
+     "id": "v_q_c",
+     "type": "highlight",
+     "target": "v_q#1",
+     "color": "yellow"
+    },
+    {
+     "id": "v_place",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 350
+     },
+     "content": "8 is in the ten-millions place",
+     "color": "blue",
+     "fontSize": 60,
+     "narration": "The eight is in the millions period, in the tens place. So it is in the ten millions place."
+    },
+    {
+     "id": "v_eq",
+     "type": "equation",
+     "position": {
+      "x": 160,
+      "y": 460
+     },
+     "parts": [
+      {
+       "latex": "8 \\times 10{,}000{,}000"
+      },
+      {
+       "latex": "= 80{,}000{,}000",
+       "color": "green"
+      }
+     ],
+     "fontSize": 64,
+     "narration": "Its value is eight times ten million, which is eighty million."
+    },
+    {
+     "id": "v_ans",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 600
+     },
+     "content": "Value = eighty million",
+     "color": "green",
+     "fontSize": 72,
+     "narration": "So the value of the eight is eighty million."
+    },
+    {
+     "id": "v_def1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 750
+     },
+     "content": "Place = the position of the digit",
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "Remember: the place is the position of the digit,"
+    },
+    {
+     "id": "v_def2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 830
+     },
+     "content": "Value = what the digit is worth there",
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "and the value is what the digit is worth in that position."
+    }
+   ]
+  },
+  {
+   "id": "scene_6",
+   "title": "Around the world",
+   "events": [
+    {
+     "id": "x_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Same number, different styles",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Our viewers live all over the world, and different countries write big numbers in slightly different ways."
+    },
+    {
+     "id": "x1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 240
+     },
+     "content": "4,052,300,718",
+     "fontSize": 72,
+     "narration": "With commas, like this, is used in Nigeria, Ghana, Kenya, the UK and the USA."
+    },
+    {
+     "id": "x1n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 255
+     },
+     "content": "Nigeria, Ghana, Kenya, UK, USA",
+     "color": "blue",
+     "fontSize": 48
+    },
+    {
+     "id": "x2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 360
+     },
+     "content": "4 052 300 718",
+     "fontSize": 72,
+     "narration": "South Africa and many science books use small spaces instead of commas."
+    },
+    {
+     "id": "x2n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 375
+     },
+     "content": "South Africa, science (SI)",
+     "color": "blue",
+     "fontSize": 48
+    },
+    {
+     "id": "x3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 480
+     },
+     "content": "405,23,00,718",
+     "fontSize": 72,
+     "narration": "In India, after the first three digits, the digits are grouped in twos, using lakhs and crores."
+    },
+    {
+     "id": "x3n",
+     "type": "write",
+     "position": {
+      "x": 900,
+      "y": 495
+     },
+     "content": "India: 405 crore 23 lakh 718",
+     "color": "blue",
+     "fontSize": 48
+    },
+    {
+     "id": "x4",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 630
+     },
+     "content": "1 lakh = 100,000      1 crore = 10,000,000",
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "One lakh is one hundred thousand, and one crore is ten million."
+    },
+    {
+     "id": "x5",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 740
+     },
+     "content": "1 billion = 1,000,000,000 = a thousand million",
+     "color": "purple",
+     "fontSize": 56,
+     "narration": "And one billion is one thousand million: a one followed by nine zeros."
+    },
+    {
+     "id": "x6",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 860
+     },
+     "content": "The number is the same - only the style changes.",
+     "color": "green",
+     "fontSize": 52,
+     "narration": "The number itself is exactly the same. Only the way of writing it changes."
+    }
+   ]
+  },
+  {
+   "id": "scene_7",
+   "title": "Summary and practice",
+   "events": [
+    {
+     "id": "s_title",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 100
+     },
+     "content": "Summary",
+     "color": "yellow",
+     "fontSize": 72,
+     "narration": "Let's sum up."
+    },
+    {
+     "id": "s1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 220
+     },
+     "content": "1. Group the digits in threes from the right",
+     "fontSize": 58,
+     "narration": "One: group the digits in threes, starting from the right."
+    },
+    {
+     "id": "s2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 310
+     },
+     "content": "2. Read each group, then say its period name",
+     "fontSize": 58,
+     "narration": "Two: read each group, then say the name of its period."
+    },
+    {
+     "id": "s3",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 400
+     },
+     "content": "3. Zeros hold the empty places",
+     "fontSize": 58,
+     "narration": "Three: when a place is empty, a zero holds it."
+    },
+    {
+     "id": "p_q",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 540
+     },
+     "content": "Try it: write 2,600,045,010 in words",
+     "color": "yellow",
+     "fontSize": 62,
+     "narration": "Now you try. Write two, comma, six zero zero, comma, zero four five, comma, zero one zero in words. Pause the video and try it."
+    },
+    {
+     "id": "p_pause",
+     "type": "pause",
+     "duration": 3
+    },
+    {
+     "id": "p_a1",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 670
+     },
+     "content": "two billion, six hundred million,",
+     "color": "green",
+     "fontSize": 60,
+     "narration": "Here is the answer: two billion, six hundred million,"
+    },
+    {
+     "id": "p_a2",
+     "type": "write",
+     "position": {
+      "x": 160,
+      "y": 750
+     },
+     "content": "forty-five thousand and ten",
+     "color": "green",
+     "fontSize": 60,
+     "narration": "forty-five thousand and ten. Did you get it? Next time, we'll learn how to round big numbers."
+    },
+    {
+     "id": "p_c",
+     "type": "underline",
+     "target": "p_a2",
+     "color": "green"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+# title: Junior Secondary Maths 3
+# level: third-year junior secondary student (age 12-14)
+# equivalents: Nigeria JSS 3 · Ghana JHS 3 · Kenya Grade 9 · South Africa Grade 9 · UK Year 9 (KS3) · US Grade 8 / Pre-Algebra · India Class 8-9 · IB MYP 3
+# exams: BECE, Junior WAEC, KJSEA, KS3 maths, Grade 8 state tests
+# playlist: Junior Secondary Maths 3 | JSS 3 · JHS 3 · Year 9 · Grade 9 · BECE revision
+#
+# --- Number and finance ---
+Converting recurring decimals to fractions
+Ratio problems with three parts and combining ratios
+Compound interest calculated year by year
+Currency conversion and exchange rates
+Wages, overtime, commission and income tax calculations
+Simplifying algebraic terms using the laws of indices
+# --- Sets ---
+Introduction to sets: notation, elements, subsets and the universal set
+Venn diagrams with two sets: union, intersection and complement
+# --- Algebra ---
+Expanding double brackets (multiplying two binomials)
+Factorising quadratic expressions of the form x^2 + bx + c
+Factorising using the difference of two squares
+Solving simple quadratic equations by factorisation
+Solving simultaneous linear equations by substitution
+Solving simultaneous linear equations by elimination
+Solving simultaneous linear equations graphically
+The equation of a straight line: y = mx + c
+Finding the equation of a line through two given points
+Direct and inverse variation with formulas
+Word problems leading to simultaneous equations
+Solving double inequalities and inequalities with negative coefficients
+# --- Geometry and trigonometry ---
+Pythagoras' theorem: finding the hypotenuse
+Pythagoras' theorem: finding a shorter side and word problems
+Introduction to trigonometry: sine, cosine and tangent ratios
+Finding missing sides of right-angled triangles using SOH CAH TOA
+Finding missing angles using inverse trigonometric ratios
+Angles of elevation and depression
+Congruent triangles: conditions SSS, SAS, ASA and RHS
+Similar triangles and scale factors
+Enlargement with a centre and a scale factor
+Midpoint and distance between two points on the coordinate plane
+Surface area of prisms and cylinders
+Volume of prisms and cylinders
+# --- Statistics and probability ---
+Mean, median and mode from a frequency table
+Stem-and-leaf diagrams
+Scatter graphs, correlation and lines of best fit
+Probability of combined events using sample space diagrams
+Relative frequency and experimental probability

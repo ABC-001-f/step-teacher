@@ -1,0 +1,45 @@
+# title: Numerical Methods
+# level: second/third-year university student (200-300 level, STEM)
+# equivalents: Nigeria 200-300 level MTH · Ghana Level 300 · Kenya second/third-year · South Africa second-year · UK second-year · US college Numerical Analysis · India B.Tech year 2
+# exams: university exams, GATE, A-level Further Maths numerical methods
+# playlist: Numerical Methods | Root Finding · Interpolation · Numerical Integration · Runge-Kutta · GATE
+#
+# --- Errors ---
+Absolute and relative errors, significant figures and floating-point representation
+Propagation of errors in calculations
+#
+# --- Root finding ---
+The bisection method
+Fixed-point iteration x = g(x) and the convergence condition |g'(x)| < 1
+The Newton-Raphson method and when it fails
+The secant method and regula falsi (false position)
+Order of convergence of iterative methods
+#
+# --- Linear systems & eigenvalues ---
+Gaussian elimination with partial pivoting
+The Jacobi iterative method
+The Gauss-Seidel method and diagonal dominance
+The power method for the dominant eigenvalue
+#
+# --- Interpolation & curve fitting ---
+The Lagrange interpolating polynomial
+Newton's divided difference interpolation
+Forward and backward difference tables (Newton-Gregory interpolation)
+Cubic spline interpolation
+Least squares polynomial curve fitting
+#
+# --- Numerical calculus ---
+Numerical differentiation: forward, backward and central differences
+The composite trapezoidal rule and its error bound
+Simpson's 1/3 rule and Simpson's 3/8 rule
+Richardson extrapolation and Romberg integration
+Gaussian quadrature: two-point and three-point rules
+#
+# --- Numerical ODEs & PDEs ---
+Error analysis of Euler's method and the improved Euler (Heun's) method
+The fourth-order Runge-Kutta method (RK4)
+The Taylor series method for ODEs
+Multistep methods: Adams-Bashforth
+Solving systems and second-order ODEs numerically
+The finite difference method for boundary value problems
+Finite difference schemes for the heat equation (explicit method)

@@ -1,0 +1,68 @@
+# title: Senior Secondary Physics 3
+# level: senior secondary student (age 16-18)
+# equivalents: Nigeria SSS 3 Physics · Ghana SHS 3 · Kenya Form 4 · South Africa Grade 12 Physical Sciences · UK IGCSE/AS Physics · US Physics 2 · India Class 12 · IB DP Physics SL
+# exams: WAEC, NECO, WASSCE, KCSE, IGCSE, NSC, JAMB UTME, CBSE Board
+# playlist: Senior Secondary Physics 3 | SSS 3 · WAEC · Grade 12 · Class 12
+#
+# --- Electrostatics ---
+Charging by friction, contact and induction with the gold-leaf electroscope
+Coulomb's law: force between two point charges
+Resultant electrostatic force on a charge from two other charges
+Electric field strength and drawing electric field lines
+Electric potential, potential difference and work done moving a charge
+Uniform field between parallel plates: E = V/d and force on an electron
+#
+# --- Capacitors ---
+Capacitance, the parallel-plate capacitor and the effect of a dielectric
+Capacitors in series and parallel: equivalent capacitance problems
+Energy stored in a capacitor and charge-voltage graphs
+#
+# --- Magnetism ---
+Magnetic fields of bar magnets and the Earth: drawing field lines and neutral points
+Magnetic field around a straight wire and solenoid: right-hand grip rule
+Force on a current-carrying conductor: F = BIL and Fleming's left-hand rule
+Force on a moving charge F = qvB and the circular path of a charged particle
+The DC electric motor and the moving-coil galvanometer
+#
+# --- Electromagnetic induction ---
+Faraday's and Lenz's laws of electromagnetic induction
+Induced EMF in a rod moving through a magnetic field: E = BLv
+AC generator: EMF equation and sketching the output waveform
+Transformers: turns ratio, efficiency and power transmission losses
+Self-inductance and mutual inductance explained
+#
+# --- Alternating current ---
+Peak, peak-to-peak and RMS values of alternating current and voltage
+Inductive reactance and capacitive reactance calculations
+Series RLC circuit: impedance, phase angle and phasor diagram
+Resonance in an RLC circuit and power factor
+#
+# --- Electronics and semiconductors ---
+Conductors, insulators and semiconductors using energy band diagrams
+Intrinsic and extrinsic semiconductors: n-type and p-type doping
+The p-n junction diode: forward and reverse bias and its I-V graph
+Half-wave and full-wave rectification with output waveforms
+Transistor as a switch and as an amplifier: current gain calculation
+Logic gates AND, OR, NOT, NAND, NOR with truth tables and combined circuits
+#
+# --- Atomic and nuclear physics ---
+Models of the atom: Thomson, Rutherford alpha scattering and Bohr
+Energy levels in hydrogen and calculating the wavelength of emitted photons
+Photoelectric effect: work function, threshold frequency and Einstein's equation
+Stopping potential and the maximum kinetic energy vs frequency graph
+X-rays: production, properties and minimum wavelength
+Wave-particle duality and the de Broglie wavelength of an electron
+Radioactivity: alpha, beta and gamma radiation properties
+Balancing nuclear equations for alpha and beta decay
+Half-life calculations from tables and decay curves
+Mass defect, binding energy and E = mc squared calculations
+Nuclear fission and fusion: energy released per reaction
+#
+# --- Exam past-question walkthroughs ---
+WAEC Physics past questions walkthrough: mechanics and motion
+WAEC Physics past questions walkthrough: waves, optics and heat
+WAEC Physics past questions walkthrough: electricity, magnetism and modern physics
+JAMB UTME Physics past questions: fast-solving techniques
+KCSE Physics paper 2 past questions walkthrough
+NSC Physical Sciences Paper 1 past questions walkthrough: mechanics and electricity
+IGCSE Physics extended theory past questions walkthrough

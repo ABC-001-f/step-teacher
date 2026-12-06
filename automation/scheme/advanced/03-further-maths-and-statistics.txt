@@ -1,0 +1,68 @@
+# title: Further Maths, Probability & Mechanics
+# level: final-year secondary / pre-university student (age 16-18)
+# equivalents: Nigeria SSS 3 Further Maths · Ghana Elective Maths · Kenya Form 4 · South Africa Grade 12 · UK A-level Further Maths · US AP Statistics · India Class 12 · IB DP AA HL
+# exams: WAEC Further Maths, NECO, JAMB, A-level Further Maths, AP Statistics, JEE Main, JEE Advanced, NSC, IB
+# playlist: Further Maths, Probability & Mechanics | Complex Numbers · Matrices · Vectors · Statistics
+#
+# --- Proof ---
+Proof by mathematical induction: sums of series
+Proof by induction: divisibility results and powers of matrices
+Proof by contradiction: the irrationality of root 2 and the infinitude of primes
+#
+# --- Binomial & series ---
+Binomial expansion for negative and fractional indices and its range of validity
+Method of differences for summing series
+Maclaurin series of e^x, sin x, cos x and ln(1 + x)
+#
+# --- Complex numbers ---
+Complex numbers: arithmetic, conjugates and division
+The Argand diagram, modulus and argument
+Modulus-argument form and exponential form re^(i theta)
+Loci in the Argand diagram: |z - a| = r and arg(z - a) = theta
+De Moivre's theorem and powers of complex numbers
+nth roots of unity and solving z^n = w
+#
+# --- Matrices ---
+Matrix operations: addition, multiplication and the identity matrix
+Inverse of a 2x2 matrix and using it to solve simultaneous equations
+Determinant and inverse of a 3x3 matrix using cofactors
+Solving a system of three linear equations using matrices
+Matrices as linear transformations: rotations, reflections and enlargements
+#
+# --- Vectors ---
+Vectors in 2D and 3D: magnitude, unit vectors and position vectors
+Scalar (dot) product and the angle between two vectors
+Vector equation of a line and the intersection of two lines in 3D
+Vector (cross) product and the area of a triangle
+Equations of a plane: vector, scalar product and Cartesian forms
+Angle between a line and a plane and distance from a point to a plane
+#
+# --- Polar & hyperbolic ---
+Polar coordinates and sketching polar curves r = f(theta)
+Area enclosed by a polar curve
+Hyperbolic functions sinh, cosh and tanh: definitions, graphs and identities
+Inverse hyperbolic functions in logarithmic form
+#
+# --- Probability & distributions ---
+Probability rules, Venn diagrams and conditional probability
+Tree diagrams and Bayes' theorem
+Discrete random variables: probability distributions, expectation and variance
+Binomial distribution: probabilities, mean and variance
+Poisson distribution and the Poisson approximation to the binomial
+Normal distribution: standardising and using z-tables
+Normal approximation to the binomial with continuity correction
+#
+# --- Statistics ---
+Correlation coefficient and the least squares regression line
+Hypothesis testing with the binomial distribution
+Hypothesis testing for the mean of a normal distribution
+Confidence intervals for a population mean
+Chi-squared test for independence in contingency tables
+#
+# --- Mechanics ---
+Constant acceleration (SUVAT) equations
+Projectile motion: range, maximum height and time of flight
+Newton's laws of motion, connected particles and pulleys
+Friction and particles on rough inclined planes
+Moments and equilibrium of a rigid beam
+Impulse, momentum and conservation of momentum in collisions

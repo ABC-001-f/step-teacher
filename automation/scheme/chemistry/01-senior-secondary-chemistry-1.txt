@@ -1,0 +1,57 @@
+# title: Senior Secondary Chemistry 1
+# level: senior secondary student (age 14-16)
+# equivalents: Nigeria SSS 1 Chemistry · Ghana SHS 1 · Kenya Form 2 · South Africa Grade 10 Physical Sciences · UK GCSE Chemistry · US High-school Chemistry · India Class 9-10 · IB MYP Sciences
+# exams: WAEC, NECO, WASSCE, KCSE, GCSE, IGCSE, NSC
+# playlist: Senior Secondary Chemistry 1 | SSS 1 · GCSE · Grade 10 · Class 9-10
+#
+# --- Particulate nature of matter ---
+States of matter and the kinetic particle theory explained with particle diagrams
+Changes of state: heating and cooling curves interpreted step by step
+Diffusion and Brownian motion: evidence for moving particles
+Elements, compounds and mixtures: telling them apart with particle diagrams
+Physical and chemical changes with worked classification examples
+# --- Atomic structure ---
+Protons, neutrons and electrons: atomic number and mass number
+Isotopes and calculating relative atomic mass from isotopic abundances
+Development of the atomic model: Dalton, Thomson, Rutherford and Bohr
+Drawing electron shell diagrams for the first 20 elements
+Ions: how atoms gain or lose electrons to form cations and anions
+# --- Electron configuration ---
+Energy levels, sub-levels and orbitals: s, p, d and f explained
+Writing electron configurations using the Aufbau principle
+Hund's rule and the Pauli exclusion principle with orbital box diagrams
+Electron configurations of ions and the exceptions chromium and copper
+# --- Periodic table ---
+Structure of the periodic table: groups, periods and blocks
+Trends in atomic radius across a period and down a group
+Ionisation energy and electronegativity trends explained
+Group 1 alkali metals: properties, trends and reactions with water
+Group 7 halogens: trends in reactivity and displacement reactions
+Noble gases and why they are unreactive
+# --- Chemical bonding ---
+Ionic bonding with dot-and-cross diagrams for NaCl, MgO and CaCl2
+Covalent bonding with dot-and-cross diagrams for H2, Cl2, H2O, NH3 and CH4
+Double and triple covalent bonds: O2, CO2 and N2 dot-and-cross diagrams
+Dative (coordinate) covalent bonding in NH4+ and H3O+
+Metallic bonding and the properties of metals
+Giant ionic, giant covalent and simple molecular structures compared
+Allotropes of carbon: diamond, graphite and fullerenes
+Intermolecular forces: van der Waals, dipole-dipole and hydrogen bonding
+# --- Formulae and equations ---
+Valency and writing chemical formulae of compounds
+Writing formulae of ionic compounds containing polyatomic ions
+Balancing chemical equations step by step
+Writing ionic equations and identifying spectator ions
+State symbols and interpreting balanced equations
+# --- Mole concept basics ---
+Relative formula mass and relative molecular mass calculations
+The mole and Avogadro's constant: converting moles, mass and particles
+Percentage composition by mass of a compound
+Empirical formula from percentage composition with worked examples
+Molecular formula from empirical formula and molar mass
+# --- Separation techniques ---
+Filtration, evaporation and crystallisation of a soluble salt
+Simple and fractional distillation explained with apparatus diagrams
+Paper chromatography and calculating Rf values
+Choosing a separation method: flowchart for separating mixtures
+Criteria for purity: melting point and boiling point tests

@@ -1,0 +1,52 @@
+# title: University Inorganic & Analytical Chemistry
+# level: first/second-year university chemistry or life-science student
+# equivalents: Nigeria CHM 103-303 Inorganic & Analytical Chemistry (NUC) · UK first/second-year university Chemistry · US college Inorganic & Quantitative Analysis · India B.Sc Chemistry · South Africa/Kenya/Ghana university Chemistry
+# exams: university exams, GRE Chemistry, IIT JAM, GATE Chemistry, CSIR NET
+# playlist: University Inorganic & Analytical Chemistry | VSEPR, Coordination, Solid State, Analysis
+#
+# --- Molecular shape and structure ---
+VSEPR theory: predicting shapes with lone pairs from AX2 to AX6
+VSEPR shapes of hypervalent molecules: SF4, ClF3, XeF4 and IF5
+Bond polarity, dipole moments and polar vs non-polar molecules
+Symmetry elements and assigning point groups to simple molecules
+# --- Coordination chemistry ---
+Naming coordination compounds using IUPAC rules
+Isomerism in coordination compounds: geometric, optical and linkage
+Crystal field splitting in octahedral complexes and CFSE calculations
+High-spin vs low-spin complexes and the spectrochemical series
+Tetrahedral and square planar crystal field splitting
+Magnetic moments: spin-only formula calculations
+The 18-electron rule for organometallic complexes
+Jahn-Teller distortion in octahedral complexes
+# --- Main-group chemistry ---
+Hydrides and oxides across the periodic table: structure and acid-base character
+Boron chemistry: diborane and three-centre two-electron bonds
+Interhalogen compounds and noble gas compounds of xenon
+# --- Solid state ---
+Unit cells: simple cubic, BCC and FCC atoms per cell
+Calculating density and atomic radius from unit cell dimensions
+Ionic crystal structures: NaCl, CsCl and zinc blende with radius ratios
+Packing efficiency and voids in close-packed structures
+Crystal defects: Schottky and Frenkel defects
+Band theory: conductors, semiconductors and insulators
+# --- Acid-base theories ---
+Lewis acids and bases and adduct formation
+Hard and soft acids and bases (HSAB) with predictions
+Comparing Arrhenius, Brønsted-Lowry, Lewis and solvent-system definitions
+# --- Analytical calculations ---
+Significant figures, accuracy, precision and propagation of uncertainty
+Statistical treatment of data: mean, standard deviation and Q-test
+Gravimetric analysis calculations with gravimetric factors
+Complexometric EDTA titration: determining water hardness
+Precipitation titrations: Mohr and Volhard method calculations
+Redox titration with potassium dichromate calculations
+Calibration curves and the method of standard addition
+# --- Spectrophotometry ---
+Beer-Lambert law: absorbance, molar absorptivity and concentration calculations
+UV-visible spectroscopy: electronic transitions and choosing wavelength
+Atomic absorption spectroscopy for metal analysis
+# --- Chromatography and separation ---
+Solvent extraction and distribution ratio calculations
+Thin-layer and column chromatography: principles and Rf values
+Gas chromatography: retention time and peak area quantitation
+HPLC: resolution, plate number and van Deemter equation

@@ -1,0 +1,45 @@
+# title: Multivariable & Vector Calculus
+# level: second-year university student (200 level, STEM)
+# equivalents: Nigeria 200 level MTH · Ghana Level 200 · Kenya second-year · South Africa second-year · UK first/second-year · US college Calculus III · India B.Sc/B.Tech year 1-2
+# exams: university exams, JEE Advanced, GATE, MIT 18.02-style
+# playlist: Multivariable & Vector Calculus | Partial Derivatives · Multiple Integrals · Green · Stokes
+#
+# --- Curves & surfaces in space ---
+Quadric surfaces: ellipsoids, paraboloids, hyperboloids and cones
+Cylindrical and spherical coordinates
+Vector-valued functions: derivatives, tangent vectors and arc length in space
+Curvature and the unit tangent, normal and binormal vectors
+Motion in space: velocity, acceleration and tangential/normal components
+#
+# --- Partial derivatives ---
+Functions of two variables: level curves and contour plots
+Limits and continuity in two variables: the two-path test
+Partial derivatives, higher-order partials and Clairaut's theorem
+Tangent planes and linear approximation of z = f(x, y)
+The total differential and error estimation
+The multivariable chain rule with tree diagrams
+Implicit differentiation using partial derivatives
+Directional derivatives and the gradient vector
+Local maxima, minima and saddle points: the second derivative test in 2D
+Absolute extrema on a closed bounded region
+Lagrange multipliers with one and two constraints
+#
+# --- Multiple integrals ---
+Double integrals over rectangles and iterated integrals
+Double integrals over general regions and reversing the order of integration
+Double integrals in polar coordinates
+Applications of double integrals: mass, centre of mass and moments of inertia
+Triple integrals in rectangular coordinates
+Triple integrals in cylindrical coordinates
+Triple integrals in spherical coordinates
+Change of variables in multiple integrals and the Jacobian
+#
+# --- Vector calculus ---
+Vector fields, divergence and curl
+Line integrals of scalar functions and of vector fields
+Conservative vector fields and the fundamental theorem for line integrals
+Green's theorem
+Parametric surfaces and surface area
+Surface integrals and flux across a surface
+Stokes' theorem
+The divergence (Gauss) theorem

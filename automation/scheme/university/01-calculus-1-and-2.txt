@@ -1,0 +1,50 @@
+# title: University Calculus I & II
+# level: first-year university student (100-200 level, STEM)
+# equivalents: Nigeria 100-200 level MTH · Ghana Level 100-200 · Kenya first-year · South Africa first-year · UK first-year · US college Calculus I-II · India B.Sc/B.Tech year 1
+# exams: university exams, AP Calculus BC, JEE Advanced, GATE, MIT 18.01-style
+# playlist: University Calculus I & II | Limits · Integration Techniques · Series · MIT 18.01-style
+#
+# --- Rigorous limits ---
+Epsilon-delta definition of a limit with worked proofs
+Proving continuity with epsilon-delta and classifying discontinuities
+#
+# --- Differentiation ---
+Differentiability versus continuity: |x| and functions with corners
+Logarithmic differentiation for functions like x^x
+Indeterminate forms 1^infinity, 0^0 and infinity^0 using logarithms and L'Hopital
+Derivative of an inverse function: (f^-1)'(x) = 1/f'(f^-1(x))
+#
+# --- Integration techniques ---
+Trigonometric substitution: x = a sin theta, a tan theta and a sec theta
+Integrals of powers of sine and cosine (odd and even powers)
+Integrals of products of powers of tangent and secant
+The Weierstrass substitution t = tan(x/2) and rationalising substitutions
+Reduction formulae for integrals such as the integral of sin^n x
+Improper integrals with infinite limits and the p-integral
+Improper integrals with discontinuous integrands
+Comparison tests for improper integrals
+#
+# --- Applications of integration ---
+Volumes by cylindrical shells
+Surface area of revolution
+Work done by a variable force and pumping liquid from a tank
+Centre of mass of a lamina using integration
+Hydrostatic force on a submerged plate
+#
+# --- Parametric & polar calculus ---
+Arc length and speed for parametric curves
+Tangent lines and arc length of polar curves
+#
+# --- Sequences & series ---
+Convergence of sequences and limit laws for sequences
+Infinite series, partial sums and the nth-term divergence test
+Telescoping series and convergence of geometric series
+The integral test and p-series
+Direct comparison and limit comparison tests for series
+Alternating series test and the alternating series error bound
+Absolute versus conditional convergence and the ratio test
+The root test and choosing which convergence test to use
+Power series: radius and interval of convergence
+Differentiating and integrating power series term by term
+Taylor series and Taylor's theorem with the Lagrange remainder
+The binomial series and using series to evaluate limits and integrals

@@ -1,0 +1,57 @@
+# title: University Modern and Quantum Physics
+# level: second/third-year university physics or engineering student
+# equivalents: Nigeria PHY 204/PHY 301/PHY 303 (NUC) · UK second-year Quantum Mechanics · US Modern Physics and Quantum Mechanics · India B.Sc. Physics year 2-3 · Ghana/Kenya/South Africa university physics
+# exams: university exams, GATE Physics, JAM Physics, Physics GRE, CSIR NET
+# playlist: University Modern & Quantum Physics | PHY 204 · PHY 301 · Quantum Mechanics
+#
+# --- Origins of quantum theory ---
+Planck's radiation law and the ultraviolet catastrophe
+Compton scattering: deriving the wavelength shift
+Davisson-Germer experiment and electron diffraction calculations
+Heisenberg uncertainty principle with numerical estimates
+Bohr-Sommerfeld quantisation and hydrogen spectral series
+Franck-Hertz experiment and quantised energy levels
+#
+# --- Wave mechanics ---
+The time-dependent and time-independent Schrodinger equation
+Wavefunction, Born interpretation and normalising a wavefunction
+Expectation values of position and momentum
+Particle in a one-dimensional infinite square well: energies and wavefunctions
+Finite square well: bound states and graphical solution
+Step potential: reflection and transmission coefficients
+Quantum tunnelling through a rectangular barrier and alpha decay
+Quantum harmonic oscillator: energy levels and ground state wavefunction
+Ladder operators for the harmonic oscillator
+#
+# --- Formalism ---
+Operators, eigenvalues and eigenfunctions in quantum mechanics
+Commutators and the generalised uncertainty principle
+Dirac notation, inner products and expanding a state in a basis
+Time evolution of a superposition of energy eigenstates
+#
+# --- Three dimensions and the hydrogen atom ---
+Particle in a 3D box and degeneracy of energy levels
+Orbital angular momentum operators and spherical harmonics
+Hydrogen atom: radial equation, quantum numbers and energy levels
+Hydrogen radial probability density and the most probable radius
+Electron spin, Stern-Gerlach experiment and Pauli spin matrices
+Addition of angular momenta and spin-orbit coupling
+Zeeman effect: splitting of spectral lines in a magnetic field
+Pauli exclusion principle and electron configurations of atoms
+#
+# --- Approximation methods ---
+Time-independent perturbation theory: first-order energy correction
+Variational method: estimating the ground state energy
+#
+# --- Solid state physics ---
+Crystal lattices, Miller indices and Bragg's law of X-ray diffraction
+Free electron model: Fermi energy and density of states
+Band theory of solids and the Kronig-Penney model
+#
+# --- Nuclear and particle physics ---
+Nuclear radius, semi-empirical mass formula and binding energy calculations
+Radioactive decay chains: parent-daughter activity and secular equilibrium
+Nuclear reactions, cross-sections and threshold energy
+Interaction of radiation with matter: attenuation coefficient and half-value thickness
+Elementary particles, quarks and conservation laws in particle reactions
+Lasers: stimulated emission, population inversion and Einstein coefficients

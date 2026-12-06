@@ -1,0 +1,47 @@
+# title: Senior Secondary Maths 1
+# level: first-year senior secondary student (age 14-16)
+# equivalents: Nigeria SSS 1 · Ghana SHS 1 · Kenya Form 2-3 · South Africa Grade 10 · UK Year 10 (GCSE) · US Algebra 1/Geometry (Grade 9-10) · India Class 9-10 · IB MYP 4-5
+# exams: WAEC, NECO, WASSCE, GCSE, IGCSE, KCSE, NSC, SAT
+# playlist: Senior Secondary Maths 1 | SSS 1 · SHS 1 · Year 10 GCSE · Grade 10 · Class 9-10
+#
+# --- Indices, logarithms and surds ---
+Laws of indices with fractional indices
+Solving exponential equations by making the bases the same
+Introduction to logarithms: converting between index form and log form
+The laws of logarithms: product, quotient and power rules
+Solving logarithmic equations
+Simplifying surds
+Rationalising the denominator of a surd
+# --- Number ---
+Upper and lower bounds and limits of accuracy
+Multiplication and division in number bases other than ten
+Modular arithmetic: clock arithmetic and congruences
+Three-set Venn diagram word problems
+# --- Algebra ---
+Factorising quadratic expressions where the coefficient of x^2 is not 1
+Solving quadratic equations by completing the square
+Solving quadratic equations using the quadratic formula
+The discriminant and the nature of roots of a quadratic
+Drawing quadratic graphs and reading roots from the graph
+Simplifying algebraic fractions by factorising
+Adding and subtracting algebraic fractions
+Changing the subject of formulas involving powers and roots
+Solving simultaneous equations where one is linear and one is quadratic
+Functions: notation, domain and range
+# --- Geometry and trigonometry ---
+Arc length and area of a sector
+Circle theorems: angle at the centre and angle in a semicircle
+Circle theorems: angles in the same segment and cyclic quadrilaterals
+Circle theorems: tangents and the alternate segment theorem
+Exact trigonometric ratios of 30, 45 and 60 degrees without a calculator
+The sine rule for missing sides and angles
+The cosine rule for missing sides and angles
+Area of a triangle using 1/2 ab sin C
+Gradients of parallel and perpendicular lines
+Loci: constructing regions from distance and angle conditions
+# --- Statistics and probability ---
+Mean of grouped data and the modal class
+Cumulative frequency curves (ogives): median and quartiles
+Box plots and the interquartile range
+Histograms with unequal class widths and frequency density
+Tree diagrams for independent events

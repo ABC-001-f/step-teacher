@@ -1,0 +1,58 @@
+# title: Calculus for A-level & AP
+# level: final-year secondary / pre-university student (age 16-18)
+# equivalents: Nigeria SSS 3 Further Maths · Ghana Elective Maths · Kenya Form 4 · South Africa Grade 12 · UK A-level Maths · US AP Calculus AB/BC · India Class 11-12 · IB DP AA SL/HL
+# exams: WAEC Further Maths, NECO, JAMB, A-level, AP Calculus AB, AP Calculus BC, JEE Main, NSC, IB
+# playlist: Calculus for A-level & AP | Differentiation · Integration · AP Calculus AB/BC · JEE
+#
+# --- Limits & continuity ---
+Limits of functions: evaluating graphically and algebraically
+Limits at infinity and horizontal asymptotes
+One-sided limits and continuity at a point
+The squeeze theorem and the limit of sin x / x as x tends to 0
+The intermediate value theorem with applications
+#
+# --- Differentiation ---
+Differentiation from first principles
+Power rule: differentiating polynomials and terms of the form ax^n
+Gradient of a curve and equations of tangents and normals
+Product rule and quotient rule
+Chain rule, including composites of composite functions
+Derivatives of e^x, ln x and a^x
+Derivatives of sin x, cos x, tan x, sec x, cosec x and cot x
+Derivatives of inverse trigonometric functions arcsin, arccos and arctan
+Implicit differentiation: finding dy/dx for curves like x^2 + xy + y^2 = 7
+Differentiating parametric equations and finding the second derivative
+#
+# --- Applications of differentiation ---
+Stationary points and the second derivative test
+Increasing and decreasing functions, concavity and points of inflection
+Curve sketching using calculus
+Optimisation problems: maximum area, minimum cost and box design
+Related rates of change: ladders, balloons and filling cones
+Rolle's theorem and the mean value theorem
+L'Hopital's rule for 0/0 and infinity/infinity forms
+Small changes and linear approximation using differentials
+Kinematics with calculus: displacement, velocity and acceleration
+#
+# --- Integration ---
+Integration as the reverse of differentiation: indefinite integrals
+Riemann sums: left, right, midpoint and trapezoidal approximations
+Definite integrals and the fundamental theorem of calculus
+Area under a curve and area between two curves
+Integrating e^x, 1/x and the basic trigonometric functions
+Integration by substitution (u-substitution)
+Integration by parts, including repeated use and the tabular method
+Integration using partial fractions
+Integrating with trigonometric identities: sin^2 x, cos^2 x and tan^2 x
+Integrals of the form f'(x)/f(x) giving ln|f(x)|
+Volumes of revolution about the x-axis and y-axis (disc method)
+Volumes by the washer method and by known cross-sections
+Average value of a function on an interval
+Accumulation functions and differentiating integrals with variable limits
+#
+# --- Differential equations & extensions ---
+Separable differential equations: general and particular solutions
+Slope fields and sketching solution curves
+Exponential growth and logistic models using differential equations
+Euler's method for approximating solutions of differential equations
+Arc length of a curve y = f(x)

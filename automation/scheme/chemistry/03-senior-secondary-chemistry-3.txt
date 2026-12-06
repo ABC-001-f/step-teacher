@@ -1,0 +1,52 @@
+# title: Senior Secondary Chemistry 3
+# level: final-year senior secondary student (age 16-18)
+# equivalents: Nigeria SSS 3 Chemistry · Ghana SHS 3 · Kenya Form 4 · South Africa Grade 12 Physical Sciences · UK GCSE/IGCSE Chemistry · US High-school Chemistry · India Class 10-12 · IB DP Chemistry SL
+# exams: WAEC, NECO, WASSCE, JAMB UTME, KCSE, GCSE, IGCSE, NSC
+# playlist: Senior Secondary Chemistry 3 | SSS 3 · WAEC/JAMB · GCSE · Grade 12 · Class 12
+#
+# --- Non-metals and their compounds ---
+Hydrogen: laboratory preparation, properties and uses
+Oxygen and oxides: acidic, basic, amphoteric and neutral oxides
+Water: hardness of water, causes and methods of removal
+Nitrogen and ammonia: preparation, tests and reactions
+Nitric acid: Ostwald process and its oxidising reactions
+Sulfur, sulfur dioxide and sulfuric acid reactions and equations
+Chlorine: laboratory preparation and bleaching action
+Carbon, carbon dioxide and carbon monoxide: preparation and properties
+# --- Metals and their compounds ---
+The reactivity series and displacement reactions of metals
+Extraction of metals: choosing reduction or electrolysis
+Extraction of iron in the blast furnace with equations
+Extraction of aluminium by electrolysis of bauxite
+Corrosion and rusting of iron: causes and prevention
+Alloys: composition and why they are harder than pure metals
+Properties and reactions of sodium, calcium and their compounds
+# --- Organic chemistry intro ---
+Introduction to organic chemistry: homologous series and functional groups
+Alkanes: naming, structure and substitution with halogens
+Alkenes: naming, structure and addition reactions
+Testing for unsaturation with bromine water
+Alkynes: ethyne preparation and reactions
+Crude oil and fractional distillation of petroleum
+Cracking long-chain hydrocarbons with balanced equations
+Alcohols: naming, fermentation and oxidation reactions
+Carboxylic acids and esterification with equations
+Benzene: structure and stability introduced
+Structural isomerism: chain, position and functional group isomers
+Geometric (cis-trans) isomerism in alkenes drawn step by step
+Addition polymerisation: drawing repeat units from monomers
+Condensation polymers: nylon, polyesters and proteins
+Fats, oils, soaps and detergents: saponification equation
+Carbohydrates: glucose, sucrose and starch structures and hydrolysis
+# --- Qualitative analysis ---
+Flame tests and identifying metal cations
+Tests for cations with sodium hydroxide and ammonia solution
+Tests for anions: carbonate, sulfate, chloride, nitrate and sulfite
+Tests for gases: hydrogen, oxygen, carbon dioxide, ammonia and chlorine
+# --- Exam past-question walkthroughs ---
+WAEC Chemistry past questions walkthrough: mole concept and stoichiometry
+WAEC Chemistry past questions walkthrough: organic chemistry
+JAMB UTME Chemistry past questions walkthrough: gas laws and electrolysis
+GCSE Chemistry past paper walkthrough: quantitative chemistry
+KCSE Chemistry past paper walkthrough: qualitative analysis
+NSC Physical Sciences past paper walkthrough: chemical equilibrium and rates

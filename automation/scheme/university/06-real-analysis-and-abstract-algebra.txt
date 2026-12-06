@@ -1,0 +1,55 @@
+# title: Real Analysis & Abstract Algebra
+# level: second/third-year university student (200-300 level, mathematics)
+# equivalents: Nigeria 200-300 level MTH · Ghana Level 300 · Kenya second/third-year · South Africa second/third-year · UK second-year · US college Real Analysis & Abstract Algebra · India B.Sc Maths year 2-3
+# exams: university exams, GATE, IIT JAM, GRE Mathematics Subject Test
+# playlist: Real Analysis & Abstract Algebra | Proofs · Sequences · Continuity · Groups · Rings
+#
+# --- Foundations ---
+Logic and quantifiers: negating mathematical statements
+Sets and functions: injections, surjections and bijections
+Cardinality in analysis: countability of Q and uncountability of R rigorously
+Equivalence relations and equivalence classes
+#
+# --- The real numbers ---
+Supremum, infimum and the completeness axiom
+The Archimedean property and density of the rationals
+#
+# --- Sequences ---
+Proving convergence of a sequence with epsilon-N
+The monotone convergence theorem with proof
+Subsequences and the Bolzano-Weierstrass theorem
+Cauchy sequences and completeness of the real numbers
+Limit superior and limit inferior of sequences
+#
+# --- Continuity & differentiation ---
+Sequential characterisation of continuity
+Proof of the extreme value theorem
+Uniform continuity
+Proof of the mean value theorem and its consequences
+#
+# --- Integration, series & topology of R ---
+The Riemann integral: upper and lower sums and integrability
+Pointwise and uniform convergence of sequences of functions
+The Weierstrass M-test
+Open and closed sets in R and compactness (Heine-Borel)
+#
+# --- Number theory prerequisites ---
+Divisibility, the Euclidean algorithm and Bezout's identity
+Congruence classes and the ring Z/nZ
+#
+# --- Groups ---
+Groups: definition, axioms and examples such as Z_n
+Cayley tables and the symmetry group of an equilateral triangle (D3)
+Subgroups and the subgroup test
+Cyclic groups and the order of an element
+Permutation groups: cycle notation and the sign of a permutation
+Cosets and Lagrange's theorem
+Group homomorphisms, kernels and isomorphisms
+Normal subgroups and quotient groups
+The first isomorphism theorem for groups
+#
+# --- Rings & fields ---
+Rings, integral domains and fields
+Ideals and quotient rings
+Polynomial rings and irreducibility (Eisenstein's criterion)
+Finite fields and their construction

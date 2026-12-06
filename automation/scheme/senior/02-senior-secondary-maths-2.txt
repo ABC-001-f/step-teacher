@@ -1,0 +1,50 @@
+# title: Senior Secondary Maths 2
+# level: second-year senior secondary student (age 15-17)
+# equivalents: Nigeria SSS 2 · Ghana SHS 2 · Kenya Form 3 · South Africa Grade 11 · UK Year 11 (GCSE/IGCSE) · US Algebra 2 (Grade 10-11) · India Class 10-11 · IB MYP 5 / DP 1
+# exams: WAEC, NECO, WASSCE, GCSE, IGCSE, KCSE, NSC, SAT, CBSE Class 10
+# playlist: Senior Secondary Maths 2 | SSS 2 · SHS 2 · Year 11 GCSE · Grade 11 · Algebra 2
+#
+# --- Sequences and series ---
+Arithmetic progressions: nth term and sum of the first n terms
+Geometric progressions: nth term and sum of the first n terms
+Sum to infinity of a convergent geometric series
+# --- Functions and graphs ---
+Composite functions fg(x) and gf(x)
+Finding the inverse of a function
+Graphs of cubic and reciprocal functions
+Exponential graphs: modelling growth and decay
+Transformations of graphs: translations, stretches and reflections of y = f(x)
+Solving quadratic inequalities using a sketch graph
+# --- Polynomials ---
+Polynomial long division
+The remainder theorem and the factor theorem
+Resolving algebraic fractions into partial fractions
+# --- Linear programming ---
+Graphing inequalities in two variables and shading the feasible region
+Linear programming: maximising and minimising an objective function
+# --- Binary operations and matrices ---
+Binary operations: closure, commutativity, associativity, identity and inverse
+Matrices: addition, subtraction and multiplication
+Determinant and inverse of a 2x2 matrix
+Solving simultaneous equations using matrices
+# --- Vectors ---
+Column vectors: addition, scalar multiplication and magnitude
+Vector geometry: proving points are collinear and lines are parallel
+# --- Trigonometry ---
+Graphs of sine, cosine and tangent from 0 to 360 degrees
+Solving trigonometric equations in the range 0 to 360 degrees
+Trigonometric identities: sin^2 x + cos^2 x = 1 and tan x = sin x / cos x
+Bearings and distances problems using the sine and cosine rules
+Latitude and longitude: distance along a parallel of latitude
+# --- Geometry ---
+Equation of a circle: (x - a)^2 + (y - b)^2 = r^2
+Writing geometric proofs using congruent triangles
+# --- Financial maths ---
+Compound interest and depreciation using A = P(1 + r/100)^n
+# --- Statistics and probability ---
+Variance and standard deviation of ungrouped data
+Standard deviation of grouped data from a frequency table
+Permutations and combinations
+Mutually exclusive and independent events: the addition and multiplication rules
+Probability using Venn diagrams and two-way tables
+Conditional probability
