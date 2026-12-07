@@ -77,13 +77,24 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m app.autopilot --topic "$TOPIC"
 
-      - name: Upload video
+      - name: Check whether the video reached YouTube
+        id: posted
         if: always()
+        run: |
+          url=$(python3 -c "import json;print(json.load(open('autopilot-out/summary.json')).get('youtubeUrl') or '')" 2>/dev/null || true)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          if [ -n "$url" ]; then echo "Posted to $url, so no copy is kept on GitHub."; fi
+
+      # Keep the files on GitHub only when they did not reach YouTube (so nothing is lost),
+      # and only briefly; posted videos take no GitHub storage.
+      - name: Upload video
+        if: always() && steps.posted.outputs.url == ''
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: lesson-video-${{ github.run_number }}
           path: autopilot-out/
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: ignore
 
       - name: Save run history
