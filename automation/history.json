@@ -40,5 +40,19 @@
     "youtubeUrl": "https://youtu.be/3o_RGDWXfQ8",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-07T18:19:19+00:00",
+    "status": "success",
+    "topic": "Laws of indices with fractional indices",
+    "stream": "senior",
+    "course": "Senior Secondary Maths 1",
+    "lessonNo": 1,
+    "title": "Fractional Indices Made Easy: Laws of Indices",
+    "duration": 297.3,
+    "video": "fractional-indices-made-easy-laws-of-ind_1920x1080_30fps_20261207-180731.mp4",
+    "youtubeUrl": "https://youtu.be/4tg4cy4PCXs",
+    "step": "done",
+    "error": null
   }
 ]
