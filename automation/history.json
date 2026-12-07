@@ -26,5 +26,19 @@
     "youtubeUrl": "https://youtu.be/XjP5tpXNRjk",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-07T00:03:15+00:00",
+    "status": "success",
+    "topic": "SI base units, derived units and checking equations with dimensions",
+    "stream": "physics",
+    "course": "Senior Secondary Physics 1",
+    "lessonNo": 1,
+    "title": "SI Base Units, Derived Units and Dimensional Analysis",
+    "duration": 323.0,
+    "video": "si-base-units-derived-units-and-dimensio_1920x1080_30fps_20261206-235026.mp4",
+    "youtubeUrl": "https://youtu.be/3o_RGDWXfQ8",
+    "step": "done",
+    "error": null
   }
 ]
