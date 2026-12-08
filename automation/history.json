@@ -54,5 +54,19 @@
     "youtubeUrl": "https://youtu.be/4tg4cy4PCXs",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-08T17:46:39+00:00",
+    "status": "success",
+    "topic": "States of matter and the kinetic particle theory explained with particle diagrams",
+    "stream": "chemistry",
+    "course": "Senior Secondary Chemistry 1",
+    "lessonNo": 1,
+    "title": "States of Matter and the Kinetic Particle Theory",
+    "duration": 298.9,
+    "video": "states-of-matter-and-the-kinetic-particl_1920x1080_30fps_20261208-173308.mp4",
+    "youtubeUrl": "https://youtu.be/si4MsnURnFg",
+    "step": "done",
+    "error": null
   }
 ]
