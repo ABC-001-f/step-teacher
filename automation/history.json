@@ -82,5 +82,19 @@
     "youtubeUrl": "https://youtu.be/VgkGt1WVlBo",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-09T19:53:07+00:00",
+    "status": "failed",
+    "topic": "Propositions, truth values and logical connectives explained",
+    "stream": "computing",
+    "course": "Logic & Proofs",
+    "lessonNo": 1,
+    "title": "Propositions, Truth Values and Logical Connectives",
+    "duration": null,
+    "video": null,
+    "youtubeUrl": null,
+    "step": "narration",
+    "error": "RuntimeError: narration failed for: t: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; e4t: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
   }
 ]
