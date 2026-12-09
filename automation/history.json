@@ -68,5 +68,19 @@
     "youtubeUrl": "https://youtu.be/si4MsnURnFg",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-09T03:31:15+00:00",
+    "status": "success",
+    "topic": "Domain and range of a function from its formula and graph",
+    "stream": "advanced",
+    "course": "Precalculus & Further Algebra",
+    "lessonNo": 1,
+    "title": "Domain and Range of a Function: Formula and Graph",
+    "duration": 267.7,
+    "video": "domain-and-range-of-a-function-formula-a_1920x1080_30fps_20261209-032118.mp4",
+    "youtubeUrl": "https://youtu.be/VgkGt1WVlBo",
+    "step": "done",
+    "error": null
   }
 ]
