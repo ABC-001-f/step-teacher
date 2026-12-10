@@ -102,10 +102,36 @@ jobs:
         run: |
           git config user.name "step-teacher-autopilot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add automation/history.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "autopilot: record run ${{ github.run_number }} [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          if git diff --quiet -- automation/history.json; then exit 0; fi
+          # Merge by JSON entries instead of rebasing text: a re-run checks out the original
+          # commit, so main may already hold newer entries (e.g. the first attempt's record).
+          cp automation/history.json "$RUNNER_TEMP/history.mine.json"
+          git show HEAD:automation/history.json > "$RUNNER_TEMP/history.base.json" 2>/dev/null || echo "[]" > "$RUNNER_TEMP/history.base.json"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            python3 - "$RUNNER_TEMP/history.base.json" "$RUNNER_TEMP/history.mine.json" automation/history.json <<'EOF'
+          import json, os, sys
+          def load(p):
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+                  return d if isinstance(d, list) else []
+              except (OSError, ValueError):
+                  return []
+          base, mine, remote = (load(p) for p in sys.argv[1:4])
+          key = lambda e: json.dumps(e, sort_keys=True)
+          seen = {key(e) for e in base} | {key(e) for e in remote}
+          new = [e for e in mine if key(e) not in seen]
+          os.makedirs(os.path.dirname(sys.argv[3]), exist_ok=True)
+          with open(sys.argv[3], "w", encoding="utf-8") as f:
+              f.write(json.dumps(remote + new, indent=2, ensure_ascii=False) + "\n")
+          EOF
+            git add automation/history.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "autopilot: record run ${{ github.run_number }} [skip ci]"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
           echo "could not push history" && exit 1
 
       - name: E-mail notification
