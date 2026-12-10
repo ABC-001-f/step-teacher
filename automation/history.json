@@ -110,5 +110,19 @@
     "youtubeUrl": "https://youtu.be/IpPq2tqneB0",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-10T14:22:39+00:00",
+    "status": "failed",
+    "topic": "Epsilon-delta definition of a limit with worked proofs",
+    "stream": "university",
+    "course": "University Calculus I & II",
+    "lessonNo": 1,
+    "title": "Epsilon-Delta Definition of a Limit (with Proofs)",
+    "duration": null,
+    "video": null,
+    "youtubeUrl": null,
+    "step": "narration",
+    "error": "RuntimeError: narration failed for: d1: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; k3: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; f: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; f0: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; p6: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
   }
 ]
