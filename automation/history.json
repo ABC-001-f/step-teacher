@@ -124,5 +124,19 @@
     "youtubeUrl": null,
     "step": "narration",
     "error": "RuntimeError: narration failed for: d1: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; k3: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; f: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; f0: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id.; p6: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
+  },
+  {
+    "finishedAt": "2026-12-10T22:00:53+00:00",
+    "status": "success",
+    "topic": "Vector algebra for mechanics: dot product, cross product and unit vectors",
+    "stream": "physics-university",
+    "course": "University Mechanics",
+    "lessonNo": 1,
+    "title": "Vector Algebra for Mechanics: Dot Product, Cross Product and Unit Vectors",
+    "duration": 315.2,
+    "video": "vector-algebra-for-mechanics-dot-product_1920x1080_30fps_20261210-214839.mp4",
+    "youtubeUrl": "https://youtu.be/mwXJLUFlVT8",
+    "step": "done",
+    "error": null
   }
 ]
