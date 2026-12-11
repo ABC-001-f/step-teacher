@@ -262,7 +262,7 @@ def test_shorts_link_to_main_video_and_take_no_storage(monkeypatch, tmp_path):
     res = autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": ["a", "b"]},
                                 None, _shorts_cfg(descriptionFooter="short footer"), summary)
     assert [r["status"] for r in res] == ["success", "success"]
-    assert [r["youtubeUrl"] for r in res] == ["https://youtu.be/short1", "https://youtu.be/short2"]
+    assert [r["youtubeUrl"] for r in res] == ["https://youtube.com/shorts/short1", "https://youtube.com/shorts/short2"]
     for meta in calls["uploads"]:
         assert meta["description"].splitlines()[0] == "▶ Full lesson, every step explained: https://youtu.be/MAIN"
         assert "#shorts" in meta["description"] and "shorts" in meta["tags"]

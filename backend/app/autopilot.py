@@ -574,7 +574,9 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
             (shorts_dir / f"{final.stem}_youtube.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False),
                                                                    encoding="utf-8")
             res.update(video=final.name, youtubeTitle=meta["title"])
-            res["youtubeUrl"] = upload_to_youtube(final, None, meta, cfg, sub, settings=yt)
+            url = upload_to_youtube(final, None, meta, cfg, sub, settings=yt)
+            # a youtu.be link opens even a Short in the normal player; /shorts/ opens the Shorts player
+            res["youtubeUrl"] = url.replace("https://youtu.be/", "https://youtube.com/shorts/") if url else url
             res["publishAt"] = sub.get("youtubePublishAt")
             if res["youtubeUrl"]:
                 final.unlink()  # on YouTube now: no copy is kept on GitHub
