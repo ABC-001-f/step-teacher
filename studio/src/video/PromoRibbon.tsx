@@ -94,8 +94,10 @@ const Ribbon: React.FC<{ promo: Promo; len: number; assetBase: string }> = ({ pr
             display: 'flex',
             alignItems: 'center',
             gap: 14 * s,
-            padding: `0 ${26 * s}px 0 ${18 * s}px`,
-            background: 'linear-gradient(90deg, rgba(12,12,16,1) 85%, rgba(12,12,16,0))',
+            padding: `0 ${(top ? 70 : 26) * s}px 0 ${18 * s}px`,
+            background: top
+              ? `linear-gradient(90deg, rgba(12,12,16,1) calc(100% - ${50 * s}px), rgba(12,12,16,0))` // solid under the name
+              : 'linear-gradient(90deg, rgba(12,12,16,1) 85%, rgba(12,12,16,0))',
           }}
         >
           {icon ? <Img src={icon} style={{ width: (top ? 80 : 60) * s, height: (top ? 80 : 60) * s, borderRadius: 14 * s }} /> : null}
