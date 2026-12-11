@@ -55,6 +55,23 @@
     ],
     "descriptionFooter": "▶ More lessons: subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.\n#StepTeacher #StepByStep #Education"
   },
+  "shorts": {
+    "_help": "After the main video reaches YouTube, Gemini writes 'count' vertical Shorts (1080x1920, 35-55 s) from the same lesson: big bold writing, a 'Full lesson' ribbon at the top, and the main video's link first in the description. A Short that fails never fails the run. Each upload costs ~1,600 of the 10,000 daily YouTube API units.",
+    "enabled": true,
+    "count": 2,
+    "maxSeconds": 178,
+    "voiceRate": 8,
+    "frameCheck": true,
+    "descriptionFooter": "Subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.",
+    "ribbon": {
+      "name": "▶ FULL LESSON",
+      "subtitle": "on Step Teacher",
+      "icon": "branding/logo-800.png",
+      "start": 1.5,
+      "every": 20,
+      "show": 15
+    }
+  },
   "promos": [
     {
       "_help": "For courses whose title/level/equivalents/exams match 'match' (a regular expression): add 'description' to the YouTube description and show 'banner' as a ribbon at the bottom of the video.",

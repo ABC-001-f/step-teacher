@@ -37,6 +37,8 @@ DEFAULT_CONFIG = {
     "renderTimeoutMinutes": 300,
     "scheme": {"enabled": True, "rotation": []},
     "frameCheck": {"enabled": True, "maxFrames": 14, "fix": True, "maxFixScenes": 4},
+    "shorts": {"enabled": False, "count": 2, "maxSeconds": 178, "voiceRate": 8, "frameCheck": True,
+               "descriptionFooter": "", "ribbon": None},
 }
 
 
@@ -191,9 +193,8 @@ def ready_script(topic: str) -> tuple[dict, list[str], Path] | None:
 def make_script(topic: str, cfg: dict, lesson=None) -> tuple[dict, str, list[str]]:
     """Use a ready script when there is one; else ask Gemini (and on validation errors ask it to fix
     them). Returns (script, source/model, warnings)."""
-    from . import gemini, scheme
-    from .normalize import validate
-    from .prompts import fix_prompt, lesson_prompt
+    from . import scheme
+    from .prompts import lesson_prompt
 
     ready = ready_script(topic)
     if ready:
@@ -206,14 +207,24 @@ def make_script(topic: str, cfg: dict, lesson=None) -> tuple[dict, str, list[str
         level = lesson.course.level or level
         notes = (notes + "\n\n" + scheme.lesson_notes(lesson)).strip()
     prompt = lesson_prompt(topic, level, cfg.get("sceneCount"), notes, cfg.get("aspect"))
+    script, model, warnings = gemini_script(prompt, cfg, "the lesson script")
+    if not script.get("topic"):
+        script["topic"] = topic
+    return script, model, warnings
+
+
+def gemini_script(prompt: str, cfg: dict, what: str) -> tuple[dict, str, list[str]]:
+    """Ask Gemini for a script; on validation errors ask it to repair its own answer."""
+    from . import gemini
+    from .normalize import validate
+    from .prompts import fix_prompt
+
     last_errors: list = []
     for attempt in range(1, int(cfg["scriptAttempts"]) + 1):
-        log(f"Asking Gemini for the lesson script (attempt {attempt})")
+        log(f"Asking Gemini for {what} (attempt {attempt})")
         text, model = gemini.generate(prompt, log=log)
         report = validate(text)
         if report.ok and report.script:
-            if not report.script.get("topic"):
-                report.script["topic"] = topic
             return report.script, model, report.warnings
         last_errors = report.errors
         log(f"Script failed validation ({len(report.errors)} error(s)): "
@@ -346,7 +357,7 @@ def youtube_metadata(pid: str, lesson=None, promo: dict | None = None) -> dict:
 
 
 def visual_check(pid: str, video: Path, script: dict, cfg: dict, summary: dict,
-                 dims: tuple[int, int]) -> tuple[str, Path]:
+                 dims: tuple[int, int], frames_dir: Path | None = None) -> tuple[str, Path]:
     """Gemini looks at frames of the video; scenes with major problems are rewritten and the video
     is rendered again. Never fails the run: on any error the first video is kept."""
     from . import review, storage
@@ -356,7 +367,7 @@ def visual_check(pid: str, video: Path, script: dict, cfg: dict, summary: dict,
         return pid, video
     try:
         data, _ = storage.load_script(pid)
-        problems = review.check(video, data, OUT / "frames", max_frames=int(fc.get("maxFrames", 14)), log=log)
+        problems = review.check(video, data, frames_dir or OUT / "frames", max_frames=int(fc.get("maxFrames", 14)), log=log)
     except Exception as exc:
         summary["warnings"].append(f"visual check skipped: {exc}")
         log(f"Visual check skipped: {exc}")
@@ -390,11 +401,13 @@ def visual_check(pid: str, video: Path, script: dict, cfg: dict, summary: dict,
         return pid, video
 
 
-def upload_to_youtube(video: Path, thumb: Path | None, meta: dict, cfg: dict, summary: dict) -> str | None:
+def upload_to_youtube(video: Path, thumb: Path | None, meta: dict, cfg: dict, summary: dict,
+                      settings: dict | None = None) -> str | None:
     """Uploads when the YouTube secrets are set; returns the video URL (None when not configured)."""
     from . import youtube_upload
 
-    settings = cfg.get("youtube") or {}
+    if settings is None:
+        settings = cfg.get("youtube") or {}
     if settings.get("enabled") is False:
         log("YouTube upload: disabled in automation/config.json")
         return None
@@ -410,8 +423,119 @@ def upload_to_youtube(video: Path, thumb: Path | None, meta: dict, cfg: dict, su
     return res["url"]
 
 
+# --------------------------------------------------------------------------- Shorts
+DEFAULT_RIBBON = {
+    "name": "▶ FULL LESSON",
+    "subtitle": "on Step Teacher",
+    "icon": "branding/logo-800.png",
+    "start": 1.5,
+    "every": 20,
+    "show": 15,
+}
+
+
+def shorts_ribbon(main_title: str, sc: dict) -> dict | None:
+    """The "Full lesson" ribbon at the top of a Short (sends viewers to the main video)."""
+    ribbon = {**DEFAULT_RIBBON, **(sc.get("ribbon") or {})}
+    ribbon["position"] = "top"
+    ribbon.setdefault("messages", None)
+    if not ribbon["messages"]:
+        ribbon["messages"] = [main_title, "Every step explained in the full video", "Link in the description"]
+    return promo_banner({"banner": ribbon})
+
+
+def shorts_metadata(script: dict, main_url: str, main_meta: dict, sc: dict) -> dict:
+    title = (script.get("title") or main_meta["title"]).strip()[:100]
+    lines = [f"▶ Full lesson, every step explained: {main_url}", f"📺 {main_meta['title']}"]
+    if script.get("description"):
+        lines += ["", str(script["description"]).strip()]
+    lines += ["", "#shorts #StepTeacher"]
+    tags = [t for t in (main_meta.get("tags") or [])][:12] + ["shorts"]
+    return {"title": title, "description": "\n".join(lines), "tags": tags}
+
+
+def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cfg: dict,
+                summary: dict) -> list[dict]:
+    """Make, render and upload the Shorts of a finished lesson; each links to the main video.
+
+    Never fails the run: a Short that fails is reported in the summary (and its file, if one
+    was rendered, stays in autopilot-out/shorts/ for the workflow to keep)."""
+    from . import storage
+    from .prompts import SHORT_ANGLES, shorts_prompt
+
+    sc = cfg.get("shorts") or {}
+    count = int(sc.get("count") or 0)
+    if not sc.get("enabled") or count <= 0:
+        return []
+    if not main_url:
+        log("Shorts: skipped, the main video is not on YouTube, so there is nothing to link to")
+        summary["warnings"].append("Shorts skipped: the main video was not uploaded to YouTube")
+        return []
+    main_data, _ = storage.load_script(main_pid)
+    level = cfg.get("level")
+    if lesson is not None:
+        level = lesson.course.level or level
+    shorts_dir = OUT / "shorts"
+    shorts_dir.mkdir(parents=True, exist_ok=True)
+    yt = dict(cfg.get("youtube") or {})
+    yt["playlistId"] = ""  # Shorts stay out of the course playlists (and save upload quota)
+    yt["descriptionFooter"] = sc.get("descriptionFooter") or yt.get("descriptionFooter") or ""
+    r = cfg["render"]
+    rw, rh = min(int(r["width"]), int(r["height"])), max(int(r["width"]), int(r["height"]))
+    results: list[dict] = []
+    for i in range(count):
+        angle, how = SHORT_ANGLES[i % len(SHORT_ANGLES)]
+        res: dict = {"n": i + 1, "angle": angle, "status": "failed", "step": "script"}
+        sub: dict = {"warnings": []}
+        try:
+            script, model, _ = gemini_script(shorts_prompt(main_data, angle, how, level, cfg.get("notes")),
+                                             cfg, f"Short {i + 1} ({angle})")
+            script["canvas"] = {**(script.get("canvas") or {}), "width": 1080, "height": 1920}
+            script.setdefault("defaults", {})["rate"] = int(sc.get("voiceRate", 8))
+            script["topic"] = script.get("topic") or main_data.get("topic")
+            ribbon = shorts_ribbon(main_meta["title"], sc)
+            if ribbon:
+                script["promo"] = ribbon
+            res.update(title=script.get("title"), model=model)
+
+            res["step"] = "project"
+            pid, _ = create_project(script)
+            res["step"] = "narration"
+            narrate(pid, cfg)
+            res["step"] = "render"
+            video = render(pid, "video", cfg, rw, rh)
+            if sc.get("frameCheck", True):
+                res["step"] = "visual check"
+                pid, video = visual_check(pid, video, script, cfg, sub, (rw, rh), OUT / f"frames-short{i + 1}")
+            data, _ = storage.load_script(pid)
+            res["duration"] = round(float(data.get("duration") or 0), 1)
+            if res["duration"] > float(sc.get("maxSeconds", 178)):
+                raise RuntimeError(f"the Short is {res['duration']} s long, over the {sc.get('maxSeconds', 178)} s "
+                                   "limit for YouTube Shorts")
+
+            res["step"] = "youtube"
+            meta = shorts_metadata(script, main_url, main_meta, sc)
+            final = shorts_dir / f"short{i + 1}_{video.stem}.mp4"
+            final.write_bytes(video.read_bytes())
+            (shorts_dir / f"{final.stem}_youtube.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False),
+                                                                   encoding="utf-8")
+            res.update(video=final.name, youtubeTitle=meta["title"])
+            res["youtubeUrl"] = upload_to_youtube(final, None, meta, cfg, sub, settings=yt)
+            if res["youtubeUrl"]:
+                final.unlink()  # on YouTube now: no copy is kept on GitHub
+            res["step"] = "done"
+            res["status"] = "success"
+        except Exception as exc:
+            res["error"] = f"{type(exc).__name__}: {exc}"[:600]
+            log(f"Short {i + 1} FAILED during '{res['step']}': {res['error']}")
+        if sub["warnings"]:
+            summary["warnings"] += [f"Short {i + 1}: {w}" for w in sub["warnings"]]
+        results.append(res)
+    return results
+
+
 # --------------------------------------------------------------------------- main
-def run(topic: str | None = None) -> dict:
+def run(topic: str | None = None, shorts: bool = True) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     started = time.time()
     summary: dict = {"status": "failed", "startedAt": now_iso(), "topic": topic, "step": "start", "warnings": []}
@@ -493,6 +617,10 @@ def run(topic: str | None = None) -> dict:
         summary["step"] = "youtube"
         summary["youtubeUrl"] = upload_to_youtube(final_video, OUT / f"{base}_thumbnail.png", meta, cfg, summary)
 
+        if shorts:
+            summary["step"] = "shorts"
+            summary["shorts"] = make_shorts(pid, summary["youtubeUrl"], meta, lesson, cfg, summary)
+
         summary["step"] = "done"
         summary["status"] = "success"
     except Exception as exc:
@@ -506,6 +634,9 @@ def run(topic: str | None = None) -> dict:
         entry = {k: summary.get(k) for k in
                  ("finishedAt", "status", "topic", "stream", "course", "lessonNo", "title", "duration", "video",
                   "youtubeUrl", "step", "error")}
+        if summary.get("shorts"):
+            entry["shorts"] = [{k: sh.get(k) for k in ("title", "youtubeUrl", "status", "error")}
+                               for sh in summary["shorts"]]
         if summary["status"] != "success" and summary.get("step") == "youtube":
             entry["status"] = "upload_failed"
         history.append(entry)
@@ -523,6 +654,8 @@ def _github_summary(s: dict) -> None:
     for k in ("topic", "course", "lessonNo", "title", "model", "duration", "video", "sizeMB", "minutes", "step", "error"):
         if s.get(k) not in (None, ""):
             rows.append(f"| {k} | {str(s[k]).replace('|', '/')} |")
+    for i, sh in enumerate(s.get("shorts") or [], 1):
+        rows.append(f"| short {i} | {str(sh.get('youtubeUrl') or sh.get('error') or sh.get('status')).replace('|', '/')} |")
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(rows) + "\n")
 
@@ -531,8 +664,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Generate, narrate and render one lesson video with Gemini.")
     ap.add_argument("--topic", help="lesson topic (default: next in automation/topics.txt, then the scheme of work, "
                     "else Gemini picks one)")
+    ap.add_argument("--no-shorts", action="store_true", help="do not make the Shorts for this run")
     args = ap.parse_args(argv)
-    summary = run((args.topic or "").strip() or None)
+    summary = run((args.topic or "").strip() or None, shorts=not args.no_shorts)
     return 0 if summary["status"] == "success" else 1
 
 

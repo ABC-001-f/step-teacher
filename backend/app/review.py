@@ -90,6 +90,8 @@ def grab_frames(video: Path, shots: list[dict], out_dir: Path) -> list[tuple[dic
 def review_prompt(script: dict, frames: list[dict]) -> str:
     from .prompts import _strip_runtime
 
+    canvas = script.get("canvas") or {}
+    w, h = int(canvas.get("width", 1920)), int(canvas.get("height", 1080))
     listing = "\n".join(
         f'Image {i + 1}: scene "{f["scene"]}" ({f["title"]}) at {f["t"]:.1f}s - {f["why"]}'
         for i, f in enumerate(frames))
@@ -97,7 +99,7 @@ def review_prompt(script: dict, frames: list[dict]) -> str:
         "You are the quality checker for an educational YouTube channel that makes blackboard-style lesson videos "
         "(black board, coloured handwriting, LaTeX equations, graphs and diagrams).",
         f"The images are frames from the finished video, in order:\n{listing}",
-        "THE SCRIPT the video was rendered from (positions are pixels on a 1920x1080 board, origin top-left):\n"
+        f"THE SCRIPT the video was rendered from (positions are pixels on a {w}x{h} board, origin top-left):\n"
         + json.dumps(_strip_runtime(script), ensure_ascii=False, separators=(",", ":")),
         "Check every frame for problems a viewer would notice:\n"
         "- text, equations, graphs or diagrams overlapping each other\n"
@@ -105,7 +107,7 @@ def review_prompt(script: dict, frames: list[dict]) -> str:
         "- broken maths rendering (red error text, raw LaTeX like \\frac shown as code, missing symbols, boxes)\n"
         "- wrong mathematics or wrong facts on the board, or a board that does not match what the script says\n"
         "- a board so crowded or small that it cannot be read; an empty board where content should be\n"
-        "Ignore: the small 'Like & Subscribe' animation, the app ribbon at the very bottom, the handwriting style, and tiny cosmetic issues.\n"
+        "Ignore: the small 'Like & Subscribe' animation, the app or 'full lesson' ribbon at the very bottom or top,the handwriting style, and tiny cosmetic issues.\n"
         'Severity "major" = a viewer would be confused or it looks broken; "minor" = it could be nicer.',
         'Respond with ONLY JSON: {"problems": [{"scene": "scene id", "severity": "major"|"minor", '
         '"issue": "what is wrong, naming the event ids involved", '

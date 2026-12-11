@@ -16,6 +16,20 @@ from email.message import EmailMessage
 from pathlib import Path
 
 
+def shorts_studio_links(s: dict) -> list[tuple[int, str]]:
+    """(number, YouTube Studio edit URL) of every Short that reached YouTube.
+
+    YouTube does not make links in Shorts clickable and the API cannot set a Short's
+    "Related video", so the e-mail links straight to the page where it is set by hand."""
+    out = []
+    for i, sh in enumerate(s.get("shorts") or [], 1):
+        url = str(sh.get("youtubeUrl") or "")
+        vid = url.rstrip("/").rsplit("/", 1)[-1].split("?")[0] if url else ""
+        if vid:
+            out.append((i, f"https://studio.youtube.com/video/{vid}/edit"))
+    return out
+
+
 def main() -> int:
     server = os.environ.get("SMTP_SERVER", "").strip()
     user = os.environ.get("SMTP_USERNAME", "").strip()
@@ -46,6 +60,9 @@ def main() -> int:
         ("File", f"{s.get('video')} ({s.get('sizeMB')} MB)" if s.get("video") else None),
         ("YouTube", (f"{s['youtubeUrl']} ({s.get('youtubePrivacy', 'uploaded')})" if s.get("youtubeUrl")
                      else ("not uploaded (YouTube secrets not set)" if ok else None))),
+        *[(f"Short {i}", (f"{sh['youtubeUrl']} – {sh.get('title') or ''}" if sh.get("youtubeUrl")
+                          else f"not posted ({sh.get('error') or sh.get('status')})"))
+          for i, sh in enumerate(s.get("shorts") or [], 1)],
         ("Gemini model", s.get("model")),
         ("Failed at step", None if ok else s.get("step")),
         ("Error", None if ok else s.get("error")),
@@ -53,6 +70,11 @@ def main() -> int:
     ]
     fields = [(k, str(v)) for k, v in fields if v not in (None, "")]
     text = "\n".join(f"{k}: {v}" for k, v in fields)
+    studio = shorts_studio_links(s)
+    if studio:
+        text += ("\n\nMake the Shorts clickable (about 20 s each): open each link, go to Related video, "
+                 f"choose the main video ({s.get('youtubeUrl')}) and click Save.\n"
+                 + "\n".join(f"Short {i} in YouTube Studio: {u}" for i, u in studio))
     if run_url:
         text += f"\n\nRun details and downloads: {run_url}"
     if not ok and s.get("traceback"):
@@ -69,6 +91,13 @@ def main() -> int:
         f"<div style='font-family:Segoe UI,Arial,sans-serif;font-size:14px'>"
         f"<h2 style='color:{color};margin:0 0 12px'>{'Video ready' if ok else 'Run failed'}</h2>"
         f"<table style='border-collapse:collapse'>{rows}</table>"
+        + (("<p style='margin:14px 0 4px'><b>Make the Shorts clickable</b> (about 20 s each): open each link, "
+            "go to <b>Related video</b>, choose the main video"
+            + (f" (<a href='{html.escape(s['youtubeUrl'])}'>{html.escape(s['youtubeUrl'])}</a>)" if s.get("youtubeUrl") else "")
+            + " and click <b>Save</b>.</p><ul style='margin:0'>"
+            + "".join(f"<li><a href='{html.escape(u)}'>Short {i}: set Related video in YouTube Studio</a></li>"
+                      for i, u in studio)
+            + "</ul>") if studio else "")
         + (f"<p><a href='{html.escape(run_url)}'>Open the workflow run (logs and video download)</a></p>" if run_url else "")
         + (f"<pre style='background:#f4f4f5;padding:10px;font-size:12px;white-space:pre-wrap'>{html.escape(s['traceback'])}</pre>"
            if not ok and s.get("traceback") else "")

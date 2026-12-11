@@ -209,3 +209,96 @@ def test_fix_scenes_rewrites_only_major_scenes(monkeypatch):
     assert fixed == ["s1"] and len(asked) == 1 and "overlap" in asked[0]
     assert new["scenes"][0] == {"id": "s1", "title": "new", "events": [{"id": "a2", "type": "pause"}]}
     assert new["scenes"][1] == script["scenes"][1]
+
+
+# --------------------------------------------------------------------------- Shorts
+def _shorts_cfg(**shorts):
+    cfg = json.loads(json.dumps(autopilot.DEFAULT_CONFIG))
+    cfg["shorts"].update({"enabled": True, "count": 2, "frameCheck": False, **shorts})
+    cfg["youtube"] = {"privacy": "public", "playlistId": "PLmain", "descriptionFooter": "main footer"}
+    return cfg
+
+
+def _fake_short_pipeline(monkeypatch, tmp_path, *, fail_on: int | None = None, duration: float = 48.0):
+    from app import storage
+
+    monkeypatch.setattr(autopilot, "OUT", tmp_path / "out")
+    calls = {"uploads": [], "scripts": 0}
+    main_script = {"title": "Main lesson", "topic": "t",
+                   "scenes": [{"id": "s1", "title": "A", "events": [{"id": "e", "narration": "hello"}]}]}
+
+    def fake_gemini_script(prompt, cfg, what):
+        calls["scripts"] += 1
+        if fail_on == calls["scripts"]:
+            raise RuntimeError("Gemini down")
+        assert "PORTRAIT SHORT LAYOUT" in prompt and "Main lesson" in prompt
+        return {"title": f"Short title {calls['scripts']}", "description": "Quick trick.", "scenes": []}, "m", []
+
+    def fake_render(pid, kind, cfg, w, h):
+        assert (w, h) == (1080, 1920)
+        p = tmp_path / f"{pid}.mp4"
+        p.write_bytes(b"mp4")
+        return p
+
+    def fake_upload(video, thumb, meta, cfg, summary, settings=None):
+        assert thumb is None and settings["playlistId"] == "" and settings["descriptionFooter"] == "short footer"
+        calls["uploads"].append(meta)
+        return f"https://youtu.be/short{len(calls['uploads'])}"
+
+    made = []
+    monkeypatch.setattr(autopilot, "gemini_script", fake_gemini_script)
+    monkeypatch.setattr(autopilot, "create_project", lambda script: (made.append(script) or f"p{len(made)}", []))
+    monkeypatch.setattr(autopilot, "narrate", lambda pid, cfg: {})
+    monkeypatch.setattr(autopilot, "render", fake_render)
+    monkeypatch.setattr(autopilot, "upload_to_youtube", fake_upload)
+    monkeypatch.setattr(storage, "load_script",
+                        lambda pid: (main_script if pid == "main" else {"duration": duration}, None))
+    return calls, made
+
+
+def test_shorts_link_to_main_video_and_take_no_storage(monkeypatch, tmp_path):
+    calls, made = _fake_short_pipeline(monkeypatch, tmp_path)
+    summary = {"warnings": []}
+    res = autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": ["a", "b"]},
+                                None, _shorts_cfg(descriptionFooter="short footer"), summary)
+    assert [r["status"] for r in res] == ["success", "success"]
+    assert [r["youtubeUrl"] for r in res] == ["https://youtu.be/short1", "https://youtu.be/short2"]
+    for meta in calls["uploads"]:
+        assert meta["description"].splitlines()[0] == "▶ Full lesson, every step explained: https://youtu.be/MAIN"
+        assert "#shorts" in meta["description"] and "shorts" in meta["tags"]
+    for script in made:  # portrait canvas and the "full lesson" ribbon at the top
+        assert script["canvas"]["width"] == 1080 and script["canvas"]["height"] == 1920
+        assert script["promo"]["position"] == "top" and script["promo"]["messages"][0] == "Main lesson"
+    assert not list((tmp_path / "out" / "shorts").glob("*.mp4"))  # uploaded files are deleted
+
+
+def test_failed_short_does_not_stop_the_other(monkeypatch, tmp_path):
+    calls, _ = _fake_short_pipeline(monkeypatch, tmp_path, fail_on=1)
+    res = autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": []},
+                                None, _shorts_cfg(descriptionFooter="short footer"), {"warnings": []})
+    assert res[0]["status"] == "failed" and "Gemini down" in res[0]["error"]
+    assert res[1]["status"] == "success" and len(calls["uploads"]) == 1
+
+
+def test_too_long_short_is_not_uploaded(monkeypatch, tmp_path):
+    calls, _ = _fake_short_pipeline(monkeypatch, tmp_path, duration=200)
+    res = autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": []},
+                                None, _shorts_cfg(count=1, descriptionFooter="short footer"), {"warnings": []})
+    assert res[0]["status"] == "failed" and "limit" in res[0]["error"] and not calls["uploads"]
+
+
+def test_no_shorts_without_main_video_url(monkeypatch, tmp_path):
+    calls, _ = _fake_short_pipeline(monkeypatch, tmp_path)
+    summary = {"warnings": []}
+    assert autopilot.make_shorts("main", None, {"title": "x"}, None, _shorts_cfg(), summary) == []
+    assert calls["scripts"] == 0 and summary["warnings"]
+
+
+def test_shorts_layout_rules_follow_canvas():
+    from app.prompts import layout_rules_for, scene_prompt
+
+    assert "PORTRAIT SHORT LAYOUT" in layout_rules_for(1080, 1920)
+    assert "BOARD LAYOUT (canvas 1920x1080" in layout_rules_for(1920, 1080)
+    script = {"title": "S", "canvas": {"width": 1080, "height": 1920},
+              "scenes": [{"id": "s1", "title": "", "events": []}]}
+    assert "strokeWidth" in scene_prompt(script, "s1", "fix")

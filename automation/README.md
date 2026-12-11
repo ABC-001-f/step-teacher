@@ -21,9 +21,43 @@ steps:
    chapters and SRT subtitles.
 6. **Upload to YouTube** with the title, description, tags and thumbnail. It checks first
    that it is uploading to the channel in `config.json`.
-7. **Save the result.** The files are kept as a workflow artifact for 14 days, and the run is
+7. **Make 2 Shorts** from the same lesson (see "Shorts" below), each linking to the video.
+8. **Save the result.** A file is kept on GitHub (as a workflow artifact, for 3 days) only when
+   it did *not* reach YouTube; posted videos and Shorts take no GitHub storage. The run is
    recorded in [`history.json`](history.json).
-8. **E-mail you** whether the run succeeded or failed.
+9. **E-mail you** whether the run succeeded or failed, with the links of the video and both Shorts.
+
+## Shorts
+
+After the main video is on YouTube, each run makes `shorts.count` (2) vertical Shorts
+(1080x1920, about 35–55 s) from the same lesson:
+
+- **Short 1, hook and key idea:** a scroll-stopping question, then the one key idea or trick.
+- **Short 2, quick worked example:** a short challenge solved fast, or the most common mistake.
+
+To reach the main video:
+
+- A **"▶ FULL LESSON on Step Teacher"** ribbon slides in at the top with the main video's title.
+- The narration ends with "Watch the full lesson on Step Teacher – the link is in the description".
+- The **first line of the description** is `▶ Full lesson, every step explained: <main video URL>`.
+
+The writing is big and bold for a phone screen (fontSize 100–130, thick strokes), inside a safe
+area that YouTube's buttons and title do not cover.
+
+Things to know:
+
+- **Links in Shorts are not clickable.** YouTube does not make links in Shorts descriptions or
+  comments clickable, even in a pinned comment. To get a clickable button, set each Short's
+  **Related video** to the main video. The YouTube API cannot set it (or pin comments), so the
+  run e-mail gives a direct YouTube Studio link for each Short: open it, choose the main video
+  under **Related video**, and click **Save** (about 20 seconds each).
+- **Shorts that fail do not fail the run.** A failed Short is listed in the e-mail. If it was
+  rendered, its MP4 is kept as the `lesson-shorts-N` artifact for 3 days.
+- **No Shorts without a main video.** If the main upload fails, no Shorts are made, because
+  there would be nothing to link to.
+- **Settings:** `automation/config.json` → `"shorts"`. Set `"enabled": false` to stop making
+  Shorts. `"count"` sets how many Shorts each run makes, and `"ribbon"` sets the ribbon text.
+  When you run the workflow by hand, you can untick **shorts**.
 
 ## Scheme of work
 
@@ -127,14 +161,19 @@ Never commit `client_secret.json` or the token, and delete the JSON file when yo
 - **Settings:** `automation/config.json` → `"youtube"` sets privacy (`public`, `unlisted` or
   `private`), category (27 = Education), made-for-kids, tags, the description footer and an
   optional `playlistId`. Set `"enabled": false` to stop uploading.
-- **Upload limit:** the free API quota allows about 6 uploads a day.
+- **Upload limit:** the free API quota is 10,000 units a day, and one upload costs 1,600. Two runs
+  of 1 video + 2 Shorts use about 9,800 units, almost all of it. A manual run on the same day,
+  or a re-run, can hit the limit (`quotaExceeded`). The quota resets at midnight Pacific time
+  (08:00 UTC). If you need more, request a higher quota in Google Cloud (free, takes a few days).
 - **If the upload fails:** you get a failure e-mail, and the video can still be downloaded
   from the run. That topic is not made again.
 
 ## Running it
 
-- **Automatically:** every day at 06:00 UTC. To change the time, edit the `cron:` line in the
-  workflow. For example, `0 */8 * * *` makes three videos a day.
+- **Automatically:** every day at 06:00 and 18:00 UTC: 1 video + 2 Shorts each time, so 6
+  uploads a day. GitHub often starts scheduled runs late (sometimes by hours). To change the
+  times, edit the `cron:` line in the workflow, but more runs a day would go over the YouTube
+  upload quota.
 - **By hand:** open **Actions → Autopilot video → Run workflow**. You can type a topic or leave
   it empty.
 - **To download the video:** open the run and look under **Artifacts**. The e-mail links to
@@ -159,5 +198,6 @@ The output goes to `autopilot-out/`.
 ## Cost
 
 GitHub Actions minutes are free and unlimited for public repositories. Private repositories
-get 2,000 free minutes a month, and one video takes roughly 10–40 minutes depending on its
-length. The free Gemini tier is enough for a few videos a day.
+get 2,000 free minutes a month. A run takes roughly 15–25 minutes for the video plus about 5–10
+for the two Shorts. Two runs a day come to roughly 1,500–2,000 minutes a month, close to the
+free limit. The free Gemini tier is enough for a few videos a day.

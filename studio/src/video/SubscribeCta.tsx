@@ -149,7 +149,8 @@ const CtaCard: React.FC<{ len: number }> = ({ len }) => {
         style={{
           position: 'absolute',
           left: (width - cardW) / 2,
-          bottom: 34 * s,
+          // portrait (Shorts): stay above YouTube's title and buttons, which cover the bottom of the screen
+          bottom: height > width ? height * 0.27 : 34 * s,
           width: cardW,
           height: H + pad * 2,
           transform: `translateY(${rise}px) scale(${0.85 + 0.15 * shown})`,

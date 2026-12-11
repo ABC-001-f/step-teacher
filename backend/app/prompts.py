@@ -224,6 +224,87 @@ def lesson_prompt(topic: str, level: str | None = None, sceneCount: int | None =
     return "\n\n".join(parts)
 
 
+SHORTS_LAYOUT_RULES = """PORTRAIT SHORT LAYOUT (canvas 1080x1920 pixels, phone screen, origin top-left):
+- SAFE AREA: x from 70 to 930, y from 300 to 1430. Never put anything outside it: the top 300 px hold the
+  "full lesson" ribbon, the bottom ~490 px are covered by YouTube's title and buttons, and the right ~150 px by
+  the like/comment buttons.
+- BIG, BOLD writing that fills the phone screen:
+  * write events: "fontSize" 100-130 and "strokeWidth" 4 (thick, bold handwriting); side remarks fontSize 80, strokeWidth 3.
+  * text events (hook, headings): "bold": true, "fontSize" 100-130, "animation": "none" with an entrance effect like popIn.
+  * equation events: "fontSize" 96-120.
+- A handwritten character is about 0.5 x fontSize wide, so a line can hold only about 14 characters at fontSize 110
+  (860 px / 55 px). Break long ideas into several short lines; never write long sentences on the board.
+- Left aligned at x = 90, first line at y = 320, line spacing about 1.5 x fontSize (165 px at 110).
+- At most 6 lines per board; then add a "transition" event to clear the board.
+- No side notes to the right: put each remark on its own line below, in blue.
+- Graphs/diagrams: at most 860 px wide, inside the safe area."""
+
+SHORT_ANGLES = [
+    ("hook and key idea",
+     "Open with a hook that stops the scroll in the first 2 seconds: a surprising question or a bold claim about "
+     "the topic, shown big in yellow. Then teach the ONE key idea, rule or trick from the lesson, as simply as possible, "
+     "with one tiny example."),
+    ("quick worked example",
+     "Open with a short challenge in the first 2 seconds (for example 'Can you solve this in 30 seconds?'), shown big. "
+     "Then solve ONE short example from the lesson step by step, fast but clear, or show the most common mistake and "
+     "how to avoid it. Circle the final answer in green with a glowPulse."),
+]
+
+
+def shorts_prompt(main_script: dict, angle: str, angle_how: str, level: str | None = None,
+                  notes: str | None = None) -> str:
+    """Prompt for one vertical YouTube Short cut from a finished lesson (same JSON script format)."""
+    outline = []
+    for i, sc in enumerate(main_script.get("scenes") or []):
+        said = []
+        for ev in sc.get("events") or []:
+            n = ev.get("narration")
+            t = n.get("text") if isinstance(n, dict) else n
+            if t:
+                said.append(t)
+        outline.append(f"Scene {i + 1}: {sc.get('title', '')}\n  " + " ".join(said)[:1200])
+    parts = [
+        PERSONA,
+        "TASK: Write the script of ONE vertical YouTube Short (portrait 9:16, 35-55 seconds) cut from the full lesson "
+        f'"{main_script.get("title", "")}". The Short teases the full lesson and sends viewers to it, so it must be '
+        "exciting, eye-catching and complete on its own, but leave the rest of the lesson for the full video.\n"
+        f"Angle of this Short: {angle}. {angle_how}\n"
+        f"Audience level: {(level or 'beginner').strip()}.",
+        "THE FULL LESSON (what the teacher says in each scene):\n" + "\n".join(outline),
+    ]
+    if notes and notes.strip():
+        parts.append("EXTRA INSTRUCTIONS FROM THE TEACHER:\n" + notes.strip())
+    parts += [
+        "SHORTS RULES (follow all of them):\n"
+        "1. 1 or 2 scenes, about 6-12 events in total. The narration of the whole Short is 90-130 words "
+        "(35-55 seconds). Never longer than 150 words.\n"
+        "2. The very first event is the hook: a bold yellow text event with a popIn or zoomIn effect and short, punchy narration.\n"
+        "3. Energetic and attractive: use colour with meaning, popIn/bounceIn entrances on key lines, glowPulse or "
+        "circleEmphasis on the key result, highlight and circle the important parts. Every 3-4 seconds something new "
+        "should appear on the board.\n"
+        "4. Still correct and clear: never skip a step that is shown, double-check every number.\n"
+        "5. The last event is a narration event that sends viewers to the full lesson, e.g. "
+        "\"Want every step? Watch the full lesson on Step Teacher - the link is in the description.\" Keep it under 20 words.\n"
+        '6. "title": a catchy YouTube Shorts title, max 60 characters, with the key term (no hashtags). '
+        '"description": 1-2 sentences saying what the Short shows.',
+        COLOUR_RULES,
+        EVENT_REFERENCE,
+        SHORTS_LAYOUT_RULES + '\nSet "canvas": {"width": 1080, "height": 1920} at the top level.',
+        NARRATION_RULES,
+        "Do not use images.",
+        "OUTPUT: Respond with ONLY the JSON object for the whole script - no explanations, no markdown, "
+        "no comments before or after it. It must be valid JSON (double quotes, no trailing commas, escaped backslashes in LaTeX).",
+    ]
+    return "\n\n".join(parts)
+
+
+def layout_rules_for(w: int, h: int) -> str:
+    """Board layout rules for a canvas: the Shorts rules for portrait, the blackboard rules otherwise."""
+    if h > w:
+        return SHORTS_LAYOUT_RULES
+    return LAYOUT_RULES.format(w=w, h=h, xr=w - 120, yb=h - 100)
+
+
 def _compact(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
@@ -276,7 +357,7 @@ def scene_prompt(script: dict, sceneId: str, instruction: str) -> str:
             TEACHING_RULES,
             COLOUR_RULES,
             EVENT_REFERENCE,
-            LAYOUT_RULES.format(w=w, h=h, xr=w - 120, yb=h - 100),
+            layout_rules_for(w, h),
             NARRATION_RULES,
             "OTHER SCENES (context only, do not return them): " + _compact(others),
             "CURRENT SCENE:\n" + json.dumps(scene, indent=1, ensure_ascii=False),

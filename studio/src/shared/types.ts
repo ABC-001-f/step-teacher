@@ -210,6 +210,8 @@ export interface Promo {
   start?: number;
   every?: number;
   show?: number;
+  /** "top" for Shorts, where YouTube's title and buttons cover the bottom of the screen */
+  position?: 'bottom' | 'top';
 }
 
 /** Output settings for preview/render (may differ from the script canvas). */

@@ -1,5 +1,6 @@
 // App ribbon at the very bottom of the video: icon + app name + "Free on Google Play" and a
 // scrolling (marquee) line of messages. It slides up, stays `show` seconds, and slides away.
+// With position "top" (Shorts: the "Full lesson" ribbon) it is bigger and slides down from the top.
 //
 // Timing (see promoStartTimes): first at `start`, then every `every` seconds; an appearance
 // that would overlap the Like & Subscribe card (SubscribeCta) is moved after it, or dropped.
@@ -13,7 +14,8 @@ const YELLOW = '#FFD43B';
 export function promoStartTimes(duration: number, promo: Promo): number[] {
   const show = Math.min(promo.show ?? 12, duration);
   const every = Math.max(20, promo.every ?? 150);
-  const cta = ctaStartTimes(duration).map((t) => [t - 0.5, t + CTA_SECONDS + 0.5] as const);
+  // a ribbon at the top never covers the Like & Subscribe card (bottom), so it needs no room for it
+  const cta = promo.position === 'top' ? [] : ctaStartTimes(duration).map((t) => [t - 0.5, t + CTA_SECONDS + 0.5] as const);
   const out: number[] = [];
   for (let t = Math.max(0, promo.start ?? 20); t + show <= duration; t += every) {
     let s = t;
@@ -30,11 +32,15 @@ const Ribbon: React.FC<{ promo: Promo; len: number; assetBase: string }> = ({ pr
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
   const s = Math.min(width, height) / 1080;
-  const h = 84 * s;
+  const top = promo.position === 'top';
+  const h = (top ? 110 : 84) * s; // bigger on Shorts, read on a phone
+  // top ribbon: below YouTube's search/camera icons in the Shorts player
+  const topY = top ? Math.max(0, Math.min(height * 0.085, 170 * s)) : 0;
 
   const enter = interpolate(t, [0, 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
   const exit = interpolate(t, [len - 0.5, len], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic) });
   const shown = enter * (1 - exit);
+  const hide = (1 - shown) * (h + topY + 8 * s);
 
   const icon = promo.icon ? (/^(data:|https?:)/.test(promo.icon) ? promo.icon : assetBase + promo.icon) : null;
   const text = (promo.messages ?? []).filter(Boolean).join('     •     ');
@@ -49,11 +55,11 @@ const Ribbon: React.FC<{ promo: Promo; len: number; assetBase: string }> = ({ pr
           position: 'absolute',
           left: 0,
           right: 0,
-          bottom: 0,
+          ...(top ? { top: topY } : { bottom: 0 }),
           height: h,
-          transform: `translateY(${(1 - shown) * (h + 8 * s)}px)`,
+          transform: `translateY(${top ? -hide : hide}px)`,
           background: 'rgba(12,12,16,0.94)',
-          borderTop: `${3 * s}px solid ${YELLOW}`,
+          ...(top ? { borderTop: `${4 * s}px solid ${YELLOW}`, borderBottom: `${4 * s}px solid ${YELLOW}` } : { borderTop: `${3 * s}px solid ${YELLOW}` }),
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
@@ -72,7 +78,8 @@ const Ribbon: React.FC<{ promo: Promo; len: number; assetBase: string }> = ({ pr
                 whiteSpace: 'nowrap',
                 transform: `translateX(${offset}px)`,
                 color: '#F2F2F2',
-                fontSize: 30 * s,
+                fontSize: (top ? 40 : 30) * s,
+                fontWeight: top ? 700 : 400,
               }}
             >
               {text}
@@ -91,10 +98,10 @@ const Ribbon: React.FC<{ promo: Promo; len: number; assetBase: string }> = ({ pr
             background: 'linear-gradient(90deg, rgba(12,12,16,1) 85%, rgba(12,12,16,0))',
           }}
         >
-          {icon ? <Img src={icon} style={{ width: 60 * s, height: 60 * s, borderRadius: 14 * s }} /> : null}
+          {icon ? <Img src={icon} style={{ width: (top ? 80 : 60) * s, height: (top ? 80 : 60) * s, borderRadius: 14 * s }} /> : null}
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-            <span style={{ color: '#FFFFFF', fontWeight: 800, fontSize: 32 * s }}>{promo.name}</span>
-            {promo.subtitle ? <span style={{ color: YELLOW, fontWeight: 600, fontSize: 21 * s }}>{promo.subtitle}</span> : null}
+            <span style={{ color: '#FFFFFF', fontWeight: 800, fontSize: (top ? 44 : 32) * s }}>{promo.name}</span>
+            {promo.subtitle ? <span style={{ color: YELLOW, fontWeight: 600, fontSize: (top ? 28 : 21) * s }}>{promo.subtitle}</span> : null}
           </div>
         </div>
       </div>
