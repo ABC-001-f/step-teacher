@@ -302,3 +302,41 @@ def test_shorts_layout_rules_follow_canvas():
     script = {"title": "S", "canvas": {"width": 1080, "height": 1920},
               "scenes": [{"id": "s1", "title": "", "events": []}]}
     assert "strokeWidth" in scene_prompt(script, "s1", "fix")
+
+
+# --------------------------------------------------------------------------- maths typed as text
+def _script_with(ev: dict) -> str:
+    return json.dumps({"title": "T", "scenes": [{"id": "s1", "title": "", "events": [ev]}]})
+
+
+def test_maths_as_text_flags_carets_but_not_equations():
+    s = {"scenes": [{"events": [
+        {"id": "h", "type": "text", "content": "8^(2/3) = ?"},
+        {"id": "ok", "type": "equation", "latex": "x^{2}"},
+        {"id": "plain", "type": "write", "content": "top = power"},
+        {"id": "g", "type": "group", "children": [{"id": "w", "type": "write", "content": "sqrt(9) = 3"}]},
+    ]}]}
+    found = autopilot.maths_as_text(s)
+    assert [f["path"] for f in found] == ["scenes[0].events[0]", "scenes[0].events[3].children[0]"]
+
+
+def test_gemini_is_asked_to_turn_typed_maths_into_equations(monkeypatch):
+    answers = [_script_with({"id": "a", "type": "write", "content": "x^2 = 4"}),
+               _script_with({"id": "a", "type": "equation", "latex": "x^{2} = 4"})]
+    prompts = []
+
+    def fake_generate(prompt, **kw):
+        prompts.append(prompt)
+        return answers.pop(0), "m"
+
+    monkeypatch.setattr(gemini, "generate", fake_generate)
+    script, _, warnings = autopilot.gemini_script("p", {"scriptAttempts": 3}, "x")
+    assert script["scenes"][0]["events"][0]["type"] == "equation" and not warnings
+    assert "plain text" in prompts[1]
+
+
+def test_typed_maths_alone_never_fails_the_run(monkeypatch):
+    monkeypatch.setattr(gemini, "generate",
+                        lambda prompt, **kw: (_script_with({"id": "a", "type": "write", "content": "x^2"}), "m"))
+    script, _, warnings = autopilot.gemini_script("p", {"scriptAttempts": 2}, "x")
+    assert script["scenes"][0]["events"][0]["type"] == "write" and "typed as text" in warnings[-1]

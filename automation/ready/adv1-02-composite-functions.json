@@ -120,7 +120,7 @@
     },
     {
      "id": "mfl",
-     "type": "write",
+     "type": "equation",
      "position": {
       "x": 1060,
       "y": 310
@@ -128,7 +128,7 @@
      "color": "yellow",
      "fontSize": 46,
      "sync": "with",
-     "content": "f(x) = x^2"
+     "latex": "f(x) = x^{2}"
     },
     {
      "id": "i2",

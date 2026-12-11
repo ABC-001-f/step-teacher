@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -213,19 +214,53 @@ def make_script(topic: str, cfg: dict, lesson=None) -> tuple[dict, str, list[str
     return script, model, warnings
 
 
+MATHS_AS_TEXT = re.compile(r"\^|\bsqrt\(|\\frac|\\sqrt")
+
+
+def maths_as_text(script: dict) -> list[dict]:
+    """Write/text events that type maths (8^(2/3), x^2, sqrt(9)) instead of using an equation event,
+    in the validator's error format. On the board these show a caret instead of a real power."""
+    out: list[dict] = []
+
+    def walk(events: list, path: str) -> None:
+        for j, ev in enumerate(events or []):
+            here = f"{path}.events[{j}]" if not path.endswith("children") else f"{path}[{j}]"
+            if ev.get("type") in ("write", "text") and MATHS_AS_TEXT.search(str(ev.get("content") or "")):
+                out.append({"path": here, "message": (
+                    f"event {ev.get('id')!r} types maths as plain text ({str(ev.get('content'))[:60]!r}), so the viewer "
+                    "sees a caret instead of a real power. Make it an \"equation\" event with LaTeX "
+                    "(e.g. 8^{\\frac{2}{3}}, x^{2}, 10^{-9}; put words in \\text{...}), same id, position and narration.")})
+            if ev.get("children"):
+                walk(ev["children"], f"{here}.children")
+
+    for i, sc in enumerate(script.get("scenes") or []):
+        walk(sc.get("events") or [], f"scenes[{i}]")
+    return out
+
+
 def gemini_script(prompt: str, cfg: dict, what: str) -> tuple[dict, str, list[str]]:
-    """Ask Gemini for a script; on validation errors ask it to repair its own answer."""
+    """Ask Gemini for a script; on validation errors (or maths typed as text) ask it to repair its
+    own answer. Typed maths alone never fails the run: the last answer is then kept with a warning."""
     from . import gemini
     from .normalize import validate
     from .prompts import fix_prompt
 
     last_errors: list = []
-    for attempt in range(1, int(cfg["scriptAttempts"]) + 1):
+    attempts = int(cfg["scriptAttempts"])
+    for attempt in range(1, attempts + 1):
         log(f"Asking Gemini for {what} (attempt {attempt})")
         text, model = gemini.generate(prompt, log=log)
         report = validate(text)
         if report.ok and report.script:
-            return report.script, model, report.warnings
+            typed = maths_as_text(report.script)
+            if not typed:
+                return report.script, model, report.warnings
+            if attempt == attempts:
+                return report.script, model, report.warnings + [
+                    f"{what}: maths typed as text in {len(typed)} event(s), e.g. {typed[0]['path']}"]
+            log(f"Script types maths as text in {len(typed)} event(s); asking Gemini to use equations")
+            prompt = fix_prompt(text, typed)
+            continue
         last_errors = report.errors
         log(f"Script failed validation ({len(report.errors)} error(s)): "
             + "; ".join(f"{e['path']}: {e['message']}" for e in report.errors[:4]))

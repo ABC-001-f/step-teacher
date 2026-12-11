@@ -21,7 +21,8 @@ TEACHING_RULES = """TEACHING RULES (follow all of them):
 7. Never reveal the final answer before explaining how to get it.
 8. Be correct: double-check every calculation, unit, formula and fact.
 9. Narrate before or while each operation happens - the voice describes exactly what is being written at that moment.
-10. End with a short summary and a verification/check of the answer (e.g. substitute the answer back in)."""
+10. End with a short summary and a verification/check of the answer (e.g. substitute the answer back in).
+11. Maths must LOOK like maths. Powers, roots, fractions, subscripts and scientific notation always go in an "equation" event (LaTeX), never in a "write" or "text" event: a viewer must never see a caret or a typed formula. Write 8^{\\frac{2}{3}}, x^{2}, 10^{-9}, \\sqrt{9} in an equation, NOT "8^(2/3)", "x^2", "10^-9", "sqrt(9)" in a write. For a sentence that contains maths, use an equation with \\text{...} around the words."""
 
 COLOUR_RULES = """COLOURS (use the palette names, they carry meaning):
 - "white": normal writing
@@ -283,6 +284,8 @@ def shorts_prompt(main_script: dict, angle: str, angle_how: str, level: str | No
         "circleEmphasis on the key result, highlight and circle the important parts. Every 3-4 seconds something new "
         "should appear on the board.\n"
         "4. Still correct and clear: never skip a step that is shown, double-check every number.\n"
+        "4b. Maths must look like maths: every power, root or fraction is an equation event (LaTeX, fontSize 110-140 "
+        "for the hook), never typed in a write or text event as 8^(2/3), x^2 or sqrt(9).\n"
         "5. The last event is a narration event that sends viewers to the full lesson, e.g. "
         "\"Want every step? Watch the full lesson on Step Teacher - the link is in the description.\" Keep it under 20 words.\n"
         '6. "title": a catchy YouTube Shorts title, max 60 characters, with the key term (no hashtags). '

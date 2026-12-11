@@ -740,25 +740,25 @@
     },
     {
      "id": "su2",
-     "type": "write",
+     "type": "equation",
      "position": {
       "x": 160,
       "y": 340
      },
      "fontSize": 52,
      "narration": "Always convert nanometres to metres first.",
-     "content": "Always convert nm to m first (x 10^-9)."
+     "latex": "\\text{Always convert nm to m first } (\\times 10^{-9})\\text{.}"
     },
     {
      "id": "su3",
-     "type": "write",
+     "type": "equation",
      "position": {
       "x": 160,
       "y": 430
      },
      "fontSize": 52,
      "narration": "For energy per mole, multiply by Avogadro's number.",
-     "content": "Per mole: multiply the photon energy by 6.022 x 10^23."
+     "latex": "\\text{Per mole: multiply the photon energy by } 6.022 \\times 10^{23}\\text{.}"
     },
     {
      "id": "q",
