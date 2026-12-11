@@ -138,5 +138,35 @@
     "youtubeUrl": "https://youtu.be/mwXJLUFlVT8",
     "step": "done",
     "error": null
+  },
+  {
+    "finishedAt": "2026-12-11T14:31:26+00:00",
+    "status": "success",
+    "topic": "Electromagnetic radiation: wavelength, frequency and photon energy calculations",
+    "stream": "chemistry-university",
+    "course": "University General & Physical Chemistry",
+    "lessonNo": 1,
+    "title": "Electromagnetic Radiation: Wavelength, Frequency and Photon Energy",
+    "duration": 316.8,
+    "video": "electromagnetic-radiation-wavelength-fre_1920x1080_30fps_20261211-135300.mp4",
+    "youtubeUrl": "https://youtu.be/Ev2QTrm35uo",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "How to Calculate Photon Energy from Wavelength",
+        "youtubeUrl": "https://youtu.be/-ZEolD2MgEU",
+        "publishAt": "2026-12-11T17:10:36Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Calculate Photon Energy from Wavelength",
+        "youtubeUrl": "https://youtu.be/-whreLnSRjM",
+        "publishAt": "2026-12-11T20:10:36Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
