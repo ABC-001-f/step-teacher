@@ -29,7 +29,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # One-off pause: a scheduled run that starts before "skipScheduledUntil" (automation/config.json,
+  # a UTC time) is skipped, e.g. after a manual test run, to stay inside the YouTube upload quota.
+  # Once that time has passed it has no effect. Manual runs always go ahead.
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: automation
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from datetime import datetime, timezone
+          go = True
+          if os.environ["EVENT"] == "schedule":
+              try:
+                  until = json.load(open("automation/config.json", encoding="utf-8")).get("skipScheduledUntil") or ""
+                  until = datetime.fromisoformat(until.replace("Z", "+00:00")) if until else None
+              except (OSError, ValueError):
+                  until = None
+              if until and datetime.now(timezone.utc) < until:
+                  go = False
+                  print(f"Skipped: scheduled runs are paused until {until:%Y-%m-%d %H:%M} UTC (skipScheduledUntil).")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"go={'true' if go else 'false'}\n")
+          EOF
+
   make-video:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     env:

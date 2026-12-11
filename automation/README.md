@@ -180,7 +180,10 @@ Never commit `client_secret.json` or the token, and delete the JSON file when yo
 ## Running it
 
 - **Automatically:** every day at 06:00 and 18:00 UTC: 1 video + 2 Shorts each time, so 6
-  uploads a day. GitHub often starts scheduled runs late (sometimes by hours). To change the
+  uploads a day. GitHub often starts scheduled runs late (sometimes by hours). To pause the
+  schedule once (for example after a manual test run, to stay inside the YouTube upload quota),
+  set `"skipScheduledUntil"` in `config.json` to a UTC time: scheduled runs that start before it
+  are skipped. After that time the normal schedule continues. Manual runs always run. To change the
   times, edit the `cron:` line in the workflow, but more runs a day would go over the YouTube
   upload quota.
 - **By hand:** open **Actions → Autopilot video → Run workflow**. You can type a topic or leave
