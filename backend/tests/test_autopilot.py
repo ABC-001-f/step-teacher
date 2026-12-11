@@ -340,3 +340,24 @@ def test_typed_maths_alone_never_fails_the_run(monkeypatch):
                         lambda prompt, **kw: (_script_with({"id": "a", "type": "write", "content": "x^2"}), "m"))
     script, _, warnings = autopilot.gemini_script("p", {"scriptAttempts": 2}, "x")
     assert script["scenes"][0]["events"][0]["type"] == "write" and "typed as text" in warnings[-1]
+
+
+# --------------------------------------------------------------------------- scheduled Shorts
+def test_publish_time_follows_the_delays():
+    from datetime import datetime, timedelta, timezone
+
+    now = datetime.now(timezone.utc)
+    t0 = autopilot.publish_time(now, [3, 6], 0)
+    t2 = autopilot.publish_time(now, [3, 6], 2)  # the last delay repeats
+    assert t0 == (now + timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert t2 == (now + timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert autopilot.publish_time(now, [], 0) is None  # no delays: publish at once
+    assert autopilot.publish_time(now - timedelta(hours=3), [3], 0) is None  # too late to schedule
+
+
+def test_shorts_are_scheduled_after_the_main_video(monkeypatch, tmp_path):
+    calls, _ = _fake_short_pipeline(monkeypatch, tmp_path)
+    autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": []}, None,
+                          _shorts_cfg(descriptionFooter="short footer", publishDelayHours=[3, 6]), {"warnings": []})
+    times = [m["publishAt"] for m in calls["uploads"]]
+    assert len(times) == 2 and times[0] < times[1]

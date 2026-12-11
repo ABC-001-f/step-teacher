@@ -83,6 +83,9 @@ def build_body(meta: dict, settings: dict) -> dict:
     }
     if "containsSyntheticMedia" in settings:
         status["containsSyntheticMedia"] = bool(settings["containsSyntheticMedia"])
+    if meta.get("publishAt"):  # scheduled: YouTube keeps it private and makes it public at this time
+        status["privacyStatus"] = "private"
+        status["publishAt"] = str(meta["publishAt"])
     lang = settings.get("language") or "en"
     return {
         "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": str(settings.get("categoryId", "27")),
@@ -177,7 +180,7 @@ def ensure_playlist(http: httpx.Client, headers: dict, title: str, description: 
 def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
            log: Callable[[str], None] = print, sleep: Callable[[float], None] = time.sleep,
            client: httpx.Client | None = None) -> dict:
-    """Returns {"id", "url", "privacy", "warnings"}."""
+    """Returns {"id", "url", "privacy", "publishAt" (None unless scheduled), "warnings"}."""
     if not configured():
         raise YouTubeError("YouTube secrets are not set (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN)")
     own = client is None
@@ -197,8 +200,12 @@ def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
         result = _upload_file(http, resp.headers["location"], video, headers, log, sleep)
         vid = result["id"]
         privacy = (result.get("status") or {}).get("privacyStatus", body["status"]["privacyStatus"])
+        publish_at = (result.get("status") or {}).get("publishAt")
         if privacy != body["status"]["privacyStatus"]:
             warnings.append(f"YouTube set the video to '{privacy}' (unaudited API projects can only upload private videos)")
+        if body["status"].get("publishAt") and not publish_at:
+            warnings.append(f"YouTube did not keep the publish time {body['status']['publishAt']}: the video stays "
+                            "private until you publish it in YouTube Studio")
         if thumbnail and thumbnail.exists():
             t = http.post(f"{UPLOAD}/thumbnails/set", params={"videoId": vid},
                           headers={**headers, "Content-Type": "image/png"}, content=thumbnail.read_bytes())
@@ -217,7 +224,8 @@ def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
                           json={"snippet": {"playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
             if p.status_code != 200:
                 warnings.append(f"not added to playlist: {_err(p)}")
-        return {"id": vid, "url": f"https://youtu.be/{vid}", "privacy": privacy, "warnings": warnings}
+        return {"id": vid, "url": f"https://youtu.be/{vid}", "privacy": privacy, "publishAt": publish_at,
+                "warnings": warnings}
     finally:
         if own:
             http.close()

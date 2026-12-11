@@ -30,15 +30,19 @@ steps:
 ## Shorts
 
 After the main video is on YouTube, each run makes `shorts.count` (2) vertical Shorts
-(1080x1920, about 35–55 s) from the same lesson:
+(1080x1920, about 50–75 s) from the same lesson. Each is a complete mini-lesson, not an advert:
 
-- **Short 1, hook and key idea:** a scroll-stopping question, then the one key idea or trick.
-- **Short 2, quick worked example:** a short challenge solved fast, or the most common mistake.
+- **Short 1, one idea explained:** the question students really ask, the idea, why it works,
+  and a worked example.
+- **Short 2, one exam question solved:** step by step, plus the mistake students usually make.
+
+Each Short ends with a practice question for the comments. The channel is mentioned only in
+the last few seconds.
 
 To reach the main video:
 
-- A **"▶ FULL LESSON on Step Teacher"** ribbon slides in at the top with the main video's title.
-- The narration ends with "Watch the full lesson on Step Teacher – the link is in the description".
+- A **"▶ FULL LESSON on Step Teacher"** ribbon slides in at the top over the last 8 seconds.
+- The narration ends with one short line about the full lesson on Step Teacher.
 - The **first line of the description** is `▶ Full lesson, every step explained: <main video URL>`.
 
 The writing is big and bold for a phone screen (fontSize 100–130, thick strokes), inside a safe
@@ -51,6 +55,11 @@ Things to know:
   **Related video** to the main video. The YouTube API cannot set it (or pin comments), so the
   run e-mail gives a direct YouTube Studio link for each Short: open it, choose the main video
   under **Related video**, and click **Save** (about 20 seconds each).
+- **Scheduled release:** Short 1 goes public 3 hours after the main video and Short 2 after 6 hours
+  (`"publishDelayHours": [3, 6]`; `[]` posts them at once). They are uploaded right away as
+  scheduled videos, so the run does not wait. If YouTube does not keep the publish time
+  (apps it has not audited can only upload private videos), the e-mail says so, and you can
+  publish the Short in YouTube Studio.
 - **Shorts that fail do not fail the run.** A failed Short is listed in the e-mail. If it was
   rendered, its MP4 is kept as the `lesson-shorts-N` artifact for 3 days.
 - **No Shorts without a main video.** If the main upload fails, no Shorts are made, because

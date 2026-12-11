@@ -17,7 +17,7 @@ import sys
 import threading
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config
@@ -39,6 +39,7 @@ DEFAULT_CONFIG = {
     "scheme": {"enabled": True, "rotation": []},
     "frameCheck": {"enabled": True, "maxFrames": 14, "fix": True, "maxFixScenes": 4},
     "shorts": {"enabled": False, "count": 2, "maxSeconds": 178, "voiceRate": 8, "frameCheck": True,
+               "publishDelayHours": [],
                "descriptionFooter": "", "ribbon": None},
 }
 
@@ -451,6 +452,7 @@ def upload_to_youtube(video: Path, thumb: Path | None, meta: dict, cfg: dict, su
         return None
     res = youtube_upload.upload(video, thumb, meta, settings, log=log)
     summary["youtubePrivacy"] = res["privacy"]
+    summary["youtubePublishAt"] = res.get("publishAt")
     summary["warnings"] += res["warnings"]
     for w in res["warnings"]:
         log(f"YouTube: {w}")
@@ -488,6 +490,19 @@ def shorts_metadata(script: dict, main_url: str, main_meta: dict, sc: dict) -> d
     return {"title": title, "description": "\n".join(lines), "tags": tags}
 
 
+def publish_time(posted: datetime, delays: list[float], i: int) -> str | None:
+    """When Short i goes public: `delays[i]` hours after the main video (the last delay repeats),
+    as YouTube's RFC 3339 UTC time. None = publish at once (no delay, or the time is under
+    15 minutes away, too close for YouTube to schedule)."""
+    if not delays:
+        return None
+    hours = delays[min(i, len(delays) - 1)]
+    at = posted + timedelta(hours=hours)
+    if hours <= 0 or at < datetime.now(timezone.utc) + timedelta(minutes=15):
+        return None
+    return at.replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cfg: dict,
                 summary: dict) -> list[dict]:
     """Make, render and upload the Shorts of a finished lesson; each links to the main video.
@@ -516,6 +531,8 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
     yt["descriptionFooter"] = sc.get("descriptionFooter") or yt.get("descriptionFooter") or ""
     r = cfg["render"]
     rw, rh = min(int(r["width"]), int(r["height"])), max(int(r["width"]), int(r["height"]))
+    posted = datetime.now(timezone.utc)  # the main video has just gone up
+    delays = [float(h) for h in (sc.get("publishDelayHours") or [])]
     results: list[dict] = []
     for i in range(count):
         angle, how = SHORT_ANGLES[i % len(SHORT_ANGLES)]
@@ -549,12 +566,16 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
 
             res["step"] = "youtube"
             meta = shorts_metadata(script, main_url, main_meta, sc)
+            when = publish_time(posted, delays, i)
+            if when:
+                meta["publishAt"] = when
             final = shorts_dir / f"short{i + 1}_{video.stem}.mp4"
             final.write_bytes(video.read_bytes())
             (shorts_dir / f"{final.stem}_youtube.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False),
                                                                    encoding="utf-8")
             res.update(video=final.name, youtubeTitle=meta["title"])
             res["youtubeUrl"] = upload_to_youtube(final, None, meta, cfg, sub, settings=yt)
+            res["publishAt"] = sub.get("youtubePublishAt")
             if res["youtubeUrl"]:
                 final.unlink()  # on YouTube now: no copy is kept on GitHub
             res["step"] = "done"
@@ -669,7 +690,7 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
                  ("finishedAt", "status", "topic", "stream", "course", "lessonNo", "title", "duration", "video",
                   "youtubeUrl", "step", "error")}
         if summary.get("shorts"):
-            entry["shorts"] = [{k: sh.get(k) for k in ("title", "youtubeUrl", "status", "error")}
+            entry["shorts"] = [{k: sh.get(k) for k in ("title", "youtubeUrl", "publishAt", "status", "error")}
                                for sh in summary["shorts"]]
         if summary["status"] != "success" and summary.get("step") == "youtube":
             entry["status"] = "upload_failed"

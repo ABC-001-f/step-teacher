@@ -60,7 +60,9 @@ def main() -> int:
         ("File", f"{s.get('video')} ({s.get('sizeMB')} MB)" if s.get("video") else None),
         ("YouTube", (f"{s['youtubeUrl']} ({s.get('youtubePrivacy', 'uploaded')})" if s.get("youtubeUrl")
                      else ("not uploaded (YouTube secrets not set)" if ok else None))),
-        *[(f"Short {i}", (f"{sh['youtubeUrl']} – {sh.get('title') or ''}" if sh.get("youtubeUrl")
+        *[(f"Short {i}", (f"{sh['youtubeUrl']} – {sh.get('title') or ''}"
+                          + (f" (goes public {sh['publishAt'].replace('T', ' ').rstrip('Z')} UTC)" if sh.get("publishAt") else "")
+                          if sh.get("youtubeUrl")
                           else f"not posted ({sh.get('error') or sh.get('status')})"))
           for i, sh in enumerate(s.get("shorts") or [], 1)],
         ("Gemini model", s.get("model")),

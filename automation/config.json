@@ -56,9 +56,10 @@
     "descriptionFooter": "▶ More lessons: subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.\n#StepTeacher #StepByStep #Education"
   },
   "shorts": {
-    "_help": "After the main video reaches YouTube, Gemini writes 'count' vertical Shorts (1080x1920, 50-75 s) from the same lesson. Each is a complete mini-lesson (one idea explained, one exam question solved), not an advert: big bold writing, a practice question at the end, then a short 'Full lesson' ribbon over the last seconds and the main video's link first in the description. A Short that fails never fails the run. Each upload costs ~1,600 of the 10,000 daily YouTube API units.",
+    "_help": "After the main video reaches YouTube, Gemini writes 'count' vertical Shorts (1080x1920, 50-75 s) from the same lesson. Each is a complete mini-lesson (one idea explained, one exam question solved), not an advert: big bold writing, a practice question at the end, then a short 'Full lesson' ribbon over the last seconds and the main video's link first in the description. A Short that fails never fails the run. Each upload costs ~1,600 of the 10,000 daily YouTube API units. publishDelayHours: Short 1 and Short 2 are uploaded as scheduled and go public that many hours after the main video ([] = at once).",
     "enabled": true,
     "count": 2,
+    "publishDelayHours": [3, 6],
     "maxSeconds": 178,
     "voiceRate": 8,
     "frameCheck": true,
