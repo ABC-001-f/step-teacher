@@ -339,7 +339,7 @@ def test_typed_maths_alone_never_fails_the_run(monkeypatch):
     monkeypatch.setattr(gemini, "generate",
                         lambda prompt, **kw: (_script_with({"id": "a", "type": "write", "content": "x^2"}), "m"))
     script, _, warnings = autopilot.gemini_script("p", {"scriptAttempts": 2}, "x")
-    assert script["scenes"][0]["events"][0]["type"] == "write" and "typed as text" in warnings[-1]
+    assert script["scenes"][0]["events"][0]["type"] == "write" and "maths as plain text" in warnings[-1]
 
 
 # --------------------------------------------------------------------------- scheduled Shorts
@@ -361,3 +361,50 @@ def test_shorts_are_scheduled_after_the_main_video(monkeypatch, tmp_path):
                           _shorts_cfg(descriptionFooter="short footer", publishDelayHours=[3, 6]), {"warnings": []})
     times = [m["publishAt"] for m in calls["uploads"]]
     assert len(times) == 2 and times[0] < times[1]
+
+
+# --------------------------------------------------------------------------- test-run fixes
+def _portrait(*events):
+    return {"canvas": {"width": 1080, "height": 1920}, "scenes": [{"id": "s1", "events": list(events)}]}
+
+
+def test_too_wide_flags_lines_that_run_off_a_phone_screen():
+    ok = {"id": "ok", "type": "write", "content": "bottom = ROOT", "fontSize": 110, "position": {"x": 90, "y": 300}}
+    long_eq = {"id": "q", "type": "equation", "latex": "\\text{Find E when } \\lambda = 500\\text{ nm}",
+               "fontSize": 104, "position": {"x": 90, "y": 500}}
+    long_txt = {"id": "t", "type": "text", "content": "Why does light carry energy?", "bold": True,
+                "fontSize": 110, "position": {"x": 90, "y": 700}}
+    found = autopilot.too_wide(_portrait(ok, long_eq, long_txt))
+    assert [f["path"] for f in found] == ["scenes[0].events[1]", "scenes[0].events[2]"]
+    # landscape lessons are not checked
+    assert autopilot.too_wide({"scenes": [{"events": [long_eq]}]}) == []
+
+
+def test_fraction_counts_as_its_wider_part():
+    assert autopilot._latex_chars("\\frac{1}{2}") == 1
+    assert autopilot._latex_chars("\\frac{100}{2}") == 3
+
+
+def test_second_short_is_told_what_the_first_one_taught(monkeypatch, tmp_path):
+    from app import prompts
+
+    seen = []
+    real = prompts.shorts_prompt
+    monkeypatch.setattr(prompts, "shorts_prompt", lambda *a, **k: seen.append(a) or real(*a, **k))
+    _fake_short_pipeline(monkeypatch, tmp_path)
+    autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": []}, None,
+                          _shorts_cfg(descriptionFooter="short footer"), {"warnings": []})
+    assert seen[0][-1] == [] and seen[1][-1] == ["Short title 1: Quick trick."]
+    assert "DIFFERENT idea" in real({"title": "L", "scenes": []}, "a", "b", made=["Short title 1: Quick trick."])
+
+
+def test_narration_retries_wait_longer_each_time(monkeypatch):
+    from app import narration
+
+    results = [{"generated": 0, "skipped": 0, "failed": [{"id": "e1", "error": "1006"}]}] * 3 + \
+              [{"generated": 1, "skipped": 0, "failed": []}]
+    calls, waits = iter(results), []
+    monkeypatch.setattr(narration, "generate", lambda pid: next(calls))
+    monkeypatch.setattr(autopilot.time, "sleep", waits.append)
+    autopilot.narrate("p", {"narrationAttempts": 6, "narrationRetrySeconds": 30})
+    assert waits == [30, 60, 90]

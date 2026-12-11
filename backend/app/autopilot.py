@@ -34,7 +34,8 @@ DEFAULT_CONFIG = {
     "notes": "",
     "render": {"width": 1920, "height": 1080, "fps": 30, "crf": 20},
     "scriptAttempts": 3,
-    "narrationAttempts": 3,
+    "narrationAttempts": 6,
+    "narrationRetrySeconds": 30,
     "renderTimeoutMinutes": 300,
     "scheme": {"enabled": True, "rotation": []},
     "frameCheck": {"enabled": True, "maxFrames": 14, "fix": True, "maxFixScenes": 4},
@@ -239,9 +240,83 @@ def maths_as_text(script: dict) -> list[dict]:
     return out
 
 
+def _latex_chars(latex: str) -> float:
+    """Rough printed width of LaTeX in characters (a fraction counts as its wider part, exponents
+    as smaller); enough to catch lines that cannot fit a phone screen."""
+    s = latex
+    for _ in range(6):  # innermost first
+        s2 = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}",
+                    lambda m: max(m.group(1), m.group(2), key=len), s)
+        s2 = re.sub(r"\\sqrt(\[[^\]]*\])?\{([^{}]*)\}", lambda m: "~" + m.group(2), s2)
+        s2 = re.sub(r"\\(?:text|mathrm|mathbf|textbf|operatorname)\{([^{}]*)\}", lambda m: m.group(1), s2)
+        s2 = re.sub(r"[\^_]\{([^{}]*)\}", lambda m: "'" * -(-len(m.group(1)) * 6 // 10), s2)
+        if s2 == s:
+            break
+        s = s2
+    s = re.sub(r"\\(left|right|displaystyle|,|;|!|quad|qquad)", "", s)
+    s = re.sub(r"\\[a-zA-Z]+", "x", s)  # \times, \lambda, ... = one symbol
+    s = re.sub(r"[{}\s]", "", s)  # braces take no room; spaces are added by TeX around operators anyway
+    return len(s) + 1.0 * len(re.findall(r"[=+\-<>]|x", s))  # TeX puts space around operators
+
+
+def _text_em(line: str) -> float:
+    """Rough width of handwritten/typeset text in em: capitals are much wider than small letters."""
+    em = 0.0
+    for ch in line:
+        if ch.isupper():
+            em += 0.72
+        elif ch.isdigit():
+            em += 0.55
+        elif ch.isspace() or ch in ".,:;!'|()":
+            em += 0.3
+        else:
+            em += 0.5
+    return em
+
+
+def too_wide(script: dict) -> list[dict]:
+    """Portrait (Shorts) only: lines that would run past the right edge of the phone screen, in the
+    validator's error format. Widths are estimates, checked against rendered Shorts (within ~10%)."""
+    canvas = script.get("canvas") or {}
+    w, h = int(canvas.get("width", 1920)), int(canvas.get("height", 1080))
+    if h <= w:
+        return []
+    right = w - 150  # YouTube's like/comment buttons cover the right edge
+    out: list[dict] = []
+    for i, sc in enumerate(script.get("scenes") or []):
+        for j, ev in enumerate(sc.get("events") or []):
+            t = ev.get("type")
+            x = float((ev.get("position") or {}).get("x") or 0)
+            if t in ("write", "text"):
+                size = float(ev.get("fontSize") or (72 if t == "write" else 48))
+                if t == "text" and ev.get("maxWidth"):
+                    width = float(ev["maxWidth"])
+                else:
+                    longest = max((_text_em(line) for line in str(ev.get("content") or "").split("\n")), default=0)
+                    width = longest * size * (1.05 if t == "text" and ev.get("bold") else 1.0)
+            elif t == "equation":
+                size = float(ev.get("fontSize") or 64)
+                latex = ev.get("latex") or "".join(p.get("latex", "") for p in ev.get("parts") or [])
+                width = _latex_chars(latex) * size * 0.6  # KaTeX glyphs are wider than handwriting
+            else:
+                continue
+            if x + width > right:
+                out.append({"path": f"scenes[{i}].events[{j}]", "message": (
+                    f"event {ev.get('id')!r} is about {x + width:.0f} px wide on a {w} px phone screen, so it runs off "
+                    f"the right edge (everything must end before x = {right}). Split it into shorter lines (one event per "
+                    "line, moving the lines below down) or use a smaller fontSize (not under 80).")})
+    return out
+
+
+def script_problems(script: dict) -> list[dict]:
+    """Problems Gemini is asked to fix before anything is rendered."""
+    return maths_as_text(script) + too_wide(script)
+
+
 def gemini_script(prompt: str, cfg: dict, what: str) -> tuple[dict, str, list[str]]:
-    """Ask Gemini for a script; on validation errors (or maths typed as text) ask it to repair its
-    own answer. Typed maths alone never fails the run: the last answer is then kept with a warning."""
+    """Ask Gemini for a script; on validation errors (or maths typed as text, or Shorts lines too wide)
+    ask it to repair its own answer. Those layout problems alone never fail the run: the last answer
+    is then kept with a warning."""
     from . import gemini
     from .normalize import validate
     from .prompts import fix_prompt
@@ -253,14 +328,15 @@ def gemini_script(prompt: str, cfg: dict, what: str) -> tuple[dict, str, list[st
         text, model = gemini.generate(prompt, log=log)
         report = validate(text)
         if report.ok and report.script:
-            typed = maths_as_text(report.script)
-            if not typed:
+            problems = script_problems(report.script)
+            if not problems:
                 return report.script, model, report.warnings
             if attempt == attempts:
                 return report.script, model, report.warnings + [
-                    f"{what}: maths typed as text in {len(typed)} event(s), e.g. {typed[0]['path']}"]
-            log(f"Script types maths as text in {len(typed)} event(s); asking Gemini to use equations")
-            prompt = fix_prompt(text, typed)
+                    f"{what}: {len(problems)} layout/notation problem(s) left, e.g. {problems[0]['message'][:120]}"]
+            log(f"Script has {len(problems)} problem(s) (maths typed as text / lines too wide); asking Gemini to fix them: "
+                + "; ".join(p["message"][:90] for p in problems[:3]))
+            prompt = fix_prompt(text, problems)
             continue
         last_errors = report.errors
         log(f"Script failed validation ({len(report.errors)} error(s)): "
@@ -287,14 +363,18 @@ def create_project(script: dict) -> tuple[str, list[str]]:
 def narrate(pid: str, cfg: dict) -> dict:
     from . import narration
 
+    # The free Edge voice service sometimes drops connections for a minute or two: wait longer each time
+    # (30 s, 60 s, 90 s, ...). Lines that are already made are kept, so a retry only redoes the failed ones.
     res: dict = {}
-    for attempt in range(1, int(cfg["narrationAttempts"]) + 1):
+    attempts, wait = int(cfg["narrationAttempts"]), float(cfg.get("narrationRetrySeconds", 30))
+    for attempt in range(1, attempts + 1):
         res = narration.generate(pid)
         log(f"Narration: {res['generated']} generated, {res['skipped']} skipped, {len(res['failed'])} failed")
         if not res["failed"]:
             return res
-        if attempt < int(cfg["narrationAttempts"]):
-            time.sleep(10 * attempt)
+        if attempt < attempts:
+            log(f"Narration: {len(res['failed'])} line(s) failed; trying again in {wait * attempt:.0f} s")
+            time.sleep(wait * attempt)
     raise RuntimeError("narration failed for: " + "; ".join(f"{f['id']}: {f['error']}" for f in res["failed"][:5]))
 
 
@@ -539,7 +619,8 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
         res: dict = {"n": i + 1, "angle": angle, "status": "failed", "step": "script"}
         sub: dict = {"warnings": []}
         try:
-            script, model, _ = gemini_script(shorts_prompt(main_data, angle, how, level, cfg.get("notes")),
+            made = [f"{r['title']}: {r.get('teaches') or ''}".strip(": ") for r in results if r.get("title")]
+            script, model, _ = gemini_script(shorts_prompt(main_data, angle, how, level, cfg.get("notes"), made),
                                              cfg, f"Short {i + 1} ({angle})")
             script["canvas"] = {**(script.get("canvas") or {}), "width": 1080, "height": 1920}
             script.setdefault("defaults", {})["rate"] = int(sc.get("voiceRate", 8))
@@ -547,7 +628,7 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
             ribbon = shorts_ribbon(main_meta["title"], sc)
             if ribbon:
                 script["promo"] = ribbon
-            res.update(title=script.get("title"), model=model)
+            res.update(title=script.get("title"), model=model, teaches=script.get("description") or "")
 
             res["step"] = "project"
             pid, _ = create_project(script)

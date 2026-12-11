@@ -253,7 +253,7 @@ SHORT_ANGLES = [
 
 
 def shorts_prompt(main_script: dict, angle: str, angle_how: str, level: str | None = None,
-                  notes: str | None = None) -> str:
+                  notes: str | None = None, made: list[str] | None = None) -> str:
     """Prompt for one vertical YouTube Short cut from a finished lesson (same JSON script format)."""
     outline = []
     for i, sc in enumerate(main_script.get("scenes") or []):
@@ -273,6 +273,11 @@ def shorts_prompt(main_script: dict, angle: str, angle_how: str, level: str | No
         f"Audience level: {(level or 'beginner').strip()}.",
         "THE FULL LESSON (what the teacher says in each scene):\n" + "\n".join(outline),
     ]
+    if made:
+        parts.append(
+            "SHORTS ALREADY MADE FROM THIS LESSON (do NOT repeat them): \n" + "\n".join(f"- {m}" for m in made)
+            + "\nThis Short must teach a DIFFERENT idea or a different part of the lesson, with a different example "
+            "and a clearly different title. Viewers who saw the other Short must learn something new here.")
     if notes and notes.strip():
         parts.append("EXTRA INSTRUCTIONS FROM THE TEACHER:\n" + notes.strip())
     parts += [
