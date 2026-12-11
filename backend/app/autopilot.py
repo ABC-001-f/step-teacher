@@ -463,19 +463,18 @@ DEFAULT_RIBBON = {
     "name": "▶ FULL LESSON",
     "subtitle": "on Step Teacher",
     "icon": "branding/logo-800.png",
-    "start": 1.5,
-    "every": 20,
-    "show": 15,
+    "atEnd": True,  # once, after the teaching: the Short is a lesson, not an advert
+    "show": 8,
 }
 
 
 def shorts_ribbon(main_title: str, sc: dict) -> dict | None:
-    """The "Full lesson" ribbon at the top of a Short (sends viewers to the main video)."""
+    """The "Full lesson" ribbon at the top of a Short, shown once over its last seconds."""
     ribbon = {**DEFAULT_RIBBON, **(sc.get("ribbon") or {})}
     ribbon["position"] = "top"
     ribbon.setdefault("messages", None)
     if not ribbon["messages"]:
-        ribbon["messages"] = [main_title, "Every step explained in the full video", "Link in the description"]
+        ribbon["messages"] = [f"Full lesson: {main_title}", "Link in the description"]
     return promo_banner({"banner": ribbon})
 
 

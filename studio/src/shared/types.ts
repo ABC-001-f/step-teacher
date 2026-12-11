@@ -212,6 +212,8 @@ export interface Promo {
   show?: number;
   /** "top" for Shorts, where YouTube's title and buttons cover the bottom of the screen */
   position?: 'bottom' | 'top';
+  /** show once, over the last `show` seconds (Shorts: after the teaching is done) */
+  atEnd?: boolean;
 }
 
 /** Output settings for preview/render (may differ from the script canvas). */

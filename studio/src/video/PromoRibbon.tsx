@@ -1,6 +1,7 @@
 // App ribbon at the very bottom of the video: icon + app name + "Free on Google Play" and a
 // scrolling (marquee) line of messages. It slides up, stays `show` seconds, and slides away.
-// With position "top" (Shorts: the "Full lesson" ribbon) it is bigger and slides down from the top.
+// With position "top" (Shorts: the "Full lesson" ribbon) it is bigger and slides down from the top;
+// with atEnd it appears only once, over the last `show` seconds.
 //
 // Timing (see promoStartTimes): first at `start`, then every `every` seconds; an appearance
 // that would overlap the Like & Subscribe card (SubscribeCta) is moved after it, or dropped.
@@ -13,6 +14,7 @@ const YELLOW = '#FFD43B';
 
 export function promoStartTimes(duration: number, promo: Promo): number[] {
   const show = Math.min(promo.show ?? 12, duration);
+  if (promo.atEnd) return duration > 0 ? [Math.max(0, duration - show)] : []; // once, over the last `show` seconds
   const every = Math.max(20, promo.every ?? 150);
   // a ribbon at the top never covers the Like & Subscribe card (bottom), so it needs no room for it
   const cta = promo.position === 'top' ? [] : ctaStartTimes(duration).map((t) => [t - 0.5, t + CTA_SECONDS + 0.5] as const);

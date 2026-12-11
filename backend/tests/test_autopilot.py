@@ -268,7 +268,7 @@ def test_shorts_link_to_main_video_and_take_no_storage(monkeypatch, tmp_path):
         assert "#shorts" in meta["description"] and "shorts" in meta["tags"]
     for script in made:  # portrait canvas and the "full lesson" ribbon at the top
         assert script["canvas"]["width"] == 1080 and script["canvas"]["height"] == 1920
-        assert script["promo"]["position"] == "top" and script["promo"]["messages"][0] == "Main lesson"
+        assert script["promo"]["position"] == "top" and script["promo"]["atEnd"] and "Main lesson" in script["promo"]["messages"][0]
     assert not list((tmp_path / "out" / "shorts").glob("*.mp4"))  # uploaded files are deleted
 
 

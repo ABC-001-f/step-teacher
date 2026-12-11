@@ -1,7 +1,8 @@
 // "Like" + "Subscribe" call-to-action overlay, shown at the bottom-centre of the video.
 //
 // Timing (see ctaStartTimes): every 3 minutes (3:00, 6:00, ...) for videos of 3 minutes or
-// longer; shorter videos show it twice — in the middle and at the very end.
+// longer; shorter videos show it twice — in the middle and at the very end. Portrait videos (Shorts)
+// show it only at the end, so it never interrupts the teaching.
 import React from 'react';
 import { AbsoluteFill, Easing, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
@@ -150,7 +151,7 @@ const CtaCard: React.FC<{ len: number }> = ({ len }) => {
           position: 'absolute',
           left: (width - cardW) / 2,
           // portrait (Shorts): stay above YouTube's title and buttons, which cover the bottom of the screen
-          bottom: height > width ? height * 0.27 : 34 * s,
+          bottom: height > width ? height * 0.245 : 34 * s, // Shorts: in the strip below the board (y 1300-1450)
           width: cardW,
           height: H + pad * 2,
           transform: `translateY(${rise}px) scale(${0.85 + 0.15 * shown})`,
@@ -211,10 +212,10 @@ const CtaCard: React.FC<{ len: number }> = ({ len }) => {
 
 /** All appearances of the call-to-action over the whole video. */
 export const SubscribeCta: React.FC<{ durationInFrames: number }> = ({ durationInFrames }) => {
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const duration = durationInFrames / fps;
   const len = Math.min(CTA_SECONDS, duration);
-  const starts = ctaStartTimes(duration);
+  const starts = height > width ? (duration > 0 ? [Math.max(0, duration - len)] : []) : ctaStartTimes(duration);
   return (
     <>
       {starts.map((t) => {

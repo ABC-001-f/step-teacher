@@ -677,6 +677,7 @@ class Promo(Model):
     every: float = Field(150, ge=20)
     show: float = Field(12, ge=3, le=60)
     position: Literal["bottom", "top"] = "bottom"  # "top" for Shorts (YouTube's buttons cover the bottom)
+    atEnd: bool = False  # show once, over the last `show` seconds (Shorts: after the teaching)
 
 
 class Script(Model):
