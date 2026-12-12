@@ -179,13 +179,14 @@ Never commit `client_secret.json` or the token, and delete the JSON file when yo
 
 ## Running it
 
-- **Automatically:** every day at 06:00 and 18:00 UTC: 1 video + 2 Shorts each time, so 6
-  uploads a day. GitHub often starts scheduled runs late (sometimes by hours). To pause the
-  schedule once (for example after a manual test run, to stay inside the YouTube upload quota),
-  set `"skipScheduledUntil"` in `config.json` to a UTC time: scheduled runs that start before it
-  are skipped. After that time the normal schedule continues. Manual runs always run. To change the
-  times, edit the `cron:` line in the workflow, but more runs a day would go over the YouTube
-  upload quota.
+- **Automatically:** two slots a day, at 06:07 and 18:07 UTC (07:07 and 19:07 in Nigeria):
+  1 video + 2 Shorts each time, so 6 uploads a day. GitHub often starts scheduled runs late
+  (sometimes by hours) or skips them, so each slot also has two backup triggers, 2 and 4 hours
+  later. `automation/gate.py` lets only one of them make a video: a scheduled run is skipped if a
+  video already reached YouTube in the last 6 hours, or if 2 already did in the current YouTube
+  quota day (which resets at midnight Pacific time). A run that failed before its video reached
+  YouTube does not count, so the next backup tries again. Manual runs always run (and count).
+  More slots a day would go over the YouTube upload quota.
 - **By hand:** open **Actions → Autopilot video → Run workflow**. You can type a topic or leave
   it empty.
 - **To download the video:** open the run and look under **Artifacts**. The e-mail links to

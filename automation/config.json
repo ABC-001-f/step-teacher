@@ -33,8 +33,6 @@
     "fps": 30,
     "crf": 20
   },
-  "skipScheduledUntil": "2026-12-12T03:00:00Z",
-  "_skipScheduledUntil": "One-off pause: scheduled runs that start before this UTC time are skipped (e.g. after a manual test run, to stay inside the YouTube upload quota). Manual runs always go ahead. Leave empty, or let the time pass, for the normal schedule.",
   "scriptAttempts": 3,
   "narrationAttempts": 6,
   "narrationRetrySeconds": 30,

@@ -9,7 +9,11 @@ name: Autopilot video
 
 on:
   schedule:
-    - cron: "0 6,18 * * *" # 06:00 and 18:00 UTC (07:00 and 19:00 in Nigeria): 1 video + 2 Shorts each, 6 uploads a day
+    # Two slots a day, 1 video + 2 Shorts each (6 uploads a day). GitHub often starts scheduled runs late
+    # or drops them, so each slot has a main time plus two backups; automation/gate.py lets only the
+    # first one that gets through make a video. Minute 7 avoids GitHub's busiest time (the top of the hour).
+    - cron: "7 6,18 * * *" # main: 06:07 and 18:07 UTC (07:07 and 19:07 in Nigeria)
+    - cron: "7 8,10,20,22 * * *" # backups: 2 and 4 hours later, used only if the slot has no video yet
   workflow_dispatch:
     inputs:
       topic:
@@ -29,9 +33,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # One-off pause: a scheduled run that starts before "skipScheduledUntil" (automation/config.json,
-  # a UTC time) is skipped, e.g. after a manual test run, to stay inside the YouTube upload quota.
-  # Once that time has passed it has no effect. Manual runs always go ahead.
+  # Scheduled runs make a video only if this slot has none yet and the YouTube quota day has room
+  # (automation/gate.py, which reads automation/history.json). Manual runs always go ahead.
   gate:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -40,27 +43,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # the latest history, not the commit the run was queued on (an earlier run may have just finished)
+          ref: ${{ github.event.repository.default_branch }}
           sparse-checkout: automation
       - id: check
         env:
           EVENT: ${{ github.event_name }}
-        run: |
-          python3 - <<'EOF'
-          import json, os
-          from datetime import datetime, timezone
-          go = True
-          if os.environ["EVENT"] == "schedule":
-              try:
-                  until = json.load(open("automation/config.json", encoding="utf-8")).get("skipScheduledUntil") or ""
-                  until = datetime.fromisoformat(until.replace("Z", "+00:00")) if until else None
-              except (OSError, ValueError):
-                  until = None
-              if until and datetime.now(timezone.utc) < until:
-                  go = False
-                  print(f"Skipped: scheduled runs are paused until {until:%Y-%m-%d %H:%M} UTC (skipScheduledUntil).")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-              fh.write(f"go={'true' if go else 'false'}\n")
-          EOF
+        run: python3 automation/gate.py
 
   make-video:
     needs: gate
