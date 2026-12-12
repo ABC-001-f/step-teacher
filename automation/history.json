@@ -168,5 +168,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-12T21:21:16+00:00",
+    "status": "success",
+    "topic": "Rounding whole numbers to the nearest ten, hundred and thousand",
+    "stream": "junior",
+    "course": "Junior Secondary Maths 1",
+    "lessonNo": 2,
+    "title": "Rounding Whole Numbers to the Nearest 10, 100 and 1000",
+    "duration": 225.2,
+    "video": "rounding-whole-numbers-to-the-nearest-10_1920x1080_30fps_20261212-205656.mp4",
+    "youtubeUrl": "https://youtu.be/_oqyzOGghZc",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Why Rounding to the Nearest 10 Works",
+        "youtubeUrl": "https://youtube.com/shorts/bA_19yWaH5k",
+        "publishAt": "2026-12-13T00:06:53Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Exam Trick: Round 2,971 to Nearest 100",
+        "youtubeUrl": "https://youtube.com/shorts/EtOLTwwOm4U",
+        "publishAt": "2026-12-13T03:06:53Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
