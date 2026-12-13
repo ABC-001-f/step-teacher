@@ -228,5 +228,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-13T21:57:05+00:00",
+    "status": "success",
+    "topic": "Solving exponential equations by making the bases the same",
+    "stream": "senior",
+    "course": "Senior Secondary Maths 1",
+    "lessonNo": 2,
+    "title": "Solving Exponential Equations by Making the Bases the Same",
+    "duration": 262.1,
+    "video": "solving-exponential-equations-by-making_1920x1080_30fps_20261213-212901.mp4",
+    "youtubeUrl": "https://youtu.be/is9ICyBDX80",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Solving Exponential Equations: Common Base Method",
+        "youtubeUrl": "https://youtube.com/shorts/c3GW9qP8LWA",
+        "publishAt": "2026-12-14T00:39:32Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Solve Exponential Equations: The Exam Trap",
+        "youtubeUrl": "https://youtube.com/shorts/9jBT5zcJng4",
+        "publishAt": "2026-12-14T03:39:32Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
