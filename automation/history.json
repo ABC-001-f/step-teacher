@@ -198,5 +198,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-13T10:14:47+00:00",
+    "status": "success",
+    "topic": "Converting units and using prefixes from nano to giga with worked examples",
+    "stream": "physics",
+    "course": "Senior Secondary Physics 1",
+    "lessonNo": 2,
+    "title": "Unit Prefixes from Nano to Giga: Converting Units",
+    "duration": 277.8,
+    "video": "unit-prefixes-from-nano-to-giga-converti_1920x1080_30fps_20261213-093733.mp4",
+    "youtubeUrl": "https://youtu.be/V3FATUb80y4",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "How to Convert Unit Prefixes in Physics",
+        "youtubeUrl": "https://youtube.com/shorts/aD01-zGxg8I",
+        "publishAt": "2026-12-13T12:48:57Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Converting Squared Units: cm² to m²",
+        "youtubeUrl": "https://youtube.com/shorts/0cO3X5pmM8Y",
+        "publishAt": "2026-12-13T15:48:57Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
