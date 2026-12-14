@@ -258,5 +258,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-14T19:55:53+00:00",
+    "status": "success",
+    "topic": "Changes of state: heating and cooling curves interpreted step by step",
+    "stream": "chemistry",
+    "course": "Senior Secondary Chemistry 1",
+    "lessonNo": 2,
+    "title": "Heating and Cooling Curves Explained Step by Step",
+    "duration": 245.5,
+    "video": "heating-and-cooling-curves-explained-ste_1920x1080_30fps_20261214-192223.mp4",
+    "youtubeUrl": "https://youtu.be/hSezHQ0zrdI",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Why Doesn't Melting Ice Get Hotter?",
+        "youtubeUrl": "https://youtube.com/shorts/Pl05GfEEdVw",
+        "publishAt": "2026-12-14T21:30:48Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Solve an Exam Question on Cooling Curves",
+        "youtubeUrl": "https://youtube.com/shorts/pym2n6eFzZ4",
+        "publishAt": "2026-12-14T23:30:48Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
