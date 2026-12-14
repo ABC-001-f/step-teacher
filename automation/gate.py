@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-RECENT_HOURS = 6
+RECENT_HOURS = 4  # slots are 6 h apart: shorter than that, longer than a slot's backups (4 h)
 MAX_PER_QUOTA_DAY = 2  # 1 video + 2 Shorts each: 6 uploads a quota day
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")
 HISTORY = Path(__file__).resolve().parent / "history.json"

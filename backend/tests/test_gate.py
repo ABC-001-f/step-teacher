@@ -22,6 +22,10 @@ def test_backup_skips_when_slot_already_done():
     assert not go and "slot is done" in reason
 
 
+def test_next_slot_runs_after_previous_slot():
+    assert gate.decide("schedule", [ok(5.4)], NOW)[0]  # 10:07 slot finished at 10:45, now the 16:07 slot
+
+
 def test_backup_runs_when_main_was_dropped_or_failed():
     assert gate.decide("schedule", [ok(14)], NOW)[0]  # last video was the previous slot
     assert gate.decide("schedule", [ok(14), ok(1, url=None)], NOW)[0]  # failed before upload

@@ -55,8 +55,8 @@ Things to know:
   **Related video** to the main video. The YouTube API cannot set it (or pin comments), so the
   run e-mail gives a direct YouTube Studio link for each Short: open it, choose the main video
   under **Related video**, and click **Save** (about 20 seconds each).
-- **Scheduled release:** Short 1 goes public 3 hours after the main video and Short 2 after 6 hours
-  (`"publishDelayHours": [3, 6]`; `[]` posts them at once). They are uploaded right away as
+- **Scheduled release:** Short 1 goes public 2 hours after the main video and Short 2 after 4 hours
+  (`"publishDelayHours": [2, 4]`; `[]` posts them at once). They are uploaded right away as
   scheduled videos, so the run does not wait. If YouTube does not keep the publish time
   (apps it has not audited can only upload private videos), the e-mail says so, and you can
   publish the Short in YouTube Studio.
@@ -179,11 +179,12 @@ Never commit `client_secret.json` or the token, and delete the JSON file when yo
 
 ## Running it
 
-- **Automatically:** two slots a day, at 06:07 and 18:07 UTC (07:07 and 19:07 in Nigeria):
+- **Automatically:** two slots a day, at 10:07 and 16:07 UTC (11:07 and 17:07 in Nigeria), so videos and Shorts
+  are up before students' after-school and evening peak (about 4-10 pm):
   1 video + 2 Shorts each time, so 6 uploads a day. GitHub often starts scheduled runs late
   (sometimes by hours) or skips them, so each slot also has two backup triggers, 2 and 4 hours
   later. `automation/gate.py` lets only one of them make a video: a scheduled run is skipped if a
-  video already reached YouTube in the last 6 hours, or if 2 already did in the current YouTube
+  video already reached YouTube in the last 4 hours, or if 2 already did in the current YouTube
   quota day (which resets at midnight Pacific time). A run that failed before its video reached
   YouTube does not count, so the next backup tries again. Manual runs always run (and count).
   More slots a day would go over the YouTube upload quota.
