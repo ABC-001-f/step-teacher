@@ -288,5 +288,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-15T15:32:44+00:00",
+    "status": "success",
+    "topic": "Composite functions f(g(x)) and finding their domains",
+    "stream": "advanced",
+    "course": "Precalculus & Further Algebra",
+    "lessonNo": 2,
+    "title": "Composite Functions f(g(x)) and Their Domains",
+    "duration": 232.2,
+    "video": "composite-functions-f-g-x-and-their-doma_1920x1080_30fps_20261215-150218.mp4",
+    "youtubeUrl": "https://youtu.be/ZQRTg9gvWb8",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Composite Functions f(g(x)) Explained",
+        "youtubeUrl": "https://youtube.com/shorts/R9csUQUmpx4",
+        "publishAt": "2026-12-15T17:17:31Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": null,
+        "youtubeUrl": null,
+        "publishAt": null,
+        "status": "failed",
+        "error": "GeminiError: Gemini failed after 8 attempt(s): gemini-flash-latest: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      }
+    ]
   }
 ]
