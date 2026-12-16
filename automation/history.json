@@ -362,5 +362,35 @@
     "youtubeUrl": null,
     "step": "narration",
     "error": "RuntimeError: narration failed for: u3: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
+  },
+  {
+    "finishedAt": "2026-12-16T22:13:10+00:00",
+    "status": "success",
+    "topic": "Dimensional analysis to derive formulas: period of a pendulum and drag force",
+    "stream": "physics-university",
+    "course": "University Mechanics",
+    "lessonNo": 2,
+    "title": "Dimensional Analysis: Deriving Formulas for a Pendulum and Drag Force",
+    "duration": 382.0,
+    "video": "dimensional-analysis-deriving-formulas-f_1920x1080_30fps_20261216-212148.mp4",
+    "youtubeUrl": "https://youtu.be/cR5dGk9Nqbw",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Why Pendulum Mass Doesn't Matter",
+        "youtubeUrl": "https://youtube.com/shorts/U4GfUOOxRtQ",
+        "publishAt": "2026-12-16T23:35:04Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Why Drag Force Depends on Speed Squared",
+        "youtubeUrl": "https://youtube.com/shorts/vhNCzNGuT8U",
+        "publishAt": "2026-12-17T01:35:04Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
