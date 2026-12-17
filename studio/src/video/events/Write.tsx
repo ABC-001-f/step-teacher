@@ -3,7 +3,7 @@
 import type { Font } from 'opentype.js';
 import React, { useMemo } from 'react';
 import type { Segment, WriteEvent } from '../../shared/types';
-import { SYMBOL_FALLBACK_FONT, useFont } from '../fonts';
+import { SYMBOL_FALLBACK_FONTS, useFont } from '../fonts';
 import { glyphProgress, layoutText, layoutWrite, missingChars, type TextLayout, writingSchedule } from '../handwriting';
 import { fmt, penEase, sub } from '../draw';
 import { color, handwritingFont, type EventProps, type RenderCtx, sid, svgLayerStyle } from './common';
@@ -77,12 +77,16 @@ export const HandwrittenText: React.FC<HandwrittenTextProps> = ({ layout, progre
   );
 };
 
-/** Hook: the handwriting font (+ optional symbol fallback when the text needs it). */
-export function useHandwritingFonts(fontName: string, text: string, apiBase: string): { font: Font | null; fallback: Font | null } {
+/** Hook: the handwriting font (+ the symbol fallback fonts, in order, when the text needs them). */
+export function useHandwritingFonts(fontName: string, text: string, apiBase: string): { font: Font | null; fallbacks: (Font | null)[] } {
   const font = useFont(fontName, apiBase);
   const needsFallback = useMemo(() => (font ? missingChars(font, text).length > 0 : false), [font, text]);
-  const fallback = useFont(needsFallback && fontName !== SYMBOL_FALLBACK_FONT ? SYMBOL_FALLBACK_FONT : null, apiBase, false);
-  return { font, fallback };
+  const want = (n: string) => (needsFallback && fontName !== n ? n : null);
+  // one hook per fallback font (the list is a constant, so the hook order never changes)
+  const f0 = useFont(want(SYMBOL_FALLBACK_FONTS[0]), apiBase, false);
+  const f1 = useFont(want(SYMBOL_FALLBACK_FONTS[1]), apiBase, false);
+  const fallbacks = useMemo(() => [f0, f1], [f0, f1]);
+  return { font, fallbacks };
 }
 
 export function segmentColors(segments: Segment[] | null | undefined, base: string, ctx: RenderCtx): string[] {
@@ -92,8 +96,8 @@ export function segmentColors(segments: Segment[] | null | undefined, base: stri
 }
 
 export const Write: React.FC<EventProps<WriteEvent>> = ({ ev, progress, ctx }) => {
-  const { font, fallback } = useHandwritingFonts(handwritingFont(ctx, ev.font), ev.content, ctx.apiBase);
-  const layout = useMemo(() => (font ? layoutWrite(ev, font, [fallback]) : null), [ev, font, fallback]);
+  const { font, fallbacks } = useHandwritingFonts(handwritingFont(ctx, ev.font), ev.content, ctx.apiBase);
+  const layout = useMemo(() => (font ? layoutWrite(ev, font, fallbacks) : null), [ev, font, fallbacks]);
   if (!layout) return null;
   const colors = segmentColors(ev.segments, ev.color, ctx);
   return (

@@ -1,7 +1,7 @@
 // `text` events: typeset text with fade / typewriter / wipe / handwriting animations.
 import React, { useMemo } from 'react';
 import type { TextEvent } from '../../shared/types';
-import { useCssFont } from '../fonts';
+import { SYMBOL_FALLBACK_FONTS, useCssFont } from '../fonts';
 import { layoutText } from '../handwriting';
 import { color, type EventProps, sid, svgLayerStyle } from './common';
 import { HandwrittenText, useHandwritingFonts } from './Write';
@@ -11,7 +11,7 @@ const LINE_HEIGHT = 1.25;
 const HandwritingText: React.FC<EventProps<TextEvent>> = ({ ev, progress, ctx }) => {
   // handwriting animation: the given font, else the lesson's handwriting font
   const fontName = ev.font || ctx.script.defaults?.font || 'Ink Free';
-  const { font, fallback } = useHandwritingFonts(fontName, ev.content, ctx.apiBase);
+  const { font, fallbacks } = useHandwritingFonts(fontName, ev.content, ctx.apiBase);
   const layout = useMemo(
     () =>
       font
@@ -23,10 +23,10 @@ const HandwritingText: React.FC<EventProps<TextEvent>> = ({ ev, progress, ctx })
             lineHeight: LINE_HEIGHT,
             align: ev.align,
             maxWidth: ev.maxWidth,
-            fallbacks: [fallback],
+            fallbacks,
           })
         : null,
-    [font, fallback, ev.content, ev.position.x, ev.position.y, ev.fontSize, ev.align, ev.maxWidth],
+    [font, fallbacks, ev.content, ev.position.x, ev.position.y, ev.fontSize, ev.align, ev.maxWidth],
   );
   if (!layout) return null;
   return (
@@ -45,6 +45,9 @@ const HandwritingText: React.FC<EventProps<TextEvent>> = ({ ev, progress, ctx })
 const CssText: React.FC<EventProps<TextEvent>> = ({ ev, progress, ctx }) => {
   const fontName = ev.font || ctx.script.defaults?.textFont || 'Segoe UI';
   useCssFont(fontName, ctx.apiBase);
+  // symbols the text font lacks (∧ ∨ → ≡ ∀ ...) fall back to these instead of showing as boxes
+  useCssFont(SYMBOL_FALLBACK_FONTS[0], ctx.apiBase);
+  useCssFont(SYMBOL_FALLBACK_FONTS[1], ctx.apiBase);
   const anim = ev.animation ?? 'fade';
   const translateX = ev.align === 'center' ? '-50%' : ev.align === 'right' ? '-100%' : '0';
   const style: React.CSSProperties = {
@@ -52,7 +55,7 @@ const CssText: React.FC<EventProps<TextEvent>> = ({ ev, progress, ctx }) => {
     left: ev.position.x,
     top: ev.position.y,
     transform: `translateX(${translateX})`,
-    fontFamily: `"${fontName}", "Segoe UI", sans-serif`,
+    fontFamily: `"${fontName}", "Segoe UI", ${SYMBOL_FALLBACK_FONTS.map((n) => `"${n}"`).join(", ")}, sans-serif`,
     fontSize: ev.fontSize,
     fontWeight: ev.bold ? 700 : 400,
     lineHeight: LINE_HEIGHT,

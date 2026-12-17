@@ -8,7 +8,7 @@ import { normalizeScript } from './normalize';
 import { penEase } from './draw';
 import { type RenderCtx, sid } from './events/common';
 import { useKatexFonts } from './events/Equation';
-import { SYMBOL_FALLBACK_FONT, useFont } from './fonts';
+import { SYMBOL_FALLBACK_FONTS, useFont } from './fonts';
 import { eventLocalBox, getEventBox, locateEvent, resolveAsset } from './layout';
 import { type ComposedFx, composeEffects, emptyFx } from './effects/compose';
 import { EffectLayer } from './effects/EffectLayer';
@@ -171,7 +171,7 @@ const KatexGate: React.FC<{ onReady: () => void }> = ({ onReady }) => {
 export function scriptFonts(script: Script): string[] {
   const names = new Set<string>([script.defaults?.font || 'Ink Free']);
   // symbol fallback for non-ASCII characters (π, √, →, ...) missing in handwriting fonts
-  if (/[^\x00-\xff]/.test(JSON.stringify(script.scenes ?? []))) names.add(SYMBOL_FALLBACK_FONT);
+  if (/[^\x00-\xff]/.test(JSON.stringify(script.scenes ?? []))) SYMBOL_FALLBACK_FONTS.forEach((n) => names.add(n));
   const walk = (evs: LessonEvent[]) => {
     for (const ev of evs) {
       if (ev.type === 'write' && ev.font) names.add(ev.font);

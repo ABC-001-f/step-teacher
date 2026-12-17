@@ -3,7 +3,7 @@
 import type {
   Box, DiagramEvent, DiagramNode, EquationEvent, GraphEvent, LessonEvent, Point, Script, TextEvent, WriteEvent,
 } from '../shared/types';
-import { getCachedFont, SYMBOL_FALLBACK_FONT } from './fonts';
+import { getCachedFont, getSymbolFallbacks } from './fonts';
 import { estimateTextBox, layoutText, layoutWrite } from './handwriting';
 import { EQUATION_PART_GAP_EM, equationParts, katexFontsReady, measureEquation } from './equationMeasure';
 import { baseId } from './timeline';
@@ -235,7 +235,7 @@ function writeLayoutBox(ev: WriteEvent, script: Script | null, segment: number |
   const fontName = ev.font || script?.defaults?.font || 'Ink Free';
   const font = getCachedFont(fontName);
   if (font) {
-    const layout = layoutWrite(ev, font, [getCachedFont(SYMBOL_FALLBACK_FONT)]);
+    const layout = layoutWrite(ev, font, getSymbolFallbacks());
     if (segment !== null) {
       const sb = layout.segmentBoxes[segment];
       if (sb) return sb;

@@ -92,6 +92,7 @@ jobs:
           mkdir -p fonts
           curl -fsSL --retry 3 -o fonts/Kalam-Regular.ttf https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-Regular.ttf
           curl -fsSL --retry 3 -o fonts/NotoSansSymbols2-Regular.ttf https://github.com/google/fonts/raw/main/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf
+          curl -fsSL --retry 3 -o fonts/NotoSansMath-Regular.ttf https://github.com/google/fonts/raw/main/ofl/notosansmath/NotoSansMath-Regular.ttf
           curl -fsSL --retry 3 -o fonts/Cousine-Regular.ttf https://github.com/google/fonts/raw/main/ofl/cousine/Cousine-Regular.ttf
 
       - name: Install dependencies

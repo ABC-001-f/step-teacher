@@ -2,7 +2,7 @@
 // stroke-by-stroke writing animation. Rendering lives in events/Write.tsx.
 import type { Font, PathCommand } from 'opentype.js';
 import type { Align, Box, Segment, WriteEvent } from '../shared/types';
-import { getCachedFont, SYMBOL_FALLBACK_FONT } from './fonts';
+import { getSymbolFallbacks } from './fonts';
 
 export interface GlyphShape {
   /** SVG path data of the glyph outline (canvas coordinates). Empty for spaces. */
@@ -177,7 +177,7 @@ function pickGlyph(main: Font, ch: string, fallbacks: (Font | null | undefined)[
   if (hasGlyph(main, ch)) return { f: main, ch };
   const sub = SUBSTITUTES[ch];
   if (sub && hasGlyph(main, sub)) return { f: main, ch: sub };
-  for (const f of [...fallbacks, getCachedFont(SYMBOL_FALLBACK_FONT)]) {
+  for (const f of [...fallbacks, ...getSymbolFallbacks()]) {
     if (f && hasGlyph(f, ch)) return { f, ch };
   }
   return { f: main, ch };
@@ -220,7 +220,7 @@ export function layoutText(font: Font, opts: LayoutOptions): TextLayout {
     opts.lineHeight,
     opts.align,
     opts.maxWidth ?? 0,
-    [...fallbacks, getCachedFont(SYMBOL_FALLBACK_FONT)].map(fontId),
+    [...fallbacks, ...getSymbolFallbacks()].map(fontId),
   ]);
   let perFont = layoutCache.get(font);
   if (!perFont) {

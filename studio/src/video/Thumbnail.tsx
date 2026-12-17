@@ -43,7 +43,7 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
   const title = (thumbnail?.title || script.title || 'Lesson').trim();
   const subtitle = (thumbnail?.subtitle ?? script.topic ?? '').trim();
   const fontName = script.defaults?.font || 'Ink Free';
-  const { font, fallback } = useHandwritingFonts(fontName, title + subtitle, apiBase);
+  const { font, fallbacks } = useHandwritingFonts(fontName, title + subtitle, apiBase);
   const equation = useMemo(() => firstOf(script, 'equation'), [script]);
   const write = useMemo(() => (equation ? null : firstOf(script, 'write')), [script, equation]);
   const ctx: RenderCtx = {
@@ -71,16 +71,16 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
     lineHeight: 1.08,
     align: 'center',
     maxWidth: 1160,
-    fallbacks: [fallback],
+    fallbacks,
   });
   const subFs = 50;
   const subLayout0 = subtitle
-    ? layoutText(font, { text: subtitle, x: W / 2, y: 0, fontSize: subFs, lineHeight: 1.1, align: 'center', maxWidth: 1100, fallbacks: [fallback] })
+    ? layoutText(font, { text: subtitle, x: W / 2, y: 0, fontSize: subFs, lineHeight: 1.1, align: 'center', maxWidth: 1100, fallbacks })
     : null;
   const mathH = hasMath ? 170 : 0;
   const blockH = titleLayout.box.height + 34 + (subLayout0 ? subLayout0.box.height + 20 : 0) + (hasMath ? mathH + 30 : 0);
   const top = Math.max(30, (H - blockH) / 2);
-  const tLayout = layoutText(font, { text: title, x: W / 2, y: top, fontSize: titleFs, lineHeight: 1.08, align: 'center', maxWidth: 1160, fallbacks: [fallback] });
+  const tLayout = layoutText(font, { text: title, x: W / 2, y: top, fontSize: titleFs, lineHeight: 1.08, align: 'center', maxWidth: 1160, fallbacks });
   const ulY = tLayout.box.y + tLayout.box.height + 8;
   const ulW = Math.min(1100, tLayout.box.width * 0.9);
   const ul = catmullRomPath(
@@ -89,7 +89,7 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
   let y = ulY + 26;
   let subLayout = null;
   if (subtitle) {
-    subLayout = layoutText(font, { text: subtitle, x: W / 2, y, fontSize: subFs, lineHeight: 1.1, align: 'center', maxWidth: 1100, fallbacks: [fallback] });
+    subLayout = layoutText(font, { text: subtitle, x: W / 2, y, fontSize: subFs, lineHeight: 1.1, align: 'center', maxWidth: 1100, fallbacks });
     y = subLayout.box.y + subLayout.box.height + 20;
   }
   const mathY = y + 20;
@@ -97,7 +97,7 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
     ? { ...equation, position: { x: W / 2, y: mathY }, align: 'center', fontSize: 76, animation: 'none' }
     : null;
   const wr: WriteEvent | null = write ? { ...write, position: { x: W / 2, y: mathY }, align: 'center', fontSize: 80 } : null;
-  const wrLayout = wr ? layoutText(font, { text: wr.content.split('\n')[0], segments: null, x: W / 2, y: mathY, fontSize: 80, lineHeight: 1.2, align: 'center', maxWidth: 1180, fallbacks: [fallback] }) : null;
+  const wrLayout = wr ? layoutText(font, { text: wr.content.split('\n')[0], segments: null, x: W / 2, y: mathY, fontSize: 80, lineHeight: 1.2, align: 'center', maxWidth: 1180, fallbacks }) : null;
   const yellow = resolveColor('yellow', palette, '#FFD43B');
 
   return (

@@ -138,5 +138,16 @@ export async function preloadFonts(names: string[], apiBase: string): Promise<vo
   await Promise.all(names.map((n) => loadFont(n, apiBase).catch(() => undefined)));
 }
 
-/** Fallback font for symbols missing from handwriting fonts (loaded only when needed, optional). */
-export const SYMBOL_FALLBACK_FONT = 'Segoe UI Symbol';
+/**
+ * Fallback fonts, tried in order, for symbols missing from handwriting fonts (loaded only when
+ * needed, optional). Segoe UI Symbol (Noto Sans Symbols 2 on the Linux build server) has ticks,
+ * crosses and pictographs; Noto Sans Math has logic and set operators (∧ ∨ → ↔ ≡ ∀ ∃ ∈ ∪ ...),
+ * arrows and Greek, which neither Kalam nor Noto Sans Symbols 2 contain.
+ */
+export const SYMBOL_FALLBACK_FONTS = ['Segoe UI Symbol', 'Noto Sans Math'] as const;
+export const SYMBOL_FALLBACK_FONT = SYMBOL_FALLBACK_FONTS[0];
+
+/** The symbol fallback fonts that are loaded (missing ones are null). */
+export function getSymbolFallbacks(): (Font | null)[] {
+  return SYMBOL_FALLBACK_FONTS.map((n) => getCachedFont(n));
+}

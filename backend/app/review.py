@@ -105,6 +105,8 @@ def review_prompt(script: dict, frames: list[dict]) -> str:
         "- text, equations, graphs or diagrams overlapping each other\n"
         "- anything cut off at the edges of the board, or written outside it\n"
         "- broken maths rendering (red error text, raw LaTeX like \\frac shown as code, missing symbols, boxes)\n"
+        "- an empty square or box (tofu) where a symbol should be, e.g. in place of ¬ ∧ ∨ → ↔ ≡ ∀ ∃ ∈ θ: this is MAJOR; "
+        "the fix is an equation event with LaTeX (\\neg \\land \\lor \\to \\leftrightarrow \\equiv \\forall \\exists \\in \\theta)\n"
         "- maths typed as plain text instead of real notation: a caret (8^(2/3), x^2, 10^-9) or sqrt(...) on the board "
         "is MAJOR; the fix is to turn that event into an equation event with LaTeX\n"
         "- wrong mathematics or wrong facts on the board, or a board that does not match what the script says\n"
