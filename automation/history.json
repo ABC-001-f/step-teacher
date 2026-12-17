@@ -392,5 +392,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-17T17:47:33+00:00",
+    "status": "success",
+    "topic": "The hydrogen emission spectrum and the Rydberg equation",
+    "stream": "chemistry-university",
+    "course": "University General & Physical Chemistry",
+    "lessonNo": 2,
+    "title": "The Hydrogen Emission Spectrum and the Rydberg Equation",
+    "duration": 404.9,
+    "video": "the-hydrogen-emission-spectrum-and-the-r_1920x1080_30fps_20261217-170130.mp4",
+    "youtubeUrl": "https://youtu.be/zb0HywGCVNM",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "How to Calculate Hydrogen Emission Wavelength",
+        "youtubeUrl": "https://youtube.com/shorts/xiR04aIii0U",
+        "publishAt": "2026-12-17T19:15:38Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Calculate the Wavelength of the Red Balmer Line",
+        "youtubeUrl": "https://youtube.com/shorts/6aNVU0pYFWc",
+        "publishAt": "2026-12-17T21:15:38Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
