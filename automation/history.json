@@ -422,5 +422,35 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-17T22:52:01+00:00",
+    "status": "success",
+    "topic": "Roman numerals: reading and writing numbers up to 3000",
+    "stream": "junior",
+    "course": "Junior Secondary Maths 1",
+    "lessonNo": 3,
+    "title": "Roman Numerals: Reading and Writing up to 3000",
+    "duration": 356.5,
+    "video": "roman-numerals-reading-and-writing-up-to_1920x1080_30fps_20261217-220234.mp4",
+    "youtubeUrl": "https://youtu.be/NBQFRzFvW24",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Roman Numerals Made Easy: Reading and Subtraction",
+        "youtubeUrl": "https://youtube.com/shorts/99OSoPw4NqM",
+        "publishAt": "2026-12-18T00:17:23Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Solve This Roman Numeral Exam Question",
+        "youtubeUrl": "https://youtube.com/shorts/KhQAbfj4zPI",
+        "publishAt": "2026-12-18T02:17:23Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
