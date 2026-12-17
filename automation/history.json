@@ -320,36 +320,6 @@
     ]
   },
   {
-    "finishedAt": "2026-12-16T05:46:39+00:00",
-    "status": "success",
-    "topic": "Negation, conjunction and disjunction with truth tables",
-    "stream": "computing",
-    "course": "Logic & Proofs",
-    "lessonNo": 2,
-    "title": "Negation, Conjunction and Disjunction with Truth Tables",
-    "duration": 191.5,
-    "video": "negation-conjunction-and-disjunction-wit_1920x1080_30fps_20261216-045645.mp4",
-    "youtubeUrl": "https://youtu.be/-z2DgTgnIkM",
-    "step": "done",
-    "error": null,
-    "shorts": [
-      {
-        "title": "Conjunction AND Truth Table Explained",
-        "youtubeUrl": "https://youtube.com/shorts/ntcP4wmQsDs",
-        "publishAt": "2026-12-16T07:06:27Z",
-        "status": "success",
-        "error": null
-      },
-      {
-        "title": "Logic Exam Question: Evaluating Negation and AND",
-        "youtubeUrl": "https://youtube.com/shorts/_PCbVV9TT9k",
-        "publishAt": "2026-12-16T09:06:27Z",
-        "status": "success",
-        "error": null
-      }
-    ]
-  },
-  {
     "finishedAt": "2026-12-16T20:03:46+00:00",
     "status": "failed",
     "topic": "Epsilon-delta definition of a limit with worked proofs",
