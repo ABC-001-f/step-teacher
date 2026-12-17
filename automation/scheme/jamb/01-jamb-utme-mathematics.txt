@@ -1,0 +1,70 @@
+# title: JAMB UTME Mathematics
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 / UTME candidates · post-secondary pre-degree and JUPEB candidates · direct-entry preparation
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Mathematics | UTME CBT past questions, shortcuts and full syllabus
+#
+# Follows the JAMB UTME Mathematics syllabus section by section. Each lesson teaches the
+# idea quickly, then solves UTME-style 4-option multiple choice questions under time pressure.
+#
+# --- Section I: Number and numeration ---
+JAMB UTME maths: number bases, converting between bases and operations in any base
+JAMB UTME maths: fractions, decimals, significant figures and approximation
+JAMB UTME maths: percentage error, profit and loss, and simple interest
+JAMB UTME maths: compound interest, depreciation and ratio problems
+JAMB UTME maths: laws of indices and solving indicial equations
+JAMB UTME maths: logarithms, laws of logarithms and using log tables
+JAMB UTME maths: surds, simplifying and rationalising the denominator
+JAMB UTME maths: sets, Venn diagrams and three-set word problems
+# --- Section II: Algebra ---
+JAMB UTME maths: change of subject of formula and substitution
+JAMB UTME maths: polynomials, the remainder and factor theorems
+JAMB UTME maths: factorising and solving quadratic equations
+JAMB UTME maths: sum and product of roots of a quadratic equation
+JAMB UTME maths: simultaneous equations, linear and one linear one quadratic
+JAMB UTME maths: partial fractions
+JAMB UTME maths: direct, inverse, joint and partial variation
+JAMB UTME maths: linear and quadratic inequalities
+JAMB UTME maths: graphical solution of inequalities and linear programming
+JAMB UTME maths: arithmetic progressions, nth term and sum of terms
+JAMB UTME maths: geometric progressions and sum to infinity
+JAMB UTME maths: binary operations, closure, identity and inverse elements
+JAMB UTME maths: matrices, addition, multiplication and the 2x2 inverse
+JAMB UTME maths: determinants of 2x2 and 3x3 matrices
+# --- Section III: Geometry and trigonometry ---
+JAMB UTME maths: angles, parallel lines and properties of polygons
+JAMB UTME maths: triangles, congruence and similarity
+JAMB UTME maths: circle theorems and angles in a circle
+JAMB UTME maths: mensuration, perimeter and area of plane shapes
+JAMB UTME maths: length of arc and area of a sector
+JAMB UTME maths: surface area and volume of solids
+JAMB UTME maths: loci and constructions
+JAMB UTME maths: coordinate geometry, midpoint, distance and gradient
+JAMB UTME maths: equation of a straight line, parallel and perpendicular lines
+JAMB UTME maths: trigonometric ratios and special angles
+JAMB UTME maths: angles of elevation and depression
+JAMB UTME maths: bearings and distances
+JAMB UTME maths: sine rule and cosine rule
+JAMB UTME maths: graphs of trigonometric functions and solving trig equations
+# --- Section IV: Calculus ---
+JAMB UTME maths: differentiation of algebraic and trigonometric functions
+JAMB UTME maths: product rule, quotient rule and chain rule
+JAMB UTME maths: rate of change, gradient and equation of a tangent
+JAMB UTME maths: maximum and minimum values
+JAMB UTME maths: integration of algebraic and trigonometric functions
+JAMB UTME maths: definite integrals, area under a curve and volume of revolution
+# --- Section V: Statistics and probability ---
+JAMB UTME maths: frequency tables, histograms, bar charts and pie charts
+JAMB UTME maths: mean, median and mode of grouped and ungrouped data
+JAMB UTME maths: cumulative frequency, quartiles and percentiles
+JAMB UTME maths: range, mean deviation, variance and standard deviation
+JAMB UTME maths: permutations and combinations
+JAMB UTME maths: probability, mutually exclusive and independent events
+# --- CBT exam practice ---
+JAMB UTME maths CBT shortcuts: substituting options and eliminating wrong answers
+JAMB UTME maths past questions walkthrough: number and numeration
+JAMB UTME maths past questions walkthrough: algebra
+JAMB UTME maths past questions walkthrough: geometry and trigonometry
+JAMB UTME maths past questions walkthrough: calculus
+JAMB UTME maths past questions walkthrough: statistics and probability
+JAMB UTME maths full timed mock: 20 mixed questions with fast solutions

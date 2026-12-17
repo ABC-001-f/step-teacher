@@ -14,6 +14,7 @@
       "senior",
       "chemistry",
       "advanced",
+      "jamb",
       "computing",
       "university",
       "physics-university",
@@ -38,13 +39,14 @@
   "narrationRetrySeconds": 30,
   "renderTimeoutMinutes": 300,
   "youtube": {
-    "_help": "privacy: public | unlisted | private. Uploads from an unaudited Google Cloud project are forced to private by YouTube.",
+    "_help": "privacy: public | unlisted | private. Uploads from an unaudited Google Cloud project are forced to private by YouTube. notifySubscribers: false turns off 'Publish to subscriptions feed and notify subscribers' (main videos and Shorts).",
     "enabled": true,
     "channelId": "UCl6XE6ZkFexz1RDQ9YaMhfg",
     "privacy": "public",
     "categoryId": "27",
     "madeForKids": false,
     "containsSyntheticMedia": false,
+    "notifySubscribers": false,
     "language": "en",
     "playlistId": "",
     "extraTags": [
