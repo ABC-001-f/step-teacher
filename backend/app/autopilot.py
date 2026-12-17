@@ -422,6 +422,24 @@ def render(pid: str, kind: str, cfg: dict, width: int, height: int) -> Path:
     return job.output
 
 
+def playlist_order(course, index: int, history: list[dict]) -> list[str]:
+    """YouTube video ids of the course's lessons in scheme order, for sorting its playlist.
+    The lesson being uploaded now is the placeholder youtube_upload.THIS_VIDEO."""
+    from .youtube_upload import THIS_VIDEO
+
+    made: dict[str, str] = {}
+    for h in history:  # the latest successful upload of each topic wins
+        url = h.get("youtubeUrl") or ""
+        if h.get("status") == "success" and h.get("topic") and url:
+            made[" ".join(h["topic"].lower().split())] = url.rstrip("/").rsplit("/", 1)[-1].split("?")[0]
+    order: list[str] = []
+    for i, topic in enumerate(course.lessons):
+        vid = THIS_VIDEO if i == index else made.get(" ".join(topic.lower().split()))
+        if vid and vid not in order:
+            order.append(vid)
+    return order
+
+
 def youtube_metadata(pid: str, lesson=None, promo: dict | None = None) -> dict:
     """Gemini-written title/description/tags, plus chapters and subtitles from the script."""
     from . import gemini, storage
@@ -467,6 +485,7 @@ def youtube_metadata(pid: str, lesson=None, promo: dict | None = None) -> dict:
         meta["playlistTitle"] = c.playlist
         meta["playlistDescription"] = (f"{c.title}: step-by-step lessons for {c.level}. "
                                        + (f"Matches {c.equivalents}." if c.equivalents else ""))
+        meta["playlistOrder"] = playlist_order(c, lesson.index, load_history())
     meta["chapters"] = pkg["chapters"]
     meta["srt"] = build_srt(script)
     return meta

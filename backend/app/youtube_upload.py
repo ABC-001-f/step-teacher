@@ -150,6 +150,44 @@ def _upload_file(http: httpx.Client, session_url: str, video: Path, headers: dic
                 pass
 
 
+THIS_VIDEO = "{this}"  # stands for the video being uploaded in meta["playlistOrder"]
+
+
+def sort_playlist(http: httpx.Client, headers: dict, playlist: str, order: list[str]) -> None:
+    """Moves the playlist's videos into the order of ``order`` (video ids, first = top). Videos
+    that are not in ``order`` stay below them, in their current order. Needs the playlist's
+    ordering to be manual (YouTube refuses moves in an automatically sorted playlist)."""
+    items: list[dict] = []
+    token = None
+    for _ in range(20):
+        params = {"part": "snippet", "playlistId": playlist, "maxResults": "50"}
+        if token:
+            params["pageToken"] = token
+        r = http.get(f"{API}/playlistItems", params=params, headers=headers)
+        if r.status_code != 200:
+            raise YouTubeError(f"could not read the playlist: {_err(r)}")
+        data = r.json()
+        items += data.get("items") or []
+        token = data.get("nextPageToken")
+        if not token:
+            break
+    rank = {v: i for i, v in enumerate(order)}
+    vid_of = lambda it: ((it.get("snippet") or {}).get("resourceId") or {}).get("videoId", "")
+    current = list(items)
+    wanted = sorted(items, key=lambda it: (0, rank[vid_of(it)]) if vid_of(it) in rank else (1, current.index(it)))
+    for pos, it in enumerate(wanted):
+        if current.index(it) == pos:
+            continue
+        r = http.put(f"{API}/playlistItems", params={"part": "snippet"}, headers=headers,
+                     json={"id": it["id"], "snippet": {"playlistId": playlist, "position": pos,
+                                                       "resourceId": {"kind": "youtube#video", "videoId": vid_of(it)}}})
+        if r.status_code != 200:
+            raise YouTubeError(f"could not move a video in the playlist: {_err(r)} (set the playlist's "
+                               "ordering to Manual in YouTube Studio)")
+        current.remove(it)
+        current.insert(pos, it)
+
+
 def ensure_playlist(http: httpx.Client, headers: dict, title: str, description: str = "",
                     privacy: str = "public") -> str:
     """Id of the channel's playlist with this title; creates it when missing."""
@@ -191,7 +229,10 @@ def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
         _check_channel(http, headers, settings.get("channelId"))
         body = build_body(meta, settings)
         size = video.stat().st_size
-        resp = http.post(f"{UPLOAD}/videos", params={"uploadType": "resumable", "part": "snippet,status"},
+        params = {"uploadType": "resumable", "part": "snippet,status",
+                  # "Publish to subscriptions feed and notify subscribers" in YouTube Studio
+                  "notifySubscribers": "true" if settings.get("notifySubscribers", True) else "false"}
+        resp = http.post(f"{UPLOAD}/videos", params=params,
                          headers={**headers, "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
                          json=body)
         if resp.status_code != 200 or "location" not in resp.headers:
@@ -224,6 +265,12 @@ def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
                           json={"snippet": {"playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
             if p.status_code != 200:
                 warnings.append(f"not added to playlist: {_err(p)}")
+            elif meta.get("playlistOrder"):  # put the course's lessons in scheme order (lesson 1 at the top)
+                order = [vid if v == THIS_VIDEO else v for v in meta["playlistOrder"]]
+                try:
+                    sort_playlist(http, headers, playlist, order)
+                except YouTubeError as exc:
+                    warnings.append(f"playlist order: {exc}")
         return {"id": vid, "url": f"https://youtu.be/{vid}", "privacy": privacy, "publishAt": publish_at,
                 "warnings": warnings}
     finally:

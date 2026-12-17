@@ -37,6 +37,7 @@ class FakeYouTube:
             return httpx.Response(200, json={"items": [{"id": self.channel, "snippet": {"title": "Step Teacher"}}]})
         if path == "/upload/youtube/v3/videos" and req.method == "POST":
             self.body = json.loads(req.content)
+            self.params = dict(req.url.params)
             self.size = int(req.headers["x-upload-content-length"])
             return httpx.Response(200, headers={"location": "https://www.googleapis.com/upload/session/1"})
         if path == "/upload/session/1":
@@ -92,6 +93,15 @@ def test_uploads_in_chunks_with_thumbnail_and_playlist(tmp_path):
                                    "containsSyntheticMedia": False}
     assert ("POST", "/upload/youtube/v3/thumbnails/set") in fake.calls
     assert ("POST", "/youtube/v3/playlistItems") in fake.calls
+    assert fake.params["notifySubscribers"] == "true"  # YouTube's default when not configured
+
+
+def test_can_skip_notifying_subscribers(tmp_path):
+    fake = FakeYouTube()
+    video, _ = _files(tmp_path, 1024)
+    yu.upload(video, None, META, {**SETTINGS, "notifySubscribers": False},
+              client=httpx.Client(transport=httpx.MockTransport(fake)), log=lambda _m: None, sleep=lambda _s: None)
+    assert fake.params["notifySubscribers"] == "false"
 
 
 def test_resumes_after_server_error(tmp_path):
@@ -142,3 +152,45 @@ def test_dropped_publish_time_is_reported(tmp_path):
     res = yu.upload(video, None, {**META, "publishAt": "2030-01-01T09:00:00Z"}, SETTINGS,
                     client=httpx.Client(transport=httpx.MockTransport(fake)), log=lambda _m: None)
     assert res["publishAt"] is None and any("publish time" in w for w in res["warnings"])
+
+
+class FakePlaylist:
+    """playlistItems list / update on an in-memory playlist."""
+
+    def __init__(self, vids):
+        self.items = [{"id": f"PI{v}", "snippet": {"resourceId": {"kind": "youtube#video", "videoId": v}}} for v in vids]
+        self.moves = 0
+
+    def __call__(self, req: httpx.Request) -> httpx.Response:
+        if req.method == "GET":
+            return httpx.Response(200, json={"items": [dict(i) for i in self.items]})
+        body = json.loads(req.content)
+        it = next(i for i in self.items if i["id"] == body["id"])
+        self.items.remove(it)
+        self.items.insert(body["snippet"]["position"], it)
+        self.moves += 1
+        return httpx.Response(200, json=body)
+
+    def order(self):
+        return [i["snippet"]["resourceId"]["videoId"] for i in self.items]
+
+
+def test_sort_playlist_puts_lessons_in_scheme_order():
+    fake = FakePlaylist(["L3", "X", "L2", "L1"])  # newest at the top, plus a video not in the course
+    yu.sort_playlist(httpx.Client(transport=httpx.MockTransport(fake)), {}, "PL1", ["L1", "L2", "L3"])
+    assert fake.order() == ["L1", "L2", "L3", "X"]
+    moves = fake.moves
+    yu.sort_playlist(httpx.Client(transport=httpx.MockTransport(fake)), {}, "PL1", ["L1", "L2", "L3"])
+    assert fake.moves == moves  # already sorted: nothing is moved
+
+
+def test_playlist_order_follows_the_scheme():
+    from types import SimpleNamespace
+    from app import autopilot
+    course = SimpleNamespace(lessons=["Topic A", "Topic B", "Topic C", "Topic D"])
+    history = [
+        {"topic": "Topic C", "status": "success", "youtubeUrl": "https://youtu.be/CCC"},
+        {"topic": "topic  a", "status": "success", "youtubeUrl": "https://youtu.be/AAA"},
+        {"topic": "Topic D", "status": "failed", "youtubeUrl": None},
+    ]
+    assert autopilot.playlist_order(course, 1, history) == ["AAA", yu.THIS_VIDEO, "CCC"]
