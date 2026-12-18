@@ -4,21 +4,23 @@
   "level": "senior secondary / first-year university student",
   "sceneCount": null,
   "aspect": "16:9",
-  "notes": "Teach a complete novice so that anyone can follow: easy, clear, short sentences, everyday words and everyday examples (money, food, football, phones). One new idea at a time; define every new word and every symbol the first time it appears; never skip a step; say WHY before HOW; finish with a short recap and one practice question. Viewers come from many countries (Nigeria, Ghana, Kenya, South Africa, UK, US, India and more): use SI units, neutral examples with varied names, and when notation or words differ between countries mention both (e.g. 'gradient, also called slope').",
+  "notes": "Teach a complete novice so that anyone can follow: easy, clear, short sentences, everyday words and everyday examples (money, food, football, phones). One new idea at a time; define every new word and every symbol the first time it appears; never skip a step; say WHY before HOW; finish with a short recap and one practice question. Most viewers are US high-school and college students (AP, SAT, college Discrete Math, Calculus, Physics, Chemistry); others come from Nigeria, the UK, India and more: use SI units, neutral examples with varied names, and when notation or words differ between countries mention both (e.g. 'gradient, also called slope').",
   "scheme": {
-    "_help": "Lessons come from automation/scheme/<stream>/*.txt (one topic per line). Each run takes the next stream in 'rotation'; inside a stream, courses go in file-name order. topics.txt still goes first, for one-off requests.",
+    "_help": "Lessons come from automation/scheme/<stream>/*.txt (one topic per line). Each run takes the next stream in 'rotation'; inside a stream, courses go in file-name order. Streams in 'paused' are skipped (streams in neither list come after the rotation). topics.txt still goes first, for one-off requests.",
     "enabled": true,
     "rotation": [
-      "junior",
-      "physics",
-      "senior",
-      "chemistry",
-      "advanced",
-      "jamb",
       "computing",
+      "physics",
+      "advanced",
+      "chemistry",
       "university",
+      "senior",
       "physics-university",
       "chemistry-university"
+    ],
+    "paused": [
+      "junior",
+      "jamb"
     ]
   },
   "frameCheck": {
@@ -63,7 +65,7 @@
     "_help": "After the main video reaches YouTube, Gemini writes 'count' vertical Shorts (1080x1920, 50-75 s) from the same lesson. Each is a complete mini-lesson (one idea explained, one exam question solved), not an advert: big bold writing, a practice question at the end, then a short 'Full lesson' ribbon over the last seconds and the main video's link first in the description. A Short that fails never fails the run. Each upload costs ~1,600 of the 10,000 daily YouTube API units. publishDelayHours: Short 1 and Short 2 are uploaded as scheduled and go public that many hours after the main video goes public ([] = at once).",
     "enabled": true,
     "count": 2,
-    "publishDelayHours": [2, 4],
+    "publishDelayHours": [1, 2],
     "maxSeconds": 178,
     "voiceRate": 8,
     "frameCheck": true,

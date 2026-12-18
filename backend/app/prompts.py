@@ -296,9 +296,11 @@ def shorts_prompt(main_script: dict, angle: str, angle_how: str, level: str | No
         "6. Maths must look like maths: every power, root or fraction is an equation event (LaTeX, fontSize 110-140 "
         "for the question), never typed in a write or text event as 8^(2/3), x^2 or sqrt(9).\n"
         "7. Finish with a practice question on the board for the viewer to try ('Try this: ... Answer in the comments!'). "
-        "Then the last event is a narration event of at most 15 words, e.g. \"The full lesson with more examples is on "
-        "Step Teacher.\"\n"
+        "Then the last event is a narration event of at most 15 words that gives a reason to follow, e.g. \"Full "
+        "lesson on Step Teacher. Follow for a new lesson every day.\"\n"
         '8. "title": says what the viewer will learn, max 60 characters, with the key term (no hashtags, no clickbait). '
+        'Most viewers are US students: when it fits, start with the course they search for, e.g. "Discrete Math:", '
+        '"AP Physics:", "AP Chem:", "Calc 1:", "SAT Math:". '
         '"description": 1-2 sentences saying what the Short teaches.',
         COLOUR_RULES,
         EVENT_REFERENCE,

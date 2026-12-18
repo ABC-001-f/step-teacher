@@ -171,6 +171,16 @@ def test_scheme_skips_lessons_that_failed_twice(tmp_path):
     assert scheme.next_lesson(tmp_path / "scheme", [], hist).topic == "j2"
 
 
+def test_scheme_skips_paused_streams(tmp_path):
+    from app import scheme
+
+    _course(tmp_path, "junior", "01-a.txt", "J1", ["j1"])
+    _course(tmp_path, "senior", "01-a.txt", "S1", ["s1"])
+    root = tmp_path / "scheme"
+    assert scheme.next_lesson(root, ["junior"], [], paused=["junior"]).topic == "s1"
+    assert scheme.next_lesson(root, [], [{"topic": "s1", "status": "success"}], paused=["junior"]) is None
+
+
 def test_pick_topic_uses_scheme_after_queue(monkeypatch, tmp_path):
     _course(tmp_path, "junior", "01-a.txt", "J1", ["j1"])
     monkeypatch.setattr(autopilot, "AUTOMATION", tmp_path)

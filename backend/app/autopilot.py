@@ -116,7 +116,8 @@ def pick_topic(cfg: dict, history: list[dict]):
             return t, "topics.txt", None
     sch = cfg.get("scheme") or {}
     if sch.get("enabled", True):
-        lesson = scheme.next_lesson(AUTOMATION / "scheme", list(sch.get("rotation") or []), history)
+        lesson = scheme.next_lesson(AUTOMATION / "scheme", list(sch.get("rotation") or []), history,
+                                    paused=list(sch.get("paused") or []))
         if lesson:
             return lesson.topic, "scheme", lesson
     past = [h.get("topic") for h in history if h.get("topic")][-150:]
@@ -457,7 +458,10 @@ def youtube_metadata(pid: str, lesson=None, promo: dict | None = None) -> dict:
             c = lesson.course
             course_hint = (f'\n\nThis video is lesson {lesson.index + 1} of the course "{c.title}" for {c.level}. '
                            f"Viewers come from many countries: {c.equivalents}. Exams: {c.exams}. "
-                           "Mention the most relevant exams/classes in the description and tags, without stuffing.")
+                           "Mention the most relevant exams/classes in the description and tags, without stuffing. "
+                           "Most viewers are US students: when one of the US courses above fits (e.g. 'Discrete Math', "
+                           "'AP Physics 1', 'AP Chemistry', 'Calc 1', 'SAT Math'), start the title with it, "
+                           "e.g. 'Discrete Math: Truth Tables for AND, OR and NOT'.")
         prompt = youtube_prompt(data) + course_hint + (
             '\n\nRespond with ONLY JSON: {"title": "best of the five titles", "description": "...", '
             '"tags": ["..."], "pinnedComment": "..."}'

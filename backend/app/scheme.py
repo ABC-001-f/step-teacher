@@ -71,8 +71,9 @@ def _key(topic: str) -> str:
     return " ".join(topic.lower().split())
 
 
-def next_lesson(root: Path, rotation: list[str] | None, history: list[dict], max_fails: int = 2) -> Lesson | None:
-    streams = load(root)
+def next_lesson(root: Path, rotation: list[str] | None, history: list[dict], max_fails: int = 2,
+                paused: list[str] | None = None) -> Lesson | None:
+    streams = {k: v for k, v in load(root).items() if k not in (paused or [])}
     if not streams:
         return None
     order = [s for s in (rotation or []) if s in streams] + [s for s in streams if s not in (rotation or [])]
