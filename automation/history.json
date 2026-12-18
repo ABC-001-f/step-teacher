@@ -422,5 +422,36 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-18T12:23:07+00:00",
+    "status": "success",
+    "topic": "Standard form and significant figures in physics calculations",
+    "stream": "physics",
+    "course": "Senior Secondary Physics 1",
+    "lessonNo": 3,
+    "title": "Standard Form and Significant Figures in Physics",
+    "duration": 363.3,
+    "video": "standard-form-and-significant-figures-in_1920x1080_30fps_20261218-114643.mp4",
+    "youtubeUrl": "https://youtu.be/qk6Fe9GdfKw",
+    "youtubePublishAt": "2026-12-18T15:00:23Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Which Zeros Count as Significant Figures?",
+        "youtubeUrl": "https://youtube.com/shorts/ofbbMKgMgE0",
+        "publishAt": "2026-12-18T17:00:23Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Significant Figures in Physics Calculations",
+        "youtubeUrl": "https://youtube.com/shorts/n_ihyjrV3tU",
+        "publishAt": "2026-12-18T19:00:23Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
