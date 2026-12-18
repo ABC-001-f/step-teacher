@@ -363,6 +363,14 @@ def test_shorts_are_scheduled_after_the_main_video(monkeypatch, tmp_path):
     assert len(times) == 2 and times[0] < times[1]
 
 
+def test_shorts_count_their_delays_from_when_a_scheduled_main_video_goes_public(monkeypatch, tmp_path):
+    calls, _ = _fake_short_pipeline(monkeypatch, tmp_path)
+    autopilot.make_shorts("main", "https://youtu.be/MAIN", {"title": "Main lesson", "tags": []}, None,
+                          _shorts_cfg(descriptionFooter="short footer", publishDelayHours=[2, 4]),
+                          {"warnings": [], "youtubePublishAt": "2099-01-01T12:00:00Z"})
+    assert [m["publishAt"] for m in calls["uploads"]] == ["2099-01-01T14:00:00Z", "2099-01-01T16:00:00Z"]
+
+
 # --------------------------------------------------------------------------- test-run fixes
 def _portrait(*events):
     return {"canvas": {"width": 1080, "height": 1920}, "scenes": [{"id": "s1", "events": list(events)}]}

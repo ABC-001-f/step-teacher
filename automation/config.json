@@ -39,8 +39,9 @@
   "narrationRetrySeconds": 30,
   "renderTimeoutMinutes": 300,
   "youtube": {
-    "_help": "privacy: public | unlisted | private. Uploads from an unaudited Google Cloud project are forced to private by YouTube. notifySubscribers: false turns off 'Publish to subscriptions feed and notify subscribers' (main videos and Shorts).",
+    "_help": "privacy: public | unlisted | private. Uploads from an unaudited Google Cloud project are forced to private by YouTube. notifySubscribers: false turns off 'Publish to subscriptions feed and notify subscribers' (main videos and Shorts). publishDelayHours: the main video is uploaded as scheduled and goes public that many hours after the upload (0 = at once).",
     "enabled": true,
+    "publishDelayHours": 3,
     "channelId": "UCl6XE6ZkFexz1RDQ9YaMhfg",
     "privacy": "public",
     "categoryId": "27",
@@ -59,7 +60,7 @@
     "descriptionFooter": "▶ More lessons: subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.\n#StepTeacher #StepByStep #Education"
   },
   "shorts": {
-    "_help": "After the main video reaches YouTube, Gemini writes 'count' vertical Shorts (1080x1920, 50-75 s) from the same lesson. Each is a complete mini-lesson (one idea explained, one exam question solved), not an advert: big bold writing, a practice question at the end, then a short 'Full lesson' ribbon over the last seconds and the main video's link first in the description. A Short that fails never fails the run. Each upload costs ~1,600 of the 10,000 daily YouTube API units. publishDelayHours: Short 1 and Short 2 are uploaded as scheduled and go public that many hours after the main video ([] = at once).",
+    "_help": "After the main video reaches YouTube, Gemini writes 'count' vertical Shorts (1080x1920, 50-75 s) from the same lesson. Each is a complete mini-lesson (one idea explained, one exam question solved), not an advert: big bold writing, a practice question at the end, then a short 'Full lesson' ribbon over the last seconds and the main video's link first in the description. A Short that fails never fails the run. Each upload costs ~1,600 of the 10,000 daily YouTube API units. publishDelayHours: Short 1 and Short 2 are uploaded as scheduled and go public that many hours after the main video goes public ([] = at once).",
     "enabled": true,
     "count": 2,
     "publishDelayHours": [2, 4],

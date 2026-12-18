@@ -12,10 +12,11 @@ on:
     # Two slots a day, 1 video + 2 Shorts each (6 uploads a day). GitHub often starts scheduled runs late
     # or drops them, so each slot has a main time plus two backups; automation/gate.py lets only the
     # first one that gets through make a video. Minute 7 avoids GitHub's busiest time (the top of the hour).
-    # Times suit students in Nigeria (WAT = UTC+1): videos go up before the after-school and evening peak
-    # (about 4-10 pm), even when GitHub starts a run a few hours late. Both slots fall in one YouTube quota day.
-    - cron: "7 10,16 * * *" # main: 10:07 and 16:07 UTC (11:07 and 17:07 in Nigeria)
-    - cron: "7 12,14,18,20 * * *" # backups: 2 and 4 hours later, used only if the slot has no video yet
+    # Times suit students in Nigeria (WAT = UTC+1). Runs start 3 hours early and upload the video as
+    # scheduled: it goes public 3 hours after the upload (automation/config.json youtube.publishDelayHours),
+    # so it lands at about the same time as before, ahead of the after-school and evening peak (about 4-10 pm).
+    - cron: "7 7,13 * * *" # main: 07:07 and 13:07 UTC (08:07 and 14:07 in Nigeria)
+    - cron: "7 9,11,15,17 * * *" # backups: 2 and 4 hours later, used only if the slot has no video yet
   workflow_dispatch:
     inputs:
       topic:

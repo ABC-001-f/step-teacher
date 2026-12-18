@@ -630,7 +630,9 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
     yt["descriptionFooter"] = sc.get("descriptionFooter") or yt.get("descriptionFooter") or ""
     r = cfg["render"]
     rw, rh = min(int(r["width"]), int(r["height"])), max(int(r["width"]), int(r["height"]))
-    posted = datetime.now(timezone.utc)  # the main video has just gone up
+    # the Shorts' delays count from when the main video goes public (now, unless it was scheduled)
+    posted = (datetime.fromisoformat(summary["youtubePublishAt"].replace("Z", "+00:00"))
+              if summary.get("youtubePublishAt") else datetime.now(timezone.utc))
     delays = [float(h) for h in (sc.get("publishDelayHours") or [])]
     results: list[dict] = []
     for i in range(count):
@@ -772,6 +774,10 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
                        youtubeTitle=meta["title"])
 
         summary["step"] = "youtube"
+        delay = float((cfg.get("youtube") or {}).get("publishDelayHours") or 0)
+        when = publish_time(datetime.now(timezone.utc), [delay], 0) if delay > 0 else None
+        if when:  # uploaded now as scheduled: YouTube makes it public `delay` hours later
+            meta["publishAt"] = when
         summary["youtubeUrl"] = upload_to_youtube(final_video, OUT / f"{base}_thumbnail.png", meta, cfg, summary)
 
         if shorts:
@@ -790,7 +796,7 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
     if summary.get("topic"):
         entry = {k: summary.get(k) for k in
                  ("finishedAt", "status", "topic", "stream", "course", "lessonNo", "title", "duration", "video",
-                  "youtubeUrl", "step", "error")}
+                  "youtubeUrl", "youtubePublishAt", "step", "error")}
         if summary.get("shorts"):
             entry["shorts"] = [{k: sh.get(k) for k in ("title", "youtubeUrl", "publishAt", "status", "error")}
                                for sh in summary["shorts"]]

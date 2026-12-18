@@ -58,7 +58,9 @@ def main() -> int:
         ("Title", s.get("youtubeTitle") or s.get("title")),
         ("Video length", f"{s['duration']} s" if s.get("duration") else None),
         ("File", f"{s.get('video')} ({s.get('sizeMB')} MB)" if s.get("video") else None),
-        ("YouTube", (f"{s['youtubeUrl']} ({s.get('youtubePrivacy', 'uploaded')})" if s.get("youtubeUrl")
+        ("YouTube", (f"{s['youtubeUrl']} ({s.get('youtubePrivacy', 'uploaded')})"
+                     + (f" (goes public {s['youtubePublishAt'].replace('T', ' ').rstrip('Z')} UTC)"
+                        if s.get("youtubePublishAt") else "") if s.get("youtubeUrl")
                      else ("not uploaded (YouTube secrets not set)" if ok else None))),
         *[(f"Short {i}", (f"{sh['youtubeUrl']} – {sh.get('title') or ''}"
                           + (f" (goes public {sh['publishAt'].replace('T', ' ').rstrip('Z')} UTC)" if sh.get("publishAt") else "")
