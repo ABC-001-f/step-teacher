@@ -1,0 +1,48 @@
+# title: JAMB UTME Biology
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Biology / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Biology | Full syllabus with past questions solved
+# notes: Teach the idea quickly, then solve UTME-style 4-option multiple choice questions with the fastest correct method and show why the wrong options are wrong.
+#
+# Follows the JAMB UTME Biology syllabus. Each lesson teaches the idea with simple labelled
+# diagrams, then solves UTME-style 4-option multiple choice questions.
+#
+# --- Variety of organisms ---
+JAMB Biology: characteristics of living things and levels of organisation
+JAMB Biology: the cell, cell structure and organelles
+JAMB Biology: classification of living things and binomial naming
+JAMB Biology: viruses, bacteria and fungi
+JAMB Biology: algae, mosses, ferns and flowering plants compared
+JAMB Biology: invertebrates, from protozoa to arthropods
+JAMB Biology: vertebrates, fishes, amphibians, reptiles, birds and mammals
+# --- Form and function ---
+JAMB Biology: diffusion, osmosis and active transport
+JAMB Biology: photosynthesis, the process and the factors that affect it
+JAMB Biology: nutrition in animals, food classes and the digestive system
+JAMB Biology: enzymes and how they work
+JAMB Biology: transport in plants, transpiration and translocation
+JAMB Biology: the heart, blood vessels and blood
+JAMB Biology: respiration, aerobic and anaerobic
+JAMB Biology: respiratory organs and gaseous exchange
+JAMB Biology: excretion, the kidney and other excretory organs
+JAMB Biology: supporting systems, the skeleton and joints
+JAMB Biology: the nervous system and reflex actions
+JAMB Biology: sense organs, the eye and the ear
+JAMB Biology: hormones in animals and plants
+JAMB Biology: reproduction in plants, flowers, pollination and fruits
+JAMB Biology: reproduction in humans and the menstrual cycle
+JAMB Biology: growth, germination and seed dormancy
+# --- Ecology ---
+JAMB Biology: ecosystems, food chains, food webs and energy flow
+JAMB Biology: nutrient cycles, carbon, nitrogen and water
+JAMB Biology: habitats, adaptation and ecological sampling
+JAMB Biology: population, competition and succession
+JAMB Biology: soil, its types and properties
+JAMB Biology: pollution, conservation and public health
+# --- Heredity and evolution ---
+JAMB Biology: cell division, mitosis and meiosis
+JAMB Biology: Mendel's laws and monohybrid crosses
+JAMB Biology: sex determination, sex-linked traits and blood groups
+JAMB Biology: variation, mutation and genetic disorders
+JAMB Biology: evolution, theories and evidence

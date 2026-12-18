@@ -426,3 +426,29 @@ def test_narration_retries_wait_longer_each_time(monkeypatch):
     monkeypatch.setattr(autopilot.time, "sleep", waits.append)
     autopilot.narrate("p", {"narrationAttempts": 6, "narrationRetrySeconds": 30})
     assert waits == [30, 60, 90]
+
+
+def test_scheme_strict_rotation_uses_other_streams_only_when_finished(tmp_path):
+    from app import scheme
+
+    _course(tmp_path, "a", "01-a.txt", "A", ["a1"])
+    _course(tmp_path, "b", "01-a.txt", "B", ["b1"])
+    _course(tmp_path, "c", "01-a.txt", "C", ["c1"])
+    root = tmp_path / "scheme"
+    hist = [{"topic": "a1", "status": "success", "stream": "a"}]
+    assert scheme.next_lesson(root, ["a", "b"], hist, strict=True).topic == "b1"
+    hist.append({"topic": "b1", "status": "success", "stream": "b"})
+    assert scheme.next_lesson(root, ["a", "b"], hist, strict=True).topic == "c1"  # rotation finished
+    # the place in the rotation comes from `recent` (one slot's runs), not from every run
+    assert scheme.next_lesson(root, ["a", "b", "c"], [], strict=True,
+                              recent=[{"stream": "a"}]).topic == "b1"
+
+
+def test_slot_rotation_reads_the_season_and_slot(monkeypatch):
+    cfg = {"schedule": {"seasons": [{"name": "JAMB", "months": [12], "slots": [
+        {"start": "11:07", "rotation": ["jamb-english", "jamb"]}, {"start": "16:07", "rotation": ["computing"]}]}]}}
+    monkeypatch.setenv("AUTOPILOT_SEASON", "JAMB")
+    monkeypatch.setenv("AUTOPILOT_SLOT", "2")
+    assert autopilot.slot_rotation(cfg) == ("JAMB", 2, ["computing"])
+    monkeypatch.setenv("AUTOPILOT_SLOT", "")
+    assert autopilot.slot_rotation(cfg)[2] is None

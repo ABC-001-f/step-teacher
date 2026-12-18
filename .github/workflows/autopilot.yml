@@ -12,13 +12,16 @@ on:
     # Two slots a day, 1 video + 2 Shorts each (6 uploads a day). GitHub often starts scheduled runs late
     # or drops them, so each slot has a main time plus two backups; automation/gate.py lets only the
     # first one that gets through make a video. Minute 7 avoids GitHub's busiest time (the top of the hour).
-    # Times suit students in the US, most of the audience. Each video is uploaded as scheduled and goes public
-    # 3 hours after the upload (automation/config.json youtube.publishDelayHours), so with about an hour to make
-    # it, videos go public around 20:30 and 02:30 UTC (3:30 pm and 9:30 pm New York, 12:30 pm and 6:30 pm
-    # Los Angeles), in the after-school and evening peak. Every run falls in one YouTube quota day
-    # (which starts at midnight Pacific, 07:00-08:00 UTC).
-    - cron: "7 16,22 * * *" # main: 16:07 and 22:07 UTC (17:07 and 23:07 in Nigeria)
-    - cron: "7 0,2,18,20 * * *" # backups: 2 and 4 hours later, used only if the slot has no video yet
+    # Times and topics change with the season (automation/config.json "schedule"; keep the two in step).
+    # Each video is uploaded as scheduled and goes public 3 hours after the upload
+    # (youtube.publishDelayHours); making it takes about an hour. Every run of a day falls in one YouTube
+    # quota day (which starts at midnight Pacific, 07:00-08:00 UTC).
+    # JAMB season, December-March: slots at 11:07 and 16:07 UTC, public about 4:30 pm and 9:30 pm in Nigeria.
+    - cron: "7 11,16 * 1-3,12 *" # main
+    - cron: "7 13,15,18,20 * 1-3,12 *" # backups: 2 and 4 hours later, used only if the slot has no video yet
+    # US season, April-November: slots at 16:07 and 22:07 UTC, public about 3:30 pm and 9:30 pm New York.
+    - cron: "7 16,22 * 4-11 *" # main
+    - cron: "7 0,2,18,20 * 4-11 *" # backups
   workflow_dispatch:
     inputs:
       topic:
@@ -38,13 +41,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Scheduled runs make a video only if this slot has none yet and the YouTube quota day has room
+  # Works out the run's season and daily slot (which picks its topics). Scheduled runs make a video
+  # only if this slot has none yet and the YouTube quota day has room
   # (automation/gate.py, which reads automation/history.json). Manual runs always go ahead.
   gate:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       go: ${{ steps.check.outputs.go }}
+      season: ${{ steps.check.outputs.season }}
+      slot: ${{ steps.check.outputs.slot }}
+      slot_key: ${{ steps.check.outputs.slot_key }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -107,6 +114,9 @@ jobs:
         working-directory: backend
         env:
           TOPIC: ${{ inputs.topic }}
+          AUTOPILOT_SEASON: ${{ needs.gate.outputs.season }}
+          AUTOPILOT_SLOT: ${{ needs.gate.outputs.slot }}
+          AUTOPILOT_SLOT_KEY: ${{ needs.gate.outputs.slot_key }}
           SHORTS: ${{ github.event_name != 'workflow_dispatch' || inputs.shorts }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

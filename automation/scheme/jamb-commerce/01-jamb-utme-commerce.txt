@@ -1,0 +1,34 @@
+# title: JAMB UTME Commerce
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Commerce / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Commerce | Full syllabus with past questions solved
+# notes: Teach the idea quickly, then solve UTME-style 4-option multiple choice questions with the fastest correct method and show why the wrong options are wrong.
+#
+# Follows the JAMB UTME Commerce syllabus. Each lesson explains the idea with everyday
+# Nigerian business examples, then solves UTME-style 4-option questions.
+#
+JAMB Commerce: meaning, scope and functions of commerce
+JAMB Commerce: occupations, industry, commerce and services
+JAMB Commerce: production, its types and factors
+JAMB Commerce: home trade, retail trade and its types
+JAMB Commerce: wholesale trade and the middlemen
+JAMB Commerce: foreign trade, imports, exports and entrepot trade
+JAMB Commerce: documents used in home and foreign trade
+JAMB Commerce: purchase and sale, terms of trade and discounts
+JAMB Commerce: aids to trade, an overview
+JAMB Commerce: advertising, its types, media and effects
+JAMB Commerce: banking, types of banks and their services
+JAMB Commerce: money, cheques and other means of payment
+JAMB Commerce: insurance, principles and types of policies
+JAMB Commerce: transport, modes and their advantages
+JAMB Commerce: communication, postal and electronic services
+JAMB Commerce: warehousing and its importance
+JAMB Commerce: business units, sole proprietorship and partnership
+JAMB Commerce: limited companies, cooperatives and public enterprises
+JAMB Commerce: sources of business finance
+JAMB Commerce: the stock exchange, shares, stocks and bonds
+JAMB Commerce: trade associations and chambers of commerce
+JAMB Commerce: consumer protection and government regulation of business
+JAMB Commerce: elements of business management and marketing
+JAMB Commerce: e-commerce, computers and information technology in business

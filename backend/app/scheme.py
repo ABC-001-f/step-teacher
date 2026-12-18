@@ -1,7 +1,7 @@
 """Scheme of work for the autopilot: courses in ``automation/scheme/<stream>/<NN-name>.txt``.
 
 Each course file starts with ``# key: value`` header lines (title, level, equivalents, exams,
-playlist), then one lesson topic per line. Blank lines and other ``#`` lines are ignored.
+playlist, notes), then one lesson topic per line. Blank lines and other ``#`` lines are ignored.
 
 The autopilot rotates between streams (order from ``config.json`` -> ``scheme.rotation``):
 each run takes the stream after the one used last, and inside a stream the first lesson that
@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-HEADER_KEYS = ("title", "level", "equivalents", "exams", "playlist")
+HEADER_KEYS = ("title", "level", "equivalents", "exams", "playlist", "notes")
 
 
 @dataclass
@@ -24,6 +24,7 @@ class Course:
     equivalents: str = ""
     exams: str = ""
     playlist: str = ""
+    notes: str = ""  # extra instructions for every lesson of the course
     lessons: list[str] = field(default_factory=list)
 
 
@@ -72,21 +73,31 @@ def _key(topic: str) -> str:
 
 
 def next_lesson(root: Path, rotation: list[str] | None, history: list[dict], max_fails: int = 2,
-                paused: list[str] | None = None) -> Lesson | None:
+                paused: list[str] | None = None, strict: bool = False,
+                recent: list[dict] | None = None) -> Lesson | None:
+    """strict: streams outside ``rotation`` are used only once every rotation stream is finished
+    (otherwise they take turns after it). recent: the runs whose last stream sets the place in the
+    rotation (default: all of ``history``), e.g. only the runs of one daily slot."""
     streams = {k: v for k, v in load(root).items() if k not in (paused or [])}
     if not streams:
         return None
-    order = [s for s in (rotation or []) if s in streams] + [s for s in streams if s not in (rotation or [])]
+    listed = [s for s in dict.fromkeys(rotation or []) if s in streams]
+    extras = [s for s in streams if s not in listed]
+    order = listed if (strict and listed) else listed + extras
     done = {_key(h["topic"]) for h in history
             if h.get("status") in ("success", "upload_failed") and h.get("topic")}
     fails: dict[str, int] = {}
     for h in history:
         if h.get("status") == "failed" and h.get("topic"):
             fails[_key(h["topic"])] = fails.get(_key(h["topic"]), 0) + 1
-    last = next((h.get("stream") for h in reversed(history) if h.get("stream") in order), None)
+    last = next((h.get("stream") for h in reversed(history if recent is None else recent)
+                 if h.get("stream") in order), None)
     start = (order.index(last) + 1) % len(order) if last else 0
-    for i in range(len(order)):
-        for course in streams[order[(start + i) % len(order)]]:
+    names = [order[(start + i) % len(order)] for i in range(len(order))]
+    if order is listed:
+        names += extras  # strict: the other streams only once the rotation is finished
+    for name in names:
+        for course in streams[name]:
             for idx, topic in enumerate(course.lessons):
                 k = _key(topic)
                 if k not in done and fails.get(k, 0) < max_fails:
@@ -102,6 +113,8 @@ def lesson_notes(lesson: Lesson) -> str:
         lines.append(f"The course matches: {c.equivalents}.")
     if c.exams:
         lines.append(f"Relevant exams: {c.exams}. Use the style of worked examples these exams expect.")
+    if c.notes:
+        lines.append(f"Instructions for this course: {c.notes}")
     before = c.lessons[max(0, i - 3):i]
     if before:
         lines.append("Earlier lessons (the viewer may have seen them; you can refer back briefly): " + "; ".join(before) + ".")

@@ -1,0 +1,44 @@
+# title: JAMB UTME Literature in English
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Literature in English / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Literature in English | Literary terms, appreciation and past questions
+# notes: Define each term, show short examples written for the lesson (do not quote long copyrighted texts), then solve UTME-style 4-option questions.
+#
+# Follows the general parts of the JAMB UTME Literature in English syllabus (the parts that do
+# not change with the prescribed texts). Every lesson defines the term, shows short examples
+# written for the lesson, then solves UTME-style 4-option questions.
+# Prescribed texts change every few years: add lessons on the current set texts to
+# automation/topics.txt (e.g. "JAMB Literature: <title> by <author>, plot, themes and characters").
+#
+# --- Literary principles ---
+JAMB Literature: what literature is, its genres and functions
+JAMB Literature: drama, its types (tragedy, comedy, tragicomedy, farce, melodrama)
+JAMB Literature: dramatic techniques, dialogue, soliloquy, aside, monologue and chorus
+JAMB Literature: plot structure, exposition, conflict, climax and resolution
+JAMB Literature: prose, the novel, the novella and the short story
+JAMB Literature: narrative techniques, point of view and the narrator
+JAMB Literature: characterisation, round and flat characters, protagonist and antagonist
+JAMB Literature: setting, theme, mood and tone
+JAMB Literature: poetry, its types (lyric, ode, elegy, sonnet, ballad, epic)
+JAMB Literature: the sonnet, Petrarchan and Shakespearean forms
+JAMB Literature: rhyme, rhyme scheme, rhythm and metre
+JAMB Literature: stanza forms, couplet, tercet, quatrain and free verse
+# --- Figures of speech and devices ---
+JAMB Literature: simile, metaphor and personification
+JAMB Literature: hyperbole, litotes and understatement
+JAMB Literature: irony, sarcasm and satire
+JAMB Literature: alliteration, assonance, consonance and onomatopoeia
+JAMB Literature: oxymoron, paradox and antithesis
+JAMB Literature: metonymy, synecdoche and apostrophe
+JAMB Literature: euphemism, pun, allusion and symbolism
+JAMB Literature: imagery and the five kinds of images
+JAMB Literature: flashback, foreshadowing and suspense
+# --- Literary appreciation ---
+JAMB Literature: how to read an unseen poem and answer the questions
+JAMB Literature: how to read an unseen prose passage and answer the questions
+JAMB Literature: how to read an unseen drama extract and answer the questions
+JAMB Literature: African oral literature, folktales, proverbs and praise songs
+JAMB Literature: periods and movements in literature, an overview
+# --- Exam practice ---
+JAMB Literature: a full set of mixed literary terms questions solved

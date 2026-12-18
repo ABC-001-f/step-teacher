@@ -4,7 +4,7 @@
   "level": "senior secondary / first-year university student",
   "sceneCount": null,
   "aspect": "16:9",
-  "notes": "Teach a complete novice so that anyone can follow: easy, clear, short sentences, everyday words and everyday examples (money, food, football, phones). One new idea at a time; define every new word and every symbol the first time it appears; never skip a step; say WHY before HOW; finish with a short recap and one practice question. Most viewers are US high-school and college students (AP, SAT, college Discrete Math, Calculus, Physics, Chemistry); others come from Nigeria, the UK, India and more: use SI units, neutral examples with varied names, and when notation or words differ between countries mention both (e.g. 'gradient, also called slope').",
+  "notes": "Teach a complete novice so that anyone can follow: easy, clear, short sentences, everyday words and everyday examples (money, food, football, phones). One new idea at a time; define every new word and every symbol the first time it appears; never skip a step; say WHY before HOW; finish with a short recap and one practice question. Viewers are mostly US high-school and college students (AP, SAT, college Discrete Math, Calculus, Physics, Chemistry) and Nigerian JAMB UTME / WAEC candidates; others come from the UK, India and more: use SI units, neutral examples with varied names, and when notation or words differ between countries mention both (e.g. 'gradient, also called slope').",
   "scheme": {
     "_help": "Lessons come from automation/scheme/<stream>/*.txt (one topic per line). Each run takes the next stream in 'rotation'; inside a stream, courses go in file-name order. Streams in 'paused' are skipped (streams in neither list come after the rotation). topics.txt still goes first, for one-off requests.",
     "enabled": true,
@@ -19,8 +19,30 @@
       "chemistry-university"
     ],
     "paused": [
-      "junior",
-      "jamb"
+      "junior"
+    ]
+  },
+  "schedule": {
+    "_help": "Two slots a day; their start times (UTC) and topics depend on the season (months 1-12). Each slot's rotation goes through its streams in turn (streams not listed are used only when every listed one is finished). The start times must match the cron lines in .github/workflows/autopilot.yml. Each video goes public youtube.publishDelayHours after its upload.",
+    "seasons": [
+      {
+        "name": "JAMB",
+        "months": [12, 1, 2, 3],
+        "_help": "Exam season: almost every lesson is JAMB/WAEC, at Nigerian after-school times. Slot 1 goes public about 4:30 pm Nigeria time; slot 2 about 9:30 pm Nigeria time (3:30 pm New York).",
+        "slots": [
+          {"start": "11:07", "rotation": ["jamb-english", "jamb", "jamb-physics", "jamb-chemistry", "jamb-biology", "jamb-government", "jamb-economics", "jamb-literature", "jamb-commerce"]},
+          {"start": "16:07", "rotation": ["jamb", "computing", "jamb-english", "jamb-biology", "physics", "jamb-chemistry", "jamb-physics", "advanced", "jamb-economics", "jamb-government", "chemistry", "jamb-literature", "jamb-commerce", "university"]}
+        ]
+      },
+      {
+        "name": "US",
+        "months": [4, 5, 6, 7, 8, 9, 10, 11],
+        "_help": "The rest of the year: mostly US courses at US after-school times; JAMB lessons continue now and then until they are finished. Slot 1 goes public about 3:30 pm New York (9:30 pm Nigeria); slot 2 about 9:30 pm New York.",
+        "slots": [
+          {"start": "16:07", "rotation": ["computing", "jamb-english", "physics", "advanced", "jamb", "chemistry", "university", "jamb-physics", "senior", "physics-university", "jamb-chemistry", "chemistry-university", "jamb-biology"]},
+          {"start": "22:07", "rotation": ["computing", "physics", "advanced", "chemistry", "university", "senior", "physics-university", "chemistry-university"]}
+        ]
+      }
     ]
   },
   "frameCheck": {

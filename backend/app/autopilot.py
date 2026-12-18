@@ -94,6 +94,28 @@ def queued_topics() -> list[str]:
     return out
 
 
+def slot_rotation(cfg: dict) -> tuple[str, int | None, list[str] | None]:
+    """(season, slot number, rotation) of this run's daily slot, from $AUTOPILOT_SEASON and
+    $AUTOPILOT_SLOT (set by automation/gate.py) and config.json "schedule". The rotation is None
+    when there is no such slot: then scheme.rotation is used."""
+    season = os.environ.get("AUTOPILOT_SEASON", "").strip()
+    try:
+        slot_no = int(os.environ.get("AUTOPILOT_SLOT", "").strip())
+    except ValueError:
+        return season, None, None
+    for s in (cfg.get("schedule") or {}).get("seasons") or []:
+        if s.get("name") == season:
+            slots = s.get("slots") or []
+            if 1 <= slot_no <= len(slots) and slots[slot_no - 1].get("rotation"):
+                return season, slot_no, [str(x) for x in slots[slot_no - 1]["rotation"]]
+    return season, slot_no, None
+
+
+def is_exam_prep(lesson) -> bool:
+    """A JAMB/WAEC exam-preparation course (its titles name the exam, not a US course)."""
+    return lesson is not None and "JAMB" in f"{lesson.course.title} {lesson.course.stream}".upper()
+
+
 def pick_topic(cfg: dict, history: list[dict]):
     """(topic, source, scheme lesson or None).
 
@@ -116,8 +138,15 @@ def pick_topic(cfg: dict, history: list[dict]):
             return t, "topics.txt", None
     sch = cfg.get("scheme") or {}
     if sch.get("enabled", True):
-        lesson = scheme.next_lesson(AUTOMATION / "scheme", list(sch.get("rotation") or []), history,
-                                    paused=list(sch.get("paused") or []))
+        season, slot_no, rotation = slot_rotation(cfg)
+        if rotation is not None:  # this daily slot has its own rotation (config.json "schedule")
+            log(f"Slot {slot_no} of the '{season}' season: rotation {', '.join(rotation)}")
+            recent = [h for h in history if h.get("season") == season and h.get("slotNo") == slot_no]
+            lesson = scheme.next_lesson(AUTOMATION / "scheme", rotation, history, strict=True, recent=recent,
+                                        paused=list(sch.get("paused") or []))
+        else:
+            lesson = scheme.next_lesson(AUTOMATION / "scheme", list(sch.get("rotation") or []), history,
+                                        paused=list(sch.get("paused") or []))
         if lesson:
             return lesson.topic, "scheme", lesson
     past = [h.get("topic") for h in history if h.get("topic")][-150:]
@@ -458,10 +487,16 @@ def youtube_metadata(pid: str, lesson=None, promo: dict | None = None) -> dict:
             c = lesson.course
             course_hint = (f'\n\nThis video is lesson {lesson.index + 1} of the course "{c.title}" for {c.level}. '
                            f"Viewers come from many countries: {c.equivalents}. Exams: {c.exams}. "
-                           "Mention the most relevant exams/classes in the description and tags, without stuffing. "
-                           "Most viewers are US students: when one of the US courses above fits (e.g. 'Discrete Math', "
-                           "'AP Physics 1', 'AP Chemistry', 'Calc 1', 'SAT Math'), start the title with it, "
-                           "e.g. 'Discrete Math: Truth Tables for AND, OR and NOT'.")
+                           "Mention the most relevant exams/classes in the description and tags, without stuffing. ")
+            if is_exam_prep(lesson):
+                course_hint += ("This lesson is for Nigerian JAMB UTME and WAEC candidates: start the title with "
+                                "the exam and subject, e.g. 'JAMB Physics: Projectile Motion Past Questions Solved' "
+                                "or 'JAMB English: Concord Rules With Past Questions', and use tags such as JAMB "
+                                "past questions, UTME, WAEC, CBT.")
+            else:
+                course_hint += ("Most viewers are US students: when one of the US courses above fits (e.g. "
+                                "'Discrete Math', 'AP Physics 1', 'AP Chemistry', 'Calc 1', 'SAT Math'), start the "
+                                "title with it, e.g. 'Discrete Math: Truth Tables for AND, OR and NOT'.")
         prompt = youtube_prompt(data) + course_hint + (
             '\n\nRespond with ONLY JSON: {"title": "best of the five titles", "description": "...", '
             '"tags": ["..."], "pinnedComment": "..."}'
@@ -627,6 +662,11 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
     level = cfg.get("level")
     if lesson is not None:
         level = lesson.course.level or level
+    notes = cfg.get("notes") or ""
+    if is_exam_prep(lesson):
+        notes += ("\nThis Short is for Nigerian JAMB UTME and WAEC candidates: use a real UTME-style 4-option "
+                  "question, and start the title with the exam and subject, e.g. 'JAMB Chemistry: ...' "
+                  "(not a US course name).")
     shorts_dir = OUT / "shorts"
     shorts_dir.mkdir(parents=True, exist_ok=True)
     yt = dict(cfg.get("youtube") or {})
@@ -645,7 +685,7 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
         sub: dict = {"warnings": []}
         try:
             made = [f"{r['title']}: {r.get('teaches') or ''}".strip(": ") for r in results if r.get("title")]
-            script, model, _ = gemini_script(shorts_prompt(main_data, angle, how, level, cfg.get("notes"), made),
+            script, model, _ = gemini_script(shorts_prompt(main_data, angle, how, level, notes, made),
                                              cfg, f"Short {i + 1} ({angle})")
             script["canvas"] = {**(script.get("canvas") or {}), "width": 1080, "height": 1920}
             script.setdefault("defaults", {})["rate"] = int(sc.get("voiceRate", 8))
@@ -717,6 +757,9 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
         summary["topic"] = topic
         if lesson is not None:
             summary.update(stream=lesson.course.stream, course=lesson.course.title, lessonNo=lesson.index + 1)
+        season, slot_no, _ = slot_rotation(cfg)
+        if slot_no:
+            summary.update(season=season, slotNo=slot_no, slot=os.environ.get("AUTOPILOT_SLOT_KEY") or None)
         log(f"Topic: {topic} ({summary['topicSource']}"
             + (f", {lesson.course.title} lesson {lesson.index + 1}" if lesson is not None else "") + ")")
 
@@ -799,7 +842,8 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     if summary.get("topic"):
         entry = {k: summary.get(k) for k in
-                 ("finishedAt", "status", "topic", "stream", "course", "lessonNo", "title", "duration", "video",
+                 ("finishedAt", "status", "topic", "stream", "course", "lessonNo", "season", "slotNo", "slot", "title",
+                  "duration", "video",
                   "youtubeUrl", "youtubePublishAt", "step", "error")}
         if summary.get("shorts"):
             entry["shorts"] = [{k: sh.get(k) for k in ("title", "youtubeUrl", "publishAt", "status", "error")}

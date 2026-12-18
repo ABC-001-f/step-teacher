@@ -1,0 +1,48 @@
+# title: JAMB UTME Economics
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Economics / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Economics | Full syllabus with past questions solved
+# notes: Teach the idea quickly, then solve UTME-style 4-option multiple choice questions with the fastest correct method and show why the wrong options are wrong.
+#
+# Follows the JAMB UTME Economics syllabus. Each lesson explains the idea with graphs and
+# worked calculations, then solves UTME-style 4-option questions.
+#
+# --- Basic ideas ---
+JAMB Economics: scarcity, choice, scale of preference and opportunity cost
+JAMB Economics: economic systems, capitalist, socialist and mixed
+JAMB Economics: tools of analysis, tables, graphs, mean, median and mode
+# --- Demand, supply and prices ---
+JAMB Economics: demand, the law of demand and shifts of the demand curve
+JAMB Economics: supply, the law of supply and shifts of the supply curve
+JAMB Economics: price determination, equilibrium, surplus and shortage
+JAMB Economics: price control, maximum and minimum prices
+JAMB Economics: elasticity of demand, calculating and interpreting it
+JAMB Economics: elasticity of supply and cross elasticity
+JAMB Economics: utility, total and marginal utility, consumer equilibrium
+# --- Production and costs ---
+JAMB Economics: factors of production and their rewards
+JAMB Economics: total, average and marginal product, the law of diminishing returns
+JAMB Economics: costs of production, fixed, variable, average and marginal cost
+JAMB Economics: revenue, total, average and marginal revenue
+JAMB Economics: business organisations, sole trader to public company
+JAMB Economics: perfect competition, short run and long run
+JAMB Economics: monopoly, monopolistic competition and oligopoly
+# --- National economy ---
+JAMB Economics: national income, GDP, GNP and how they are measured
+JAMB Economics: money, its functions and the demand for money
+JAMB Economics: inflation and deflation, causes, effects and control
+JAMB Economics: the central bank, commercial banks and credit creation
+JAMB Economics: monetary policy and fiscal policy
+JAMB Economics: public finance, taxation, its types and principles
+JAMB Economics: population, theories and the working population
+JAMB Economics: unemployment, types and remedies
+JAMB Economics: agriculture in Nigeria, problems and policies
+JAMB Economics: industrialisation and the location of industries
+JAMB Economics: petroleum and the Nigerian economy
+JAMB Economics: economic growth, development and development planning
+# --- International economics ---
+JAMB Economics: international trade, absolute and comparative advantage
+JAMB Economics: balance of payments and balance of trade
+JAMB Economics: exchange rates, devaluation and their effects
+JAMB Economics: international economic organisations (ECOWAS, IMF, World Bank, WTO)

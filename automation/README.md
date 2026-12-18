@@ -179,14 +179,23 @@ Never commit `client_secret.json` or the token, and delete the JSON file when yo
 
 ## Running it
 
-- **Automatically:** two slots a day, at 16:07 and 22:07 UTC (11:07 am and 5:07 pm New York), timed for
-  US students, most of the audience. The main video is uploaded as scheduled and goes public 3 hours after
-  the upload (`youtube.publishDelayHours`), about 3:30 pm and 9:30 pm New York, and the Shorts 1 and 2 hours
-  after that (`shorts.publishDelayHours`):
+- **Automatically:** two slots a day; their times and topics follow the season (`config.json` ->
+  `schedule`, with matching cron lines in the workflow):
+  - **JAMB season, December-March:** slots at 11:07 and 16:07 UTC. Slot 1 is all JAMB/WAEC
+    (English, Maths, Physics, Chemistry, Biology, Government, Economics, Literature, Commerce);
+    slot 2 is mostly JAMB with some US courses. Videos go public about 4:30 pm and 9:30 pm in Nigeria.
+  - **US season, April-November:** slots at 16:07 and 22:07 UTC, mostly US courses (JAMB lessons
+    continue now and then in slot 1 until they are finished). Videos go public about 3:30 pm and
+    9:30 pm in New York.
+
+  The main video is uploaded as scheduled and goes public 3 hours after the upload
+  (`youtube.publishDelayHours`), the Shorts 1 and 2 hours after that (`shorts.publishDelayHours`).
+  Each slot has its own rotation of streams (`automation/scheme/<stream>/`); streams it does not
+  list are used only when its own are finished, and `scheme.paused` streams never.
   1 video + 2 Shorts each time, so 6 uploads a day. GitHub often starts scheduled runs late
   (sometimes by hours) or skips them, so each slot also has two backup triggers, 2 and 4 hours
   later. `automation/gate.py` lets only one of them make a video: a scheduled run is skipped if a
-  video already reached YouTube in the last 4 hours, or if 2 already did in the current YouTube
+  video of the same slot already reached YouTube, or if 2 already did in the current YouTube
   quota day (which resets at midnight Pacific time). A run that failed before its video reached
   YouTube does not count, so the next backup tries again. Manual runs always run (and count).
   More slots a day would go over the YouTube upload quota.

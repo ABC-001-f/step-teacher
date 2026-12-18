@@ -1,0 +1,58 @@
+# title: JAMB UTME Physics
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Physics / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Physics | Full syllabus with past questions solved
+# notes: Teach the idea quickly, then solve UTME-style 4-option multiple choice questions with the fastest correct method and show why the wrong options are wrong.
+#
+# Follows the JAMB UTME Physics syllabus. Each lesson teaches the idea quickly, then solves
+# UTME-style 4-option multiple choice questions with the fastest correct method.
+#
+# --- Mechanics ---
+JAMB Physics: measurement, units, dimensions and significant figures
+JAMB Physics: scalars and vectors, resolving and adding vectors
+JAMB Physics: motion graphs and the equations of uniformly accelerated motion
+JAMB Physics: projectiles, time of flight, maximum height and range
+JAMB Physics: Newton's laws of motion and momentum
+JAMB Physics: impulse, collisions and conservation of momentum
+JAMB Physics: friction and motion on an inclined plane
+JAMB Physics: circular motion and centripetal force
+JAMB Physics: gravitational field, escape velocity and satellites
+JAMB Physics: equilibrium of forces, moments and centre of gravity
+JAMB Physics: work, energy and power
+JAMB Physics: simple machines, mechanical advantage, velocity ratio and efficiency
+JAMB Physics: elasticity, Hooke's law and Young's modulus
+JAMB Physics: pressure in liquids and gases, and atmospheric pressure
+JAMB Physics: Archimedes' principle, flotation and relative density
+JAMB Physics: simple harmonic motion and the simple pendulum
+# --- Heat ---
+JAMB Physics: temperature scales and thermometers
+JAMB Physics: thermal expansion of solids, liquids and gases
+JAMB Physics: the gas laws and the general gas equation
+JAMB Physics: specific heat capacity and latent heat
+JAMB Physics: vapour pressure, boiling and humidity
+JAMB Physics: conduction, convection and radiation
+# --- Waves, sound and light ---
+JAMB Physics: types and properties of waves, the wave equation
+JAMB Physics: sound waves, echoes, resonance and musical notes
+JAMB Physics: reflection of light, plane and curved mirrors
+JAMB Physics: refraction, refractive index, critical angle and total internal reflection
+JAMB Physics: lenses, the lens formula and magnification
+JAMB Physics: optical instruments, the eye and its defects
+JAMB Physics: dispersion of light and the electromagnetic spectrum
+# --- Electricity and magnetism ---
+JAMB Physics: electrostatics, Coulomb's law and electric field
+JAMB Physics: capacitors, capacitance and energy stored
+JAMB Physics: current, Ohm's law and resistivity
+JAMB Physics: resistors in series and parallel, e.m.f. and internal resistance
+JAMB Physics: electrical energy, power and cost of electricity
+JAMB Physics: the Wheatstone bridge, metre bridge and potentiometer
+JAMB Physics: magnetic fields and the force on a current-carrying conductor
+JAMB Physics: electromagnetic induction, generators and transformers
+JAMB Physics: alternating current, reactance and resonance in a.c. circuits
+# --- Modern physics ---
+JAMB Physics: structure of the atom and energy levels
+JAMB Physics: the photoelectric effect and work function
+JAMB Physics: radioactivity, half-life and nuclear equations
+JAMB Physics: nuclear fission, fusion and mass-energy equivalence
+JAMB Physics: semiconductors, diodes and rectification

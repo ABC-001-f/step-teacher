@@ -1,0 +1,53 @@
+# title: JAMB UTME Chemistry
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Chemistry / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Chemistry | Full syllabus with past questions solved
+# notes: Teach the idea quickly, then solve UTME-style 4-option multiple choice questions with the fastest correct method and show why the wrong options are wrong.
+#
+# Follows the JAMB UTME Chemistry syllabus. Each lesson teaches the idea quickly, then solves
+# UTME-style 4-option multiple choice questions with the fastest correct method.
+#
+# --- Basic chemistry ---
+JAMB Chemistry: separation of mixtures and purification of substances
+JAMB Chemistry: chemical combination, laws of chemical combination
+JAMB Chemistry: the mole concept, molar mass and Avogadro's number
+JAMB Chemistry: chemical equations and stoichiometry calculations
+JAMB Chemistry: kinetic theory and the gas laws
+JAMB Chemistry: atomic structure, isotopes and relative atomic mass
+JAMB Chemistry: electronic configuration and the periodic table
+JAMB Chemistry: periodic trends, ionisation energy, electronegativity and atomic radius
+JAMB Chemistry: chemical bonding, ionic, covalent, dative and metallic
+JAMB Chemistry: shapes of molecules and intermolecular forces
+# --- Physical chemistry ---
+JAMB Chemistry: water, hardness of water and its removal
+JAMB Chemistry: solubility and solubility curves
+JAMB Chemistry: acids, bases and salts, pH and indicators
+JAMB Chemistry: volumetric analysis, titration calculations
+JAMB Chemistry: oxidation and reduction, oxidation numbers
+JAMB Chemistry: electrolysis and Faraday's laws
+JAMB Chemistry: electrochemical cells and the electrochemical series
+JAMB Chemistry: energy changes, enthalpy and bond energies
+JAMB Chemistry: rates of reaction and the factors that affect them
+JAMB Chemistry: chemical equilibrium and Le Chatelier's principle
+# --- Inorganic chemistry ---
+JAMB Chemistry: hydrogen and oxygen, preparation and properties
+JAMB Chemistry: air, pollution and the environment
+JAMB Chemistry: carbon and its compounds, oxides of carbon
+JAMB Chemistry: nitrogen, ammonia and nitric acid
+JAMB Chemistry: sulphur, sulphur dioxide and the contact process
+JAMB Chemistry: chlorine and the halogens
+JAMB Chemistry: metals, their extraction and reactivity
+JAMB Chemistry: iron, rusting and its prevention
+JAMB Chemistry: tests for gases, cations and anions
+# --- Organic chemistry ---
+JAMB Chemistry: introduction to organic chemistry, functional groups and naming
+JAMB Chemistry: alkanes, alkenes and alkynes
+JAMB Chemistry: isomerism in organic compounds
+JAMB Chemistry: benzene and aromatic compounds
+JAMB Chemistry: alkanols, alkanoic acids and esters
+JAMB Chemistry: fats, oils, soaps and detergents
+JAMB Chemistry: polymers, plastics and petroleum refining
+JAMB Chemistry: carbohydrates and proteins
+# --- Nuclear chemistry ---
+JAMB Chemistry: radioactivity, half-life and nuclear reactions

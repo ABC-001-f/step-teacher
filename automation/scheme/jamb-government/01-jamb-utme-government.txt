@@ -1,0 +1,42 @@
+# title: JAMB UTME Government
+# level: final-year senior secondary student or school leaver preparing for the JAMB UTME (age 16-19)
+# equivalents: Nigeria SSS 3 Government / UTME candidates · post-secondary pre-degree and JUPEB candidates
+# exams: JAMB UTME (CBT), Post-UTME screening tests, WAEC, NECO
+# playlist: JAMB UTME Government | Full syllabus with past questions solved
+# notes: Stick to settled facts found in standard textbooks; give no opinions about current politicians or parties. Explain with clear examples and simple diagrams, then solve UTME-style 4-option questions.
+#
+# Follows the JAMB UTME Government syllabus. Each lesson explains the idea with clear
+# examples and simple diagrams, then solves UTME-style 4-option questions. Stick to settled
+# facts found in standard textbooks; no opinions about current politicians or parties.
+#
+# --- Elements of government ---
+JAMB Government: the meaning of government, the state and the nation
+JAMB Government: power, authority, legitimacy and sovereignty
+JAMB Government: democracy, its types and features
+JAMB Government: monarchy, aristocracy, oligarchy and totalitarianism
+JAMB Government: capitalism, socialism, communism, fascism and feudalism
+JAMB Government: constitutions, their sources and types (written, unwritten, rigid, flexible)
+JAMB Government: separation of powers and checks and balances
+JAMB Government: rule of law and its limitations
+JAMB Government: unitary, federal and confederal systems
+JAMB Government: presidential and parliamentary systems compared
+JAMB Government: the legislature, executive and judiciary
+JAMB Government: citizenship, rights and duties of citizens
+JAMB Government: political parties and pressure groups
+JAMB Government: elections, electoral systems and electoral bodies
+JAMB Government: public opinion and the mass media
+JAMB Government: the civil service and public corporations
+JAMB Government: local government, its functions and reforms
+# --- Political development in Nigeria ---
+JAMB Government: pre-colonial political systems (Hausa-Fulani, Yoruba, Igbo)
+JAMB Government: colonial rule, indirect rule and its effects
+JAMB Government: nationalism and the road to independence
+JAMB Government: Nigeria's constitutional development from 1922 to 1960
+JAMB Government: Nigeria's constitutions from 1963 to 1999
+JAMB Government: military rule in Nigeria and its effects
+JAMB Government: Nigerian federalism and inter-governmental relations
+# --- Foreign policy and international organisations ---
+JAMB Government: Nigeria's foreign policy, principles and Africa as centrepiece
+JAMB Government: the United Nations, its organs and functions
+JAMB Government: the African Union and ECOWAS
+JAMB Government: the Commonwealth and OPEC
