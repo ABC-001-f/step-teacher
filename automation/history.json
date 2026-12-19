@@ -487,5 +487,39 @@
         "error": "GeminiError: Gemini failed after 8 attempt(s): gemini-flash-latest: HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry"
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-19T16:12:12+00:00",
+    "status": "success",
+    "topic": "JAMB English: how to answer comprehension passage questions quickly and correctly",
+    "stream": "jamb-english",
+    "course": "JAMB UTME Use of English",
+    "lessonNo": 1,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-19T11:07Z",
+    "title": "JAMB English: How to Answer Comprehension Passage Questions Quickly and Correctly",
+    "duration": 134.9,
+    "video": "jamb-english-how-to-answer-comprehension_1920x1080_30fps_20261219-154948.mp4",
+    "youtubeUrl": "https://youtu.be/ibNOeHF2xMM",
+    "youtubePublishAt": "2026-12-19T18:56:20Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB English: The Golden Comprehension Rule",
+        "youtubeUrl": "https://youtube.com/shorts/z-yB3CdTgEY",
+        "publishAt": "2026-12-19T19:56:20Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB English: Solve Comprehension Questions",
+        "youtubeUrl": "https://youtube.com/shorts/adBnrUKYvEw",
+        "publishAt": "2026-12-19T20:56:20Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
