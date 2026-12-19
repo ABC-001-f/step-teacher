@@ -521,5 +521,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-19T18:31:32+00:00",
+    "status": "success",
+    "topic": "Negation, conjunction and disjunction with truth tables",
+    "stream": "computing",
+    "course": "Logic & Proofs",
+    "lessonNo": 2,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-19T16:07Z",
+    "title": "Negation, Conjunction, and Disjunction with Truth Tables",
+    "duration": 258.1,
+    "video": "negation-conjunction-and-disjunction-wit_1920x1080_30fps_20261219-175026.mp4",
+    "youtubeUrl": "https://youtu.be/YmTy7K_VcNo",
+    "youtubePublishAt": "2026-12-19T21:00:07Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Discrete Math: How Inclusive OR Works",
+        "youtubeUrl": "https://youtube.com/shorts/P9-5iTUOXuo",
+        "publishAt": "2026-12-19T22:00:07Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Discrete Math: How to Solve Truth Table Exam Questions",
+        "youtubeUrl": "https://youtube.com/shorts/0vbRK1MJNeM",
+        "publishAt": "2026-12-19T23:00:07Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
