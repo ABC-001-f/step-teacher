@@ -555,5 +555,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-20T17:01:44+00:00",
+    "status": "success",
+    "topic": "JAMB UTME maths: fractions, decimals, significant figures and approximation",
+    "stream": "jamb",
+    "course": "JAMB UTME Mathematics",
+    "lessonNo": 2,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-20T11:07Z",
+    "title": "JAMB UTME Maths: Fractions, Decimals, Significant Figures and Approximation",
+    "duration": 183.5,
+    "video": "jamb-utme-maths-fractions-decimals-signi_1920x1080_30fps_20261220-162054.mp4",
+    "youtubeUrl": "https://youtu.be/-dvJwGrRjbE",
+    "youtubePublishAt": "2026-12-20T19:27:35Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Maths: Significant Figures Rule",
+        "youtubeUrl": "https://youtube.com/shorts/VR2Q6pXxre4",
+        "publishAt": "2026-12-20T20:27:35Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Maths: Significant Figures & Decimals",
+        "youtubeUrl": "https://youtube.com/shorts/1UAwu0rZqKA",
+        "publishAt": "2026-12-20T21:27:35Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
