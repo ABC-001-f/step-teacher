@@ -589,5 +589,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-20T18:56:32+00:00",
+    "status": "success",
+    "topic": "JAMB English: finding the main idea, inference and the writer's attitude in a passage",
+    "stream": "jamb-english",
+    "course": "JAMB UTME Use of English",
+    "lessonNo": 2,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-20T16:07Z",
+    "title": "JAMB English: Main Idea, Inference, and Writer's Attitude",
+    "duration": 441.8,
+    "video": "jamb-english-main-idea-inference-and-wri_1920x1080_30fps_20261220-180700.mp4",
+    "youtubeUrl": "https://youtu.be/WQ48jqt5W04",
+    "youtubePublishAt": "2026-12-20T21:25:19Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB English: How to Find the Main Idea",
+        "youtubeUrl": "https://youtube.com/shorts/N14BwLyWG1Y",
+        "publishAt": "2026-12-20T22:25:19Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB English: How to Spot Writer's Attitude",
+        "youtubeUrl": "https://youtube.com/shorts/o00ypvCyv_8",
+        "publishAt": "2026-12-20T23:25:19Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
