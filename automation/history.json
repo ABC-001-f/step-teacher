@@ -623,5 +623,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-21T21:23:20+00:00",
+    "status": "success",
+    "topic": "JAMB Biology: characteristics of living things and levels of organisation",
+    "stream": "jamb-biology",
+    "course": "JAMB UTME Biology",
+    "lessonNo": 1,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-21T16:07Z",
+    "title": "JAMB Biology: Characteristics of Living Things and Levels of Organisation",
+    "duration": 164.5,
+    "video": "jamb-biology-characteristics-of-living-t_1920x1080_30fps_20261221-203927.mp4",
+    "youtubeUrl": "https://youtu.be/l9xr3lsUNys",
+    "youtubePublishAt": "2026-12-21T23:48:11Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Biology: Levels of Organisation",
+        "youtubeUrl": "https://youtube.com/shorts/Gr2fnyGhZ14",
+        "publishAt": "2026-12-22T00:48:11Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Biology: Excretion vs Egestion",
+        "youtubeUrl": "https://youtube.com/shorts/dxGBnGIDz0Q",
+        "publishAt": "2026-12-22T01:48:11Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
