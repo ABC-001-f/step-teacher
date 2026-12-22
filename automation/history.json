@@ -657,5 +657,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-22T19:20:35+00:00",
+    "status": "success",
+    "topic": "Reading a vernier caliper and micrometer screw gauge with zero error correction",
+    "stream": "physics",
+    "course": "Senior Secondary Physics 1",
+    "lessonNo": 4,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-22T16:07Z",
+    "title": "Reading Vernier Calipers and Micrometer Screw Gauges with Zero Error Correction",
+    "duration": 304.6,
+    "video": "reading-vernier-calipers-and-micrometer_1920x1080_30fps_20261222-182926.mp4",
+    "youtubeUrl": "https://youtu.be/3IsvIwmFcmk",
+    "youtubePublishAt": "2026-12-22T21:43:50Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Physics: Why We SUBTRACT Zero Error",
+        "youtubeUrl": "https://youtube.com/shorts/2voKW6r-oWs",
+        "publishAt": "2026-12-22T22:43:50Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "AP Physics: Micrometer Exam Trap Solved",
+        "youtubeUrl": null,
+        "publishAt": null,
+        "status": "failed",
+        "error": "RuntimeError: narration failed for: circle_ans: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
+      }
+    ]
   }
 ]
