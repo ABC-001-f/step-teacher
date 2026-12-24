@@ -725,5 +725,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-24T19:00:56+00:00",
+    "status": "success",
+    "topic": "JAMB Physics: measurement, units, dimensions and significant figures",
+    "stream": "jamb-physics",
+    "course": "JAMB UTME Physics",
+    "lessonNo": 1,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-24T16:07Z",
+    "title": "JAMB Physics: Measurement, Units, Dimensions & Significant Figures",
+    "duration": 477.7,
+    "video": "jamb-physics-measurement-units-dimension_1920x1080_30fps_20261224-181119.mp4",
+    "youtubeUrl": "https://youtu.be/Lxy_kFezc24",
+    "youtubePublishAt": "2026-12-24T21:29:05Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Physics: Dimensions of Gravitational Constant",
+        "youtubeUrl": "https://youtube.com/shorts/m2MWeWp5FCA",
+        "publishAt": "2026-12-24T22:29:05Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Physics: Reading a Micrometer Gauge",
+        "youtubeUrl": "https://youtube.com/shorts/kIEcSLS3CjQ",
+        "publishAt": "2026-12-24T23:29:05Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
