@@ -116,7 +116,7 @@ class RenderManager:
         if kind == "video":
             output = pdir / "exports" / f"{slugify(script.title)}_{width}x{height}_{fps}fps_{stamp}.mp4"
         else:
-            output = pdir / "thumbnails" / "thumb.png"
+            output = pdir / "thumbnails" / "thumb.jpg"
         output.parent.mkdir(parents=True, exist_ok=True)
         from .util import dump_script
 
@@ -137,6 +137,7 @@ class RenderManager:
             },
             "output": output.resolve().as_posix(),
             "frame": int(frame or 0),
+            "scale": 2 if kind == "still" else 1,  # thumbnails at 2x (e.g. 2560x1440)
             "crf": crf,
             "concurrency": None,
         }
@@ -264,7 +265,7 @@ class RenderManager:
                 job.output_url = None
             if job.kind == "still":
                 try:
-                    storage.update_meta(job.project_id, thumbnail="thumbnails/thumb.png")
+                    storage.update_meta(job.project_id, thumbnail="thumbnails/thumb.jpg")
                 except Exception:
                     pass
                 if job.output_url:

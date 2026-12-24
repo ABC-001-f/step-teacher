@@ -160,7 +160,9 @@ async function main() {
       composition,
       output,
       frame,
+      scale: job.scale && job.scale > 0 ? job.scale : 1, // thumbnails: 2x pixels, sharper after YouTube's downscale
       imageFormat: output.toLowerCase().endsWith('.jpg') || output.toLowerCase().endsWith('.jpeg') ? 'jpeg' : 'png',
+      jpegQuality: 92, // a 2x JPEG stays well under YouTube's 2 MB thumbnail limit
       overwrite: true,
     });
     say('PROGRESS 1.0000');

@@ -230,7 +230,7 @@ def test_render_protocol(client, fake_studio):
     j = wait_job(client, r.json()["jobId"])
     assert j["status"] == "done"
     meta = client.get("/api/projects").json()[0]
-    assert meta["thumbnailUrl"].startswith(f"/files/{pid}/thumbnails/thumb.png")
+    assert meta["thumbnailUrl"].startswith(f"/files/{pid}/thumbnails/thumb.jpg")
 
     script = d["script"]
     script["title"] = "FAIL"

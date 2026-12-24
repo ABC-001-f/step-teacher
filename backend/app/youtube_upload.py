@@ -249,7 +249,7 @@ def upload(video: Path, thumbnail: Path | None, meta: dict, settings: dict, *,
                             "private until you publish it in YouTube Studio")
         if thumbnail and thumbnail.exists():
             t = http.post(f"{UPLOAD}/thumbnails/set", params={"videoId": vid},
-                          headers={**headers, "Content-Type": "image/png"}, content=thumbnail.read_bytes())
+                          headers={**headers, "Content-Type": "image/jpeg" if thumbnail.suffix.lower() in (".jpg", ".jpeg") else "image/png"}, content=thumbnail.read_bytes())
             if t.status_code != 200:
                 warnings.append(f"thumbnail not set: {_err(t)} (custom thumbnails need a phone-verified channel)")
         playlist = settings.get("playlistId")

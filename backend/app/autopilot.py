@@ -752,7 +752,7 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
             final = shorts_dir / f"short{i + 1}_{video.stem}.mp4"
             final.write_bytes(video.read_bytes())
             res["step"] = "thumbnail"
-            thumb_png: Path | None = shorts_dir / f"{final.stem}_thumbnail.png"
+            thumb_png: Path | None = shorts_dir / f"{final.stem}_thumbnail.jpg"
             try:  # portrait (1080x1920) thumbnail in the lesson's audience style
                 thumb_png.write_bytes(render(pid, "still", cfg, rw, rh,
                                               {**thumb_style(lesson), **({"art": thumb_art} if thumb_art else {})}).read_bytes())
@@ -867,7 +867,7 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
         final_video = OUT / f"{base}.mp4"
         final_video.write_bytes(video.read_bytes())
         if thumb and thumb.exists():
-            (OUT / f"{base}_thumbnail.png").write_bytes(thumb.read_bytes())
+            (OUT / f"{base}_thumbnail.jpg").write_bytes(thumb.read_bytes())
         (OUT / f"{base}.srt").write_text(meta.pop("srt"), encoding="utf-8")
         (OUT / f"{base}_youtube.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
         summary.update(video=final_video.name, sizeMB=round(final_video.stat().st_size / 1e6, 1),
@@ -878,7 +878,7 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
         when = publish_time(datetime.now(timezone.utc), [delay], 0) if delay > 0 else None
         if when:  # uploaded now as scheduled: YouTube makes it public `delay` hours later
             meta["publishAt"] = when
-        summary["youtubeUrl"] = upload_to_youtube(final_video, OUT / f"{base}_thumbnail.png", meta, cfg, summary)
+        summary["youtubeUrl"] = upload_to_youtube(final_video, OUT / f"{base}_thumbnail.jpg", meta, cfg, summary)
 
         if shorts:
             summary["step"] = "shorts"

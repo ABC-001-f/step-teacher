@@ -278,9 +278,9 @@ export const SubjectArt: React.FC<{ subject: Subject; x: number; y: number; size
 /** Light rays behind the art (the classic "burst"). */
 export const Burst: React.FC<{ cx: number; cy: number; r: number; color: string }> = ({ cx, cy, r, color }) => (
   <g>
-    {Array.from({ length: 18 }, (_, i) => {
-      const a0 = (i / 18) * Math.PI * 2;
-      const a1 = a0 + Math.PI / 30;
+    {Array.from({ length: 12 }, (_, i) => {
+      const a0 = (i / 12) * Math.PI * 2;
+      const a1 = a0 + Math.PI / 16;
       return (
         <path key={i} fill={color}
           d={`M${cx} ${cy} L${cx + Math.cos(a0) * r} ${cy + Math.sin(a0) * r} L${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r} Z`} />

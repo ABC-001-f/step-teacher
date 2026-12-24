@@ -101,9 +101,10 @@ def _quick_script_info(d: Path) -> tuple[str, float, int]:
 
 
 def thumbnail_url(project_id: str) -> str | None:
-    thumb = projects_root() / project_id / "thumbnails" / "thumb.png"
-    if thumb.exists():
-        return f"/files/{project_id}/thumbnails/thumb.png?v={int(thumb.stat().st_mtime)}"
+    for name in ("thumb.jpg", "thumb.png"):  # thumb.png: made before thumbnails were JPEGs
+        thumb = projects_root() / project_id / "thumbnails" / name
+        if thumb.exists():
+            return f"/files/{project_id}/thumbnails/{name}?v={int(thumb.stat().st_mtime)}"
     return None
 
 
