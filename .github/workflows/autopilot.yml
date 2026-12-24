@@ -17,11 +17,18 @@ on:
     # (youtube.publishDelayHours); making it takes about an hour. Every run of a day falls in one YouTube
     # quota day (which starts at midnight Pacific, 07:00-08:00 UTC).
     # JAMB season, December-March: slots at 11:07 and 16:07 UTC, public about 4:30 pm and 9:30 pm in Nigeria.
+    # GitHub drops many scheduled runs at busy times (from 21 Dec 2026 it started none between 11:00 and
+    # 16:00 UTC), so each slot has several extra triggers at quiet minutes. The repository is public, so
+    # Actions minutes are free; a trigger whose slot already has a video stops in seconds (automation/gate.py).
     - cron: "7 11,16 * 1-3,12 *" # main
     - cron: "7 13,15,18,20 * 1-3,12 *" # backups: 2 and 4 hours later, used only if the slot has no video yet
+    - cron: "23,53 11-15 * 1-3,12 *" # extra slot 1 triggers
+    - cron: "41 16-20 * 1-3,12 *" # extra slot 2 triggers
     # US season, April-November: slots at 16:07 and 22:07 UTC, public about 3:30 pm and 9:30 pm New York.
     - cron: "7 16,22 * 4-11 *" # main
     - cron: "7 0,2,18,20 * 4-11 *" # backups
+    - cron: "23,53 16-21 * 4-11 *" # extra slot 1 triggers
+    - cron: "41 22,23,0-3 * 4-11 *" # extra slot 2 triggers
   workflow_dispatch:
     inputs:
       topic:
