@@ -676,7 +676,7 @@ def publish_time(posted: datetime, delays: list[float], i: int) -> str | None:
 
 
 def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cfg: dict,
-                summary: dict) -> list[dict]:
+                summary: dict, thumb_art: str | None = None) -> list[dict]:
     """Make, render and upload the Shorts of a finished lesson; each links to the main video.
 
     Never fails the run: a Short that fails is reported in the summary (and its file, if one
@@ -754,7 +754,8 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
             res["step"] = "thumbnail"
             thumb_png: Path | None = shorts_dir / f"{final.stem}_thumbnail.png"
             try:  # portrait (1080x1920) thumbnail in the lesson's audience style
-                thumb_png.write_bytes(render(pid, "still", cfg, rw, rh, thumb_style(lesson)).read_bytes())
+                thumb_png.write_bytes(render(pid, "still", cfg, rw, rh,
+                                              {**thumb_style(lesson), **({"art": thumb_art} if thumb_art else {})}).read_bytes())
             except Exception as exc:
                 thumb_png = None
                 sub["warnings"].append(f"thumbnail failed: {exc}")
@@ -845,9 +846,17 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
         summary["duration"] = round(float(data.get("duration") or 0), 1)
 
         summary["step"] = "thumbnail"
+        thumb_art = None
+        if (cfg.get("thumbnail") or {}).get("geminiArt", True):  # topic illustration drawn by Gemini
+            from .thumbart import make_art
+
+            log("Asking Gemini for the thumbnail illustration")
+            thumb_art = make_art(script, log=log)
+            if not thumb_art:
+                summary["warnings"].append("thumbnail art: Gemini gave no usable SVG (subject art used)")
         thumb: Path | None
         try:
-            thumb = render(pid, "still", cfg, rw, rh, thumb_style(lesson))
+            thumb = render(pid, "still", cfg, rw, rh, {**thumb_style(lesson), **({"art": thumb_art} if thumb_art else {})})
         except Exception as exc:
             thumb = None
             summary["warnings"].append(f"thumbnail failed: {exc}")
@@ -873,7 +882,7 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
 
         if shorts:
             summary["step"] = "shorts"
-            summary["shorts"] = make_shorts(pid, summary["youtubeUrl"], meta, lesson, cfg, summary)
+            summary["shorts"] = make_shorts(pid, summary["youtubeUrl"], meta, lesson, cfg, summary, thumb_art)
 
         summary["step"] = "done"
         summary["status"] = "success"

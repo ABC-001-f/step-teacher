@@ -93,8 +93,8 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
   // ---- geometry. Landscape: text column on the left, art on the right. Portrait: stacked, centred.
   // The biggest headline / equation (and, in portrait, art) that still fits above `limit` wins.
   const L = portrait
-    ? { x: W / 2, align: 'center' as const, textW: 960, sizes: [180, 160, 140, 122, 106, 92], maxLines: 4, top: 290, eqMax: 96, eqW: 900, gap: 44, limit: H - 210 }
-    : { x: 60, align: 'left' as const, textW: 720, sizes: [140, 124, 110, 98, 88, 78], maxLines: 3, top: 108, eqMax: 66, eqW: 640, gap: 24, limit: H - 22 };
+    ? { x: W / 2, align: 'center' as const, textW: 960, sizes: [180, 160, 140, 122, 106, 92, 80, 70], maxLines: 4, top: 290, eqMax: 96, eqW: 900, gap: 44, limit: H - 210 }
+    : { x: 60, align: 'left' as const, textW: 720, sizes: [140, 124, 110, 98, 88, 78, 68, 60], maxLines: 3, top: 108, eqMax: 66, eqW: 640, gap: 24, limit: H - 22 };
   const text = headline.toUpperCase();
   const tagFs = portrait ? 64 : 44;
   const lay = (fs: number, y: number) =>
@@ -128,7 +128,9 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
   let best: ReturnType<typeof plan> | null = null;
   let fs = L.sizes[L.sizes.length - 1];
   search: for (const s of L.sizes) {
-    if (lay(s, 0).lineBoxes.length > L.maxLines) continue;
+    const probe = lay(s, 0);
+    // too many lines, or one word wider than the column (long words never wrap)
+    if (probe.lineBoxes.length > L.maxLines || Math.max(...probe.lineBoxes.map((b) => b.width)) > L.textW + 2) continue;
     for (const em of [L.eqMax, L.eqMax - 14]) {
       const sizes = portrait ? [600, 520, 440, 380] : [landscapeArt];
       for (const as of sizes) {
@@ -191,7 +193,7 @@ const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetB
           {theme.grid ? <rect width={W} height={H} fill={`url(#${uid}-grid)`} /> : null}
           <Burst cx={art.x + artSize / 2} cy={art.y + artSize / 2} r={Math.max(W, H)} color={theme.burst} />
           <rect width={W} height={H} fill={`url(#${uid}-vig)`} />
-          <SubjectArt subject={subject} x={art.x} y={art.y} size={artSize} id={`${uid}-a`} />
+          <SubjectArt subject={subject} x={art.x} y={art.y} size={artSize} id={`${uid}-a`} svg={thumbnail?.art} />
           {theme.sticker ? (() => {
             const sx = portrait ? W - 250 : W - 170;
             const cy = portrait ? art.y + 30 : 62;

@@ -247,15 +247,29 @@ const ART: Record<Subject, React.FC<{ id: string }>> = {
   english: English, computing: Computing, government: Government,
 };
 
-/** The subject illustration with a soft glow behind it and a drop shadow. */
-export const SubjectArt: React.FC<{ subject: Subject; x: number; y: number; size: number; id: string }> = ({ subject, x, y, size, id }) => {
+/** A topic illustration (SVG markup, sanitised by backend/app/thumbart.py): viewBox + inner markup. */
+function parseSvg(svg: string | null | undefined): { viewBox: string; inner: string } | null {
+  if (!svg) return null;
+  const m = svg.match(/<svg\b([^>]*)>([\s\S]*)<\/svg>/i);
+  if (!m || /<script|<foreignObject|\son\w+=/i.test(m[2])) return null;
+  const vb = m[1].match(/viewBox\s*=\s*"([^"]+)"/i);
+  return { viewBox: vb ? vb[1] : '0 0 400 400', inner: m[2] };
+}
+
+/** The topic illustration (or, without one, the subject art) with a soft glow behind it and a drop shadow. */
+export const SubjectArt: React.FC<{ subject: Subject; x: number; y: number; size: number; id: string; svg?: string | null }> = ({ subject, x, y, size, id, svg }) => {
   const Art = ART[subject] ?? Maths;
+  const custom = parseSvg(svg);
   return (
     <svg x={x} y={y} width={size} height={size} viewBox="0 0 400 400" overflow="visible">
       <Defs id={id} />
       <circle cx="200" cy="200" r="230" fill={`url(#${id}-glow)`} />
       <g filter={`url(#${id}-sh)`}>
-        <Art id={id} />
+        {custom ? (
+          <svg x={0} y={0} width={400} height={400} viewBox={custom.viewBox} overflow="visible" dangerouslySetInnerHTML={{ __html: custom.inner }} />
+        ) : (
+          <Art id={id} />
+        )}
       </g>
     </svg>
   );
