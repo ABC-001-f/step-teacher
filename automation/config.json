@@ -91,6 +91,8 @@
     "maxSeconds": 178,
     "voiceRate": 8,
     "frameCheck": true,
+  "uploadThumbnail": false,
+  "_uploadThumbnailHelp": "A portrait thumbnail is always made and saved next to the Short (autopilot-out/shorts/). true also sets it on YouTube, for 50 more API units per Short: with 2 runs x (1 video + 2 Shorts) a day that is ~10,010 of the 10,000 daily units, so leave it false unless Google has raised your quota.",
     "descriptionFooter": "Subscribe to Step Teacher for a new step-by-step lesson every day.\nNarration uses a synthetic voice.",
     "ribbon": {
       "name": "▶ FULL LESSON",

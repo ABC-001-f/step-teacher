@@ -1,129 +1,225 @@
-// The "Thumbnail" composition: YouTube-style thumbnail (black board, big handwritten title and
-// the lesson's first equation), or the Lesson frozen at `thumbnail.frame`.
+// The "Thumbnail" composition: a bold, colourful YouTube thumbnail (landscape 1280x720, or portrait
+// 1080x1920 for Shorts) themed for the lesson's audience (JAMB/WAEC, school, university) with a
+// pseudo-3D subject illustration, or the Lesson frozen at `thumbnail.frame`.
 import React, { useId, useMemo } from 'react';
 import { AbsoluteFill, Freeze, useVideoConfig } from 'remotion';
-import type { EquationEvent, LessonEvent, LessonProps, Script, WriteEvent } from '../shared/types';
-import { resolveColor } from '../shared/types';
+import type { EquationEvent, LessonEvent, LessonProps, Script } from '../shared/types';
 import { retimeScript, totalFrames } from '../shared/timing';
 import { normalizeScript } from './normalize';
-import { catmullRomPath, jitter } from './draw';
 import { type RenderCtx, sid } from './events/common';
-import { EquationView } from './events/Equation';
-import { HandwrittenText, segmentColors, useHandwritingFonts } from './events/Write';
-import { layoutText } from './handwriting';
+import { EquationView, useKatexFonts } from './events/Equation';
+import { measureEquation } from './equationMeasure';
+import { useHandwritingFonts } from './events/Write';
+import { useFont } from './fonts';
+import { layoutText, type TextLayout } from './handwriting';
 import { boardTransform, Lesson } from './Lesson';
+import { type Audience, Burst, inferAudience, inferSubject, Mark, type Subject, SubjectArt, THEMES } from './thumbArt';
 
-const W = 1280;
-const H = 720;
+const EXAM_PREFIX = /^(JAMB|WAEC|NECO|UTME|SAT|ACT|AP|GCSE|IGCSE|A[- ]?Level)\b/i;
+const HEADLINE_FONT = 'Anton';
 
-function firstOf<T extends LessonEvent['type']>(script: Script, type: T): Extract<LessonEvent, { type: T }> | null {
-  const walk = (evs: LessonEvent[]): LessonEvent | null => {
+/** Short, punchy headline from the lesson title, plus an exam prefix the title carried. */
+export function thumbnailHeadline(title: string): { headline: string; prefix: string } {
+  const t = title.replace(/\s+/g, ' ').replace(/^(short|preview|short preview|quick tip)\s*[-–—:|]\s*/i, '').trim();
+  const m = t.match(/^(.+?)(?:[:|]| [-–—] )\s*(.+)$/);
+  if (!m) return { headline: t, prefix: '' };
+  const a = m[1].trim();
+  const b = m[2].trim();
+  if (EXAM_PREFIX.test(a) && a.split(' ').length <= 4) return { headline: b, prefix: a };
+  return { headline: a, prefix: '' };
+}
+
+function allEquations(script: Script): EquationEvent[] {
+  const out: EquationEvent[] = [];
+  const walk = (evs: LessonEvent[]) => {
     for (const e of evs) {
-      if (e.type === type) return e;
-      if (e.type === 'group') {
-        const r = walk(e.children ?? []);
-        if (r) return r;
+      if (e.type === 'equation') out.push(e as EquationEvent);
+      else if (e.type === 'group') walk(e.children ?? []);
+    }
+  };
+  for (const s of script.scenes ?? []) walk(s.events ?? []);
+  return out;
+}
+
+/** A short, meaty equation from the lesson (long or multi-line ones do not read at thumbnail size). */
+function pickEquation(script: Script): EquationEvent | null {
+  const eqs = allEquations(script).filter((e) => (e.latex || '').trim() && !/\\begin|\\\\/.test(e.latex));
+  const size = (e: EquationEvent) => e.latex.replace(/\\[a-zA-Z]+|[{}\s]/g, '').length;
+  return eqs.find((e) => size(e) >= 5 && size(e) <= 20) ?? eqs.find((e) => size(e) <= 30) ?? null;
+}
+
+/** Glyph outlines with a thick dark outline under the fill (reads on any background). */
+const BoldText: React.FC<{ layout: TextLayout; colors: (line: number, segment: number) => string; outline: number; shadow?: boolean }> = ({ layout, colors, outline, shadow = true }) => (
+  <g>
+    {shadow ? (
+      <g transform={`translate(0 ${outline * 0.9})`} opacity={0.55}>
+        {layout.glyphs.map((g, i) => (g.d ? <path key={i} d={g.d} fill="#000" stroke="#000" strokeWidth={outline * 2} strokeLinejoin="round" /> : null))}
+      </g>
+    ) : null}
+    {layout.glyphs.map((g, i) => (g.d ? <path key={`o${i}`} d={g.d} fill="#0B0B12" stroke="#0B0B12" strokeWidth={outline * 2} strokeLinejoin="round" /> : null))}
+    {layout.glyphs.map((g, i) => (g.d ? <path key={`f${i}`} d={g.d} fill={colors(g.line, g.segment)} /> : null))}
+  </g>
+);
+
+const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetBase, thumbnail }) => {
+  const { width, height, fps } = useVideoConfig();
+  const portrait = height > width;
+  const W = portrait ? 1080 : 1280;
+  const H = portrait ? 1920 : 720;
+  const script = useMemo(() => retimeScript(normalizeScript(raw)), [raw]);
+  const uid = sid(useId());
+  const rawTitle = (thumbnail?.title || script.title || 'Lesson').trim();
+  const { headline, prefix } = thumbnailHeadline(rawTitle);
+  const about = `${rawTitle} ${script.topic ?? ''} ${thumbnail?.badge ?? ''} ${thumbnail?.subtitle ?? ''}`;
+  const audience: Audience = (thumbnail?.audience as Audience) || inferAudience(about);
+  const subject: Subject = (thumbnail?.subject as Subject) || inferSubject(about);
+  const theme = THEMES[audience];
+  const badge = (thumbnail?.badge || prefix || '').trim().toUpperCase().slice(0, 30);
+  const tagline = theme.tagline;
+  const brand = 'Step Teacher';
+  const display = useFont(HEADLINE_FONT, apiBase, false);
+  const hand = useHandwritingFonts(script.defaults?.font || 'Ink Free', tagline + brand, apiBase);
+  const katexReady = useKatexFonts();
+  const equation = useMemo(() => pickEquation(script), [script]);
+  const board = boardTransform(W, H, width, height);
+  const font = display ?? hand.font;
+  if (!font || !hand.font || !katexReady) return <AbsoluteFill style={{ background: theme.bg }} />;
+  const fb = hand.fallbacks;
+  const ctx: RenderCtx = {
+    script, palette: script.palette ?? {}, apiBase, assetBase, fps,
+    offset: { x: 0, y: 0 }, idPrefix: `th${uid}`, background: '#000', canvasWidth: W, canvasHeight: H,
+  };
+
+  // ---- geometry. Landscape: text column on the left, art on the right. Portrait: stacked, centred.
+  // The biggest headline / equation (and, in portrait, art) that still fits above `limit` wins.
+  const L = portrait
+    ? { x: W / 2, align: 'center' as const, textW: 960, sizes: [180, 160, 140, 122, 106, 92], maxLines: 4, top: 290, eqMax: 96, eqW: 900, gap: 44, limit: H - 210 }
+    : { x: 60, align: 'left' as const, textW: 720, sizes: [140, 124, 110, 98, 88, 78], maxLines: 3, top: 108, eqMax: 66, eqW: 640, gap: 24, limit: H - 22 };
+  const text = headline.toUpperCase();
+  const tagFs = portrait ? 64 : 44;
+  const lay = (fs: number, y: number) =>
+    layoutText(font, { text, x: L.x, y, fontSize: fs, lineHeight: 1.0, align: L.align, maxWidth: L.textW, fallbacks: fb });
+  const eqCard = (y: number, max: number) => {
+    if (!equation) return null;
+    const padX = portrait ? 40 : 28;
+    const padY = portrait ? 24 : 14;
+    for (let efs = max; efs >= 34; efs -= 4) {
+      const probe: EquationEvent = { ...equation, color: '#111827', parts: null, fontSize: efs, align: 'left', animation: 'none', position: { x: 0, y: 0 } };
+      const m = measureEquation(probe);
+      if (!m) return null;
+      const w = m.box.width + padX * 2;
+      if (w <= L.eqW || efs - 4 < 34) {
+        const cx = portrait ? (W - w) / 2 : L.x;
+        return { card: { x: cx, y, w, h: m.box.height + padY * 2 }, eq: { ...probe, position: { x: cx + padX, y: y + padY } } };
       }
     }
     return null;
   };
-  for (const s of script.scenes ?? []) {
-    const r = walk(s.events ?? []);
-    if (r) return r as Extract<LessonEvent, { type: T }>;
-  }
-  return null;
-}
-
-const DesignedThumbnail: React.FC<LessonProps> = ({ script: raw, apiBase, assetBase, thumbnail }) => {
-  const { width, height, fps } = useVideoConfig();
-  const script = useMemo(() => retimeScript(normalizeScript(raw)), [raw]);
-  const uid = sid(useId());
-  const palette = script.palette ?? {};
-  const background = resolveColor(script.canvas?.background, palette, '#000000');
-  const title = (thumbnail?.title || script.title || 'Lesson').trim();
-  const subtitle = (thumbnail?.subtitle ?? script.topic ?? '').trim();
-  const fontName = script.defaults?.font || 'Ink Free';
-  const { font, fallbacks } = useHandwritingFonts(fontName, title + subtitle, apiBase);
-  const equation = useMemo(() => firstOf(script, 'equation'), [script]);
-  const write = useMemo(() => (equation ? null : firstOf(script, 'write')), [script, equation]);
-  const ctx: RenderCtx = {
-    script,
-    palette,
-    apiBase,
-    assetBase,
-    fps,
-    offset: { x: 0, y: 0 },
-    idPrefix: `th${uid}`,
-    background,
-    canvasWidth: W,
-    canvasHeight: H,
+  const plan = (fs: number, eqMax: number, artSize: number) => {
+    const head = lay(fs, L.top);
+    let y = head.box.y + head.box.height + L.gap;
+    const art = portrait ? { x: (W - artSize) / 2, y } : { x: W - artSize - 30, y: (H - artSize) / 2 + 10 };
+    if (portrait) y += artSize + 20;
+    const ec = eqCard(y, eqMax);
+    if (ec) y = ec.card.y + ec.card.h + L.gap;
+    return { head, art, artSize, ec, tagY: y, bottom: y + tagFs * 1.1 };
   };
-  const board = boardTransform(W, H, width, height);
-  if (!font) return <AbsoluteFill style={{ backgroundColor: background }} />;
-
-  const hasMath = !!(equation || write);
-  const titleFs = title.length > 40 ? 84 : title.length > 22 ? 100 : 118;
-  const titleLayout = layoutText(font, {
-    text: title,
-    x: W / 2,
-    y: 0,
-    fontSize: titleFs,
-    lineHeight: 1.08,
-    align: 'center',
-    maxWidth: 1160,
-    fallbacks,
-  });
-  const subFs = 50;
-  const subLayout0 = subtitle
-    ? layoutText(font, { text: subtitle, x: W / 2, y: 0, fontSize: subFs, lineHeight: 1.1, align: 'center', maxWidth: 1100, fallbacks })
-    : null;
-  const mathH = hasMath ? 170 : 0;
-  const blockH = titleLayout.box.height + 34 + (subLayout0 ? subLayout0.box.height + 20 : 0) + (hasMath ? mathH + 30 : 0);
-  const top = Math.max(30, (H - blockH) / 2);
-  const tLayout = layoutText(font, { text: title, x: W / 2, y: top, fontSize: titleFs, lineHeight: 1.08, align: 'center', maxWidth: 1160, fallbacks });
-  const ulY = tLayout.box.y + tLayout.box.height + 8;
-  const ulW = Math.min(1100, tLayout.box.width * 0.9);
-  const ul = catmullRomPath(
-    [0, 0.25, 0.5, 0.75, 1].map((f, i) => ({ x: W / 2 - ulW / 2 + ulW * f, y: ulY + jitter(`ul${i}`) * 3 + Math.sin(f * Math.PI) * 4 })),
-  );
-  let y = ulY + 26;
-  let subLayout = null;
-  if (subtitle) {
-    subLayout = layoutText(font, { text: subtitle, x: W / 2, y, fontSize: subFs, lineHeight: 1.1, align: 'center', maxWidth: 1100, fallbacks });
-    y = subLayout.box.y + subLayout.box.height + 20;
+  const landscapeArt = 470;
+  let best: ReturnType<typeof plan> | null = null;
+  let fs = L.sizes[L.sizes.length - 1];
+  search: for (const s of L.sizes) {
+    if (lay(s, 0).lineBoxes.length > L.maxLines) continue;
+    for (const em of [L.eqMax, L.eqMax - 14]) {
+      const sizes = portrait ? [600, 520, 440, 380] : [landscapeArt];
+      for (const as of sizes) {
+        const p = plan(s, em, as);
+        if (p.bottom <= L.limit) { best = p; fs = s; break search; }
+      }
+    }
   }
-  const mathY = y + 20;
-  const eq: EquationEvent | null = equation
-    ? { ...equation, position: { x: W / 2, y: mathY }, align: 'center', fontSize: 76, animation: 'none' }
+  if (!best) best = plan(fs, L.eqMax - 14, portrait ? 340 : landscapeArt);
+  const { head, art, artSize, ec } = best;
+  const lines = head.lineBoxes.length;
+  const card = ec?.card ?? null;
+  const eq = ec?.eq ?? null;
+  const y = best.tagY;
+  const tag = layoutText(hand.font, { text: tagline, x: L.x, y, fontSize: tagFs, lineHeight: 1.1, align: L.align, fallbacks: fb });
+
+  // badge pill (top)
+  const badgeFs = portrait ? 58 : 38;
+  const badgeLay0 = badge ? layoutText(font, { text: badge, x: 0, y: 0, fontSize: badgeFs, lineHeight: 1.0, align: 'left', fallbacks: fb }) : null;
+  const pill = badgeLay0
+    ? (() => {
+        const w = badgeLay0.box.width + badgeFs * 1.1;
+        const h = badgeFs * 1.5;
+        const x = portrait ? (W - w) / 2 : L.x;
+        const py = portrait ? 150 : 30;
+        const t = layoutText(font, { text: badge, x: x + badgeFs * 0.55, y: py + (h - badgeLay0.box.height) / 2 - badgeLay0.box.y, fontSize: badgeFs, lineHeight: 1.0, align: 'left', fallbacks: fb });
+        return { x, y: py, w, h, t };
+      })()
     : null;
-  const wr: WriteEvent | null = write ? { ...write, position: { x: W / 2, y: mathY }, align: 'center', fontSize: 80 } : null;
-  const wrLayout = wr ? layoutText(font, { text: wr.content.split('\n')[0], segments: null, x: W / 2, y: mathY, fontSize: 80, lineHeight: 1.2, align: 'center', maxWidth: 1180, fallbacks }) : null;
-  const yellow = resolveColor('yellow', palette, '#FFD43B');
+
+  // channel name
+  const brandFs = portrait ? 60 : 38;
+  const markS = portrait ? 84 : 54;
+  const brand0 = layoutText(hand.font, { text: brand, x: 0, y: 0, fontSize: brandFs, lineHeight: 1.1, align: 'left', fallbacks: fb });
+  const brandW = markS + 14 + brand0.box.width;
+  const bx = portrait ? (W - brandW) / 2 : W - brandW - 36;
+  const by = portrait ? H - 150 : H - markS - 22;
+  const brandLay = layoutText(hand.font, {
+    text: brand, x: bx + markS + 14, y: by + (markS - brand0.box.height) / 2 - brand0.box.y, fontSize: brandFs, lineHeight: 1.1, align: 'left',
+    segments: [{ text: 'Step ' }, { text: 'Teacher' }], fallbacks: fb,
+  });
+  const headColor = (line: number) => (lines > 1 && line === lines - 1 ? theme.accent : '#FFFFFF');
+  const stickerFs = portrait ? 46 : 30;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: background }}>
-      <div
-        style={{
-          position: 'absolute',
-          left: board.left,
-          top: board.top,
-          width: W,
-          height: H,
-          transform: `scale(${board.scale})`,
-          transformOrigin: '0 0',
-          overflow: 'hidden',
-          backgroundColor: background,
-        }}
-      >
-        <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
-          <HandwrittenText layout={tLayout} progress={1} colors={[yellow]} strokeWidth={2.4} idPrefix={`${ctx.idPrefix}-t`} />
-          <path d={ul} fill="none" stroke={yellow} strokeWidth={6} strokeLinecap="round" opacity={0.9} />
-          {subLayout ? (
-            <HandwrittenText layout={subLayout} progress={1} colors={['#FFFFFF']} strokeWidth={1.4} idPrefix={`${ctx.idPrefix}-s`} />
+    <AbsoluteFill style={{ background: '#000' }}>
+      <div style={{ position: 'absolute', left: board.left, top: board.top, width: W, height: H, transform: `scale(${board.scale})`, transformOrigin: '0 0', overflow: 'hidden', background: theme.bg }}>
+        <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>
+          <defs>
+            <pattern id={`${uid}-grid`} width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0 H0 V40" fill="none" stroke="#7DD3FC" strokeWidth="1" opacity="0.18" />
+            </pattern>
+            <filter id={`${uid}-card`} x="-10%" y="-30%" width="120%" height="170%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#000" floodOpacity="0.45" />
+            </filter>
+            <radialGradient id={`${uid}-vig`} cx="0.5" cy="0.5" r="0.75">
+              <stop offset="0.6" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" />
+            </radialGradient>
+          </defs>
+          {theme.grid ? <rect width={W} height={H} fill={`url(#${uid}-grid)`} /> : null}
+          <Burst cx={art.x + artSize / 2} cy={art.y + artSize / 2} r={Math.max(W, H)} color={theme.burst} />
+          <rect width={W} height={H} fill={`url(#${uid}-vig)`} />
+          <SubjectArt subject={subject} x={art.x} y={art.y} size={artSize} id={`${uid}-a`} />
+          {theme.sticker ? (() => {
+            const sx = portrait ? W - 250 : W - 170;
+            const cy = portrait ? art.y + 30 : 62;
+            return (
+              <g transform={`rotate(${portrait ? -6 : 7} ${sx} ${cy})`}>
+                <rect x={sx - stickerFs * 4.3} y={cy - stickerFs * 0.95} width={stickerFs * 8.6} height={stickerFs * 1.9} rx={stickerFs * 0.3}
+                  fill="#FACC15" stroke="#0B0B12" strokeWidth={5} />
+                <text x={sx} y={cy + stickerFs * 0.36} textAnchor="middle"
+                  fontFamily="'Anton', 'Impact', 'DejaVu Sans', sans-serif" fontSize={stickerFs} fill="#0B0B12">{theme.sticker}</text>
+              </g>
+            );
+          })() : null}
+          {pill ? (
+            <g>
+              <rect x={pill.x} y={pill.y + 6} width={pill.w} height={pill.h} rx={pill.h / 2} fill="#000" opacity={0.35} />
+              <rect x={pill.x} y={pill.y} width={pill.w} height={pill.h} rx={pill.h / 2} fill={theme.badgeBg} />
+              {pill.t.glyphs.map((g, i) => (g.d ? <path key={i} d={g.d} fill={theme.badgeInk} /> : null))}
+            </g>
           ) : null}
-          {wrLayout && wr ? (
-            <HandwrittenText layout={wrLayout} progress={1} colors={segmentColors(null, wr.color, ctx)} strokeWidth={1.6} idPrefix={`${ctx.idPrefix}-w`} />
+          <BoldText layout={head} colors={headColor} outline={Math.max(5, fs * 0.06)} />
+          {card ? (
+            <rect x={card.x} y={card.y} width={card.w} height={card.h} rx={20} fill="#FFFFFF" stroke={theme.accent} strokeWidth={portrait ? 8 : 6}
+              filter={`url(#${uid}-card)`} />
           ) : null}
+          <BoldText layout={tag} colors={() => '#4ADE80'} outline={portrait ? 5 : 4} shadow={false} />
+          <rect x={bx - 16} y={by - 8} width={brandW + 32} height={markS + 16} rx={(markS + 16) / 2} fill="#000" opacity={0.45} />
+          <Mark x={bx} y={by} size={markS} />
+          {brandLay.glyphs.map((g, i) => (g.d ? <path key={i} d={g.d} fill={g.segment ? '#FFD43B' : '#FFFFFF'} /> : null))}
         </svg>
         {eq ? <EquationView ev={eq} progress={1} ctx={ctx} still /> : null}
       </div>

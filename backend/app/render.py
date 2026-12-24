@@ -80,7 +80,7 @@ class RenderManager:
 
     # ------------------------------------------------------------------ submit
     def submit(self, project_id: str, kind: str = "video", width: int = 1920, height: int = 1080, fps: int = 30,
-               frame: int | None = None, crf: int | None = None) -> RenderJob:
+               frame: int | None = None, crf: int | None = None, thumb: dict | None = None) -> RenderJob:
         if kind not in ("video", "still"):
             raise RenderError("kind must be 'video' or 'still'")
         for name, v, lo, hi in (("width", width, 64, 7680), ("height", height, 64, 7680), ("fps", fps, 1, 120)):
@@ -131,7 +131,9 @@ class RenderManager:
                 "apiBase": base,
                 "output": {"width": width, "height": height, "fps": fps},
                 "thumbnail": {"title": script.title, "subtitle": script.topic or script.description or "",
-                              "frame": int(frame or 0)},
+                              "frame": int(frame or 0),
+                              # audience / subject / badge (see studio/src/video/thumbArt.tsx)
+                              **{k: v for k, v in (thumb or {}).items() if v}},
             },
             "output": output.resolve().as_posix(),
             "frame": int(frame or 0),

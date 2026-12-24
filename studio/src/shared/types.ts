@@ -228,7 +228,7 @@ export interface LessonProps {
   apiBase: string;
   output: OutputSettings;
   /** Thumbnail only. */
-  thumbnail?: { title?: string; subtitle?: string; frame?: number } | null;
+  thumbnail?: { title?: string; subtitle?: string; badge?: string; audience?: string; subject?: string; frame?: number } | null;
   /** Editor preview only: render guides for the selected events. */
   selectedIds?: string[];
   /** "Like & Subscribe" overlay at the bottom-centre (default: shown; false hides it). */

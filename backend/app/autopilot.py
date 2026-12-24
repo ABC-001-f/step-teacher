@@ -428,11 +428,45 @@ def start_server() -> None:
     raise RuntimeError("backend server did not start")
 
 
-def render(pid: str, kind: str, cfg: dict, width: int, height: int) -> Path:
+SUBJECT_BY_STREAM = (("biology", "biology"), ("chemistry", "chemistry"), ("physics", "physics"),
+                     ("economics", "economics"), ("commerce", "economics"), ("english", "english"),
+                     ("literature", "english"), ("government", "government"), ("computing", "computing"))
+
+
+def _short_badge(text: str, limit: int = 28) -> str:
+    """Badge text cut at a word boundary (no dangling '&', 'and' or comma)."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1].rsplit(" ", 1)[0]
+    return re.sub(r"[\s,&·]+(and)?$", "", cut, flags=re.I).strip()
+
+
+def thumb_style(lesson, now: datetime | None = None) -> dict:
+    """Audience, subject and badge for the lesson's thumbnails (see studio/src/video/thumbArt.tsx):
+    JAMB/WAEC candidates, school students (badge = the US course) or college students."""
+    if lesson is None:
+        return {}
+    c = lesson.course
+    subject = next((s for key, s in SUBJECT_BY_STREAM if key in c.stream), "maths")
+    if is_exam_prep(lesson):
+        now = now or datetime.now()
+        year = now.year + 1 if now.month >= 6 else now.year  # the next UTME sitting (April-May)
+        name = re.sub(r"^JAMB\s+(UTME\s+)?", "", c.title, flags=re.I)
+        name = {"Mathematics": "Maths", "Use of English": "English", "Literature in English": "Literature"}.get(name, name)
+        return {"audience": "exam", "subject": subject, "badge": _short_badge(f"JAMB {year} · {name}")}
+    if c.stream in ("university", "computing") or c.stream.endswith("-university") or c.title.startswith("University"):
+        name = re.sub(r"^University\s+", "", c.title)
+        return {"audience": "university", "subject": subject, "badge": _short_badge(f"College · {name}")}
+    us = re.search(r"\bUS ([^·]+)", c.equivalents or "")
+    name = re.sub(r"\s*\(.*?\)", "", us.group(1)).strip() if us else c.title
+    return {"audience": "school", "subject": subject, "badge": _short_badge(name)}
+
+
+def render(pid: str, kind: str, cfg: dict, width: int, height: int, thumb: dict | None = None) -> Path:
     from .render import manager
 
     r = cfg["render"]
-    job = manager.submit(pid, kind, width=width, height=height, fps=int(r["fps"]), crf=int(r["crf"]))
+    job = manager.submit(pid, kind, width=width, height=height, fps=int(r["fps"]), crf=int(r["crf"]), thumb=thumb)
     for w in job.warnings:
         log(f"render warning: {w}")
     deadline = time.time() + 60 * float(cfg["renderTimeoutMinutes"])
@@ -717,15 +751,25 @@ def make_shorts(main_pid: str, main_url: str | None, main_meta: dict, lesson, cf
                 meta["publishAt"] = when
             final = shorts_dir / f"short{i + 1}_{video.stem}.mp4"
             final.write_bytes(video.read_bytes())
+            res["step"] = "thumbnail"
+            thumb_png: Path | None = shorts_dir / f"{final.stem}_thumbnail.png"
+            try:  # portrait (1080x1920) thumbnail in the lesson's audience style
+                thumb_png.write_bytes(render(pid, "still", cfg, rw, rh, thumb_style(lesson)).read_bytes())
+            except Exception as exc:
+                thumb_png = None
+                sub["warnings"].append(f"thumbnail failed: {exc}")
+            res["step"] = "youtube"
             (shorts_dir / f"{final.stem}_youtube.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False),
                                                                    encoding="utf-8")
             res.update(video=final.name, youtubeTitle=meta["title"])
-            url = upload_to_youtube(final, None, meta, cfg, sub, settings=yt)
+            # a custom thumbnail costs 50 more API units per Short: off unless shorts.uploadThumbnail is true
+            url = upload_to_youtube(final, thumb_png if sc.get("uploadThumbnail") else None, meta, cfg, sub, settings=yt)
             # a youtu.be link opens even a Short in the normal player; /shorts/ opens the Shorts player
             res["youtubeUrl"] = url.replace("https://youtu.be/", "https://youtube.com/shorts/") if url else url
             res["publishAt"] = sub.get("youtubePublishAt")
             if res["youtubeUrl"]:
                 final.unlink()  # on YouTube now: no copy is kept on GitHub
+
             res["step"] = "done"
             res["status"] = "success"
         except Exception as exc:
@@ -803,7 +847,7 @@ def run(topic: str | None = None, shorts: bool = True) -> dict:
         summary["step"] = "thumbnail"
         thumb: Path | None
         try:
-            thumb = render(pid, "still", cfg, rw, rh)
+            thumb = render(pid, "still", cfg, rw, rh, thumb_style(lesson))
         except Exception as exc:
             thumb = None
             summary["warnings"].append(f"thumbnail failed: {exc}")
