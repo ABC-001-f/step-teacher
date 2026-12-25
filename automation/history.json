@@ -793,5 +793,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-25T18:08:16+00:00",
+    "status": "success",
+    "topic": "Inverse functions: finding f^-1(x) algebraically and reflecting in y = x",
+    "stream": "advanced",
+    "course": "Precalculus & Further Algebra",
+    "lessonNo": 3,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-25T16:07Z",
+    "title": "Inverse Functions: Finding f⁻¹(x) Algebraically and Reflecting in y = x",
+    "duration": 332.5,
+    "video": "inverse-functions-finding-f1-x-algebraic_1920x1080_30fps_20261225-170919.mp4",
+    "youtubeUrl": "https://youtu.be/bVBHqCWAVZI",
+    "youtubePublishAt": "2026-12-25T20:21:22Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "AP Precalculus: How to Find Inverse Functions",
+        "youtubeUrl": "https://youtube.com/shorts/KvkFgVvtgec",
+        "publishAt": "2026-12-25T21:21:22Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "AP Precalculus: Find Inverse Function Fraction",
+        "youtubeUrl": "https://youtube.com/shorts/zktdvAwjt2E",
+        "publishAt": "2026-12-25T22:21:22Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
