@@ -129,7 +129,7 @@ def pick_topic(cfg: dict, history: list[dict]):
             if h.get("status") in ("success", "upload_failed") and h.get("topic")}
     fails: dict[str, int] = {}
     for h in history:
-        if h.get("status") == "failed" and h.get("topic"):
+        if h.get("status") == "failed" and h.get("topic") and not gemini.is_outage(h.get("error")):
             k = h["topic"].strip().lower()
             fails[k] = fails.get(k, 0) + 1
     for t in queued_topics():

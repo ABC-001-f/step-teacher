@@ -8,10 +8,12 @@ one of them actually makes a video, and that the YouTube upload quota is respect
 * the run belongs to the slot that started most recently (today's or, after midnight, yesterday's);
 * skip if a video of this slot already reached YouTube (this is a backup, or a very late main run);
 * skip if ``MAX_PER_QUOTA_DAY`` videos already reached YouTube in the current YouTube quota day
-  (which resets at midnight Pacific time).
+  (which resets at midnight Pacific time);
+* skip if a run failed because of Gemini (its free daily limit, or an outage) in the same Pacific day:
+  Gemini's daily limit resets at midnight Pacific too, so the autopilot continues the next day.
 
-Manual runs always go ahead and count for the slot they run in. A run that failed before its
-video reached YouTube does not count, so a backup trigger retries it.
+Manual runs always go ahead and count for the slot they run in. A run that failed for
+another reason before its video reached YouTube does not count, so a backup trigger retries it.
 The record of what reached YouTube is automation/history.json, written by every run.
 
 Usage: python3 automation/gate.py
@@ -75,6 +77,14 @@ def uploads(history: list) -> list[dict]:
     return out
 
 
+def gemini_failed(entry, since: datetime) -> bool:
+    """A run that made no video because of Gemini and finished at or after ``since``."""
+    if not isinstance(entry, dict) or entry.get("youtubeUrl"):
+        return False
+    t = _parse(entry.get("finishedAt"))
+    return bool(t and t >= since and str(entry.get("error") or "").startswith("GeminiError"))
+
+
 def decide(event: str, history: list, now: datetime, schedule: dict | None = None) -> tuple[bool, str, dict | None]:
     slot = current_slot(schedule or {}, now)
     if event != "schedule":
@@ -91,6 +101,9 @@ def decide(event: str, history: list, now: datetime, schedule: dict | None = Non
     if len(today) >= MAX_PER_QUOTA_DAY:
         return False, (f"Skipped: {len(today)} videos already reached YouTube this YouTube quota day "
                        f"(since {day_start.astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC)."), slot
+    if any(gemini_failed(e, day_start) for e in history):
+        return False, ("Skipped: Gemini failed earlier today (daily limit or outage); continuing after "
+                       f"{day_start + timedelta(days=1):%Y-%m-%d} 00:00 Pacific time."), slot
     where = f" slot {slot['slot']} ({slot['season']}, started {slot['key']})" if slot else " this slot"
     return True, f"Go: no video reached YouTube in{where} yet.", slot
 

@@ -197,8 +197,13 @@ Never commit `client_secret.json` or the token, and delete the JSON file when yo
   later. `automation/gate.py` lets only one of them make a video: a scheduled run is skipped if a
   video of the same slot already reached YouTube, or if 2 already did in the current YouTube
   quota day (which resets at midnight Pacific time). A run that failed before its video reached
-  YouTube does not count, so the next backup tries again. Manual runs always run (and count).
+  YouTube does not count, so the next backup tries again, except when Gemini was the cause (daily
+  limit or outage): then the autopilot waits until the next day (midnight Pacific time). Manual runs always run (and count).
   More slots a day would go over the YouTube upload quota.
+- **Slot timer:** GitHub's cron can miss a whole slot, so `.github/workflows/slot-timer.yml` also checks
+  every 30 minutes and starts the autopilot if the slot has no video (at most 3 runs per slot). It needs
+  an environment called `slot-timer` with a 30-minute wait timer (**Settings → Environments**). To stop
+  it, disable **Slot timer** in the Actions tab; to restart it, enable it and click **Run workflow**.
 - **By hand:** open **Actions → Autopilot video → Run workflow**. You can type a topic or leave
   it empty.
 - **To download the video:** open the run and look under **Artifacts**. The e-mail links to

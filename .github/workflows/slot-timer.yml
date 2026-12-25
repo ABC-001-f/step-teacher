@@ -1,0 +1,68 @@
+# Starts "Autopilot video" on time without relying on GitHub's cron, which drops many scheduled runs.
+# Each run waits 30 minutes, starts the autopilot if the current slot still needs a video, then starts
+# the next timer run. The wait is the "slot-timer" environment's wait timer (Settings -> Environments),
+# which uses no runner while waiting.
+# To stop it: disable this workflow in the Actions tab. To start it again: enable it and Run workflow.
+name: Slot timer
+
+on:
+  workflow_dispatch:
+  schedule:
+    # only restarts the timer if it ever stops; while it is running these runs are dropped
+    - cron: "37 */3 * * *"
+
+permissions:
+  contents: read
+  actions: write # start workflows
+
+# one timer at a time
+concurrency:
+  group: slot-timer
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: slot-timer # wait timer: 30 minutes
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.repository.default_branch }}
+      MAX_RUNS_PER_SLOT: "3" # stop retrying a slot whose runs keep failing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: automation
+
+      - id: check
+        env:
+          EVENT: schedule
+        run: python3 automation/gate.py
+
+      - name: Start the autopilot if this slot needs a video
+        if: steps.check.outputs.go == 'true' && steps.check.outputs.slot_key != ''
+        env:
+          SLOT_KEY: ${{ steps.check.outputs.slot_key }}
+        run: |
+          since="${SLOT_KEY%Z}:00Z"
+          runs=$(gh run list --workflow autopilot.yml --created ">=$since" --limit 50 --json status)
+          active=$(gh run list --workflow autopilot.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+          count=$(jq length <<< "$runs")
+          echo "Autopilot runs since $since: $count; active now: $active"
+          if [ "$active" -gt 0 ]; then echo "A run is already active."; exit 0; fi
+          if [ "$count" -ge "$MAX_RUNS_PER_SLOT" ]; then echo "Slot already tried $count times."; exit 0; fi
+          gh workflow run autopilot.yml --ref "$BRANCH" -f scheduled=true
+
+      - name: Start the next timer run
+        if: always()
+        run: |
+          created=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          age=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          # without the wait timer this workflow would restart itself non-stop
+          if [ "$age" -lt 1200 ]; then
+            echo "::error::Waited only ${age}s. Set a 30-minute wait timer on the slot-timer environment."
+            exit 1
+          fi
+          gh workflow run slot-timer.yml --ref "$BRANCH"

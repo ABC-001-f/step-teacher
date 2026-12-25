@@ -5,12 +5,15 @@ playlist, notes), then one lesson topic per line. Blank lines and other ``#`` li
 
 The autopilot rotates between streams (order from ``config.json`` -> ``scheme.rotation``):
 each run takes the stream after the one used last, and inside a stream the first lesson that
-is not made yet (courses in file-name order). A lesson that failed twice is skipped.
+is not made yet (courses in file-name order). A lesson that failed twice is skipped
+(failures caused by Gemini's limit or an outage do not count).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from .gemini import is_outage
 
 HEADER_KEYS = ("title", "level", "equivalents", "exams", "playlist", "notes")
 
@@ -88,7 +91,7 @@ def next_lesson(root: Path, rotation: list[str] | None, history: list[dict], max
             if h.get("status") in ("success", "upload_failed") and h.get("topic")}
     fails: dict[str, int] = {}
     for h in history:
-        if h.get("status") == "failed" and h.get("topic"):
+        if h.get("status") == "failed" and h.get("topic") and not is_outage(h.get("error")):
             fails[_key(h["topic"])] = fails.get(_key(h["topic"]), 0) + 1
     last = next((h.get("stream") for h in reversed(history if recent is None else recent)
                  if h.get("stream") in order), None)

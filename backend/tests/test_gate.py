@@ -68,6 +68,17 @@ def test_quota_day_limit():
     assert gate.decide("schedule", hist, at("2026-12-18T16:07"), SCHEDULE)[0]
 
 
+def test_gemini_failure_waits_for_the_next_day():
+    bad = ok("2026-12-18T11:20", url=None, slot="2026-12-18T11:07Z", error="GeminiError: Gemini failed: HTTP 429")
+    for when in ("2026-12-18T13:07", "2026-12-18T16:07", "2026-12-19T07:30"):
+        go, reason, _ = gate.decide("schedule", [bad], at(when), SCHEDULE)
+        assert not go and "Gemini" in reason
+    assert gate.decide("schedule", [bad], at("2026-12-19T11:07"), SCHEDULE)[0]
+    assert gate.decide("workflow_dispatch", [bad], at("2026-12-18T13:07"), SCHEDULE)[0]
+    posted = {**bad, "youtubeUrl": "https://youtu.be/x"}  # the video was posted: the next slot goes ahead
+    assert gate.decide("schedule", [posted], at("2026-12-18T16:07"), SCHEDULE)[0]
+
+
 def test_bad_entries_are_ignored():
     assert gate.decide("schedule", [None, {"finishedAt": "bad", "youtubeUrl": "u"}, {}],
                        at("2026-12-18T13:07"), SCHEDULE)[0]
@@ -84,3 +95,17 @@ def test_config_schedule_matches_the_workflow_cron():
         streams = {p.name for p in (ROOT / "automation" / "scheme").iterdir() if p.is_dir()}
         for sl in s["slots"]:
             assert set(sl["rotation"]) <= streams and len(set(sl["rotation"])) == len(sl["rotation"])
+
+
+def test_gemini_outages_do_not_use_up_a_lessons_two_tries():
+    from app import scheme
+    base = ROOT / "automation" / "scheme"
+    first = scheme.next_lesson(base, ["jamb-physics"], [], strict=True)
+
+    def after(error):
+        hist = [{"status": "failed", "topic": first.topic, "error": error}] * 2
+        return scheme.next_lesson(base, ["jamb-physics"], hist, strict=True).topic
+
+    assert after("GeminiError: Gemini failed after 8 attempt(s): m: HTTP 429 quota exceeded") == first.topic
+    assert after("GeminiError: m: answer is not valid JSON (x)") != first.topic
+    assert after("RuntimeError: narration failed") != first.topic

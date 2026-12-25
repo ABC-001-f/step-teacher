@@ -29,6 +29,12 @@ class GeminiError(RuntimeError):
     pass
 
 
+def is_outage(error: object) -> bool:
+    """A recorded error that was Gemini's limit or an outage, not a problem with the lesson."""
+    text = str(error or "")
+    return text.startswith("GeminiError") and bool(re.search(r"HTTP (408|429|5\d\d)\b|network error", text))
+
+
 def models_from_env() -> list[str]:
     raw = os.environ.get("GEMINI_MODEL", "").strip()
     picked = [m.strip() for m in raw.split(",") if m.strip()] if raw else []
