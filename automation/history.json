@@ -759,5 +759,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-25T13:01:19+00:00",
+    "status": "success",
+    "topic": "JAMB Physics: scalars and vectors, resolving and adding vectors",
+    "stream": "jamb-physics",
+    "course": "JAMB UTME Physics",
+    "lessonNo": 2,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-25T11:07Z",
+    "title": "JAMB Physics: Scalars and Vectors, Resolving and Adding Vectors",
+    "duration": 130.9,
+    "video": "jamb-physics-scalars-and-vectors-resolvi_1920x1080_30fps_20261225-120813.mp4",
+    "youtubeUrl": "https://youtu.be/bnqMV9aOV_0",
+    "youtubePublishAt": "2026-12-25T15:27:41Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Physics: Adding Perpendicular Vectors",
+        "youtubeUrl": "https://youtube.com/shorts/HmZU8CxA9BM",
+        "publishAt": "2026-12-25T16:27:41Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Physics: Resolving Vector Components",
+        "youtubeUrl": "https://youtube.com/shorts/a1pIUd1wlwE",
+        "publishAt": "2026-12-25T17:27:41Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
