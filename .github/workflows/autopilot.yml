@@ -39,6 +39,10 @@ on:
         description: "Also make the 2 Shorts that link to the video"
         type: boolean
         default: true
+      scheduled:
+        description: "Treat as a scheduled run (skip if this slot already has a video). Used by the external cron trigger."
+        type: boolean
+        default: false
 
 permissions:
   contents: write # commit automation/history.json
@@ -67,7 +71,8 @@ jobs:
           sparse-checkout: automation
       - id: check
         env:
-          EVENT: ${{ github.event_name }}
+          # runs started by the external cron (workflow_dispatch with scheduled=true) are gated like scheduled ones
+          EVENT: ${{ (github.event_name == 'schedule' || inputs.scheduled) && 'schedule' || github.event_name }}
         run: python3 automation/gate.py
 
   make-video:
@@ -125,7 +130,7 @@ jobs:
           AUTOPILOT_SEASON: ${{ needs.gate.outputs.season }}
           AUTOPILOT_SLOT: ${{ needs.gate.outputs.slot }}
           AUTOPILOT_SLOT_KEY: ${{ needs.gate.outputs.slot_key }}
-          SHORTS: ${{ github.event_name != 'workflow_dispatch' || inputs.shorts }}
+          SHORTS: ${{ github.event_name != 'workflow_dispatch' || inputs.shorts || inputs.scheduled }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
