@@ -827,5 +827,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-26T12:22:55+00:00",
+    "status": "success",
+    "topic": "JAMB Chemistry: chemical combination, laws of chemical combination",
+    "stream": "jamb-chemistry",
+    "course": "JAMB UTME Chemistry",
+    "lessonNo": 2,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-26T11:07Z",
+    "title": "JAMB Chemistry: Laws of Chemical Combination",
+    "duration": 443.1,
+    "video": "jamb-chemistry-laws-of-chemical-combinat_1920x1080_30fps_20261226-113454.mp4",
+    "youtubeUrl": "https://youtu.be/KZIHP5SjcaI",
+    "youtubePublishAt": "2026-12-26T14:45:01Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Chemistry: Law of Definite Proportions",
+        "youtubeUrl": "https://youtube.com/shorts/u1vWbbOXMek",
+        "publishAt": "2026-12-26T15:45:01Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Chemistry: Gay-Lussac's Law Solved",
+        "youtubeUrl": "https://youtube.com/shorts/kSZXWQyxqSY",
+        "publishAt": "2026-12-26T16:45:01Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
