@@ -947,5 +947,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-27T17:49:37+00:00",
+    "status": "success",
+    "topic": "Diffusion and Brownian motion: evidence for moving particles",
+    "stream": "chemistry",
+    "course": "Senior Secondary Chemistry 1",
+    "lessonNo": 3,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-27T16:07Z",
+    "title": "Diffusion and Brownian Motion: Evidence for Moving Particles",
+    "duration": 341.0,
+    "video": "diffusion-and-brownian-motion-evidence-f_1920x1080_30fps_20261227-165343.mp4",
+    "youtubeUrl": "https://youtu.be/ACbpjbob8q8",
+    "youtubePublishAt": "2026-12-27T20:06:53Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "AP Chem: Graham's Law of Diffusion",
+        "youtubeUrl": "https://youtube.com/shorts/DAkVSZRsRBg",
+        "publishAt": "2026-12-27T21:06:53Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "AP Chem: Why Lighter Gases Diffuse Faster",
+        "youtubeUrl": "https://youtube.com/shorts/zVmL9Cj7_2M",
+        "publishAt": "2026-12-27T22:06:53Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
