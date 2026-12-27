@@ -913,5 +913,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-27T12:21:33+00:00",
+    "status": "success",
+    "topic": "JAMB Biology: the cell, cell structure and organelles",
+    "stream": "jamb-biology",
+    "course": "JAMB UTME Biology",
+    "lessonNo": 2,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-27T11:07Z",
+    "title": "JAMB Biology: The Cell, Cell Structure and Organelles",
+    "duration": 163.3,
+    "video": "jamb-biology-the-cell-cell-structure-and_1920x1080_30fps_20261227-112700.mp4",
+    "youtubeUrl": "https://youtu.be/wxBZpJGJAMk",
+    "youtubePublishAt": "2026-12-27T14:35:15Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Biology: Which Organelle is the Powerhouse?",
+        "youtubeUrl": "https://youtube.com/shorts/3d82hAoaV4g",
+        "publishAt": "2026-12-27T15:35:15Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Biology: Plant vs Animal Cells Solved",
+        "youtubeUrl": "https://youtube.com/shorts/Q1CCgtOWJ3M",
+        "publishAt": "2026-12-27T16:35:15Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
