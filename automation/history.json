@@ -1121,5 +1121,39 @@
     "youtubePublishAt": null,
     "step": "script",
     "error": "GeminiError: Gemini failed after 8 attempt(s): gemini-flash-latest: HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "finishedAt": "2026-12-30T12:22:21+00:00",
+    "status": "success",
+    "topic": "JAMB Literature: what literature is, its genres and functions",
+    "stream": "jamb-literature",
+    "course": "JAMB UTME Literature in English",
+    "lessonNo": 1,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-30T11:07Z",
+    "title": "JAMB Literature: What Literature Is, Its Genres and Functions",
+    "duration": 129.7,
+    "video": "jamb-literature-what-literature-is-its-g_1920x1080_30fps_20261230-113623.mp4",
+    "youtubeUrl": "https://youtu.be/dJvSwr5bOU4",
+    "youtubePublishAt": "2026-12-30T14:46:29Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Literature: What Is a Genre?",
+        "youtubeUrl": "https://youtube.com/shorts/WVYdzzIyuaY",
+        "publishAt": "2026-12-30T15:46:29Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Literature: Not a Main Genre Question Solved",
+        "youtubeUrl": "https://youtube.com/shorts/hHUXsUwW574",
+        "publishAt": "2026-12-30T16:46:29Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
