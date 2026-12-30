@@ -1155,5 +1155,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-30T17:42:26+00:00",
+    "status": "success",
+    "topic": "Conditional statements: understanding if-then and when an implication is true",
+    "stream": "computing",
+    "course": "Logic & Proofs",
+    "lessonNo": 3,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-30T16:07Z",
+    "title": "Conditional Statements: Understanding If-Then and Implication Truth",
+    "duration": 149.2,
+    "video": "conditional-statements-understanding-if_1920x1080_30fps_20261230-164838.mp4",
+    "youtubeUrl": "https://youtu.be/4vF9gisaP-4",
+    "youtubePublishAt": "2026-12-30T20:00:04Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "Discrete Math: Conditional Statements Made Easy",
+        "youtubeUrl": "https://youtube.com/shorts/M65W1hj1HxQ",
+        "publishAt": "2026-12-30T21:00:04Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "Discrete Math: Solving Implication Exam Questions",
+        "youtubeUrl": "https://youtube.com/shorts/MW3HOaxoqRY",
+        "publishAt": "2026-12-30T22:00:04Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
