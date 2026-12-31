@@ -1189,5 +1189,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-31T12:00:30+00:00",
+    "status": "success",
+    "topic": "JAMB Commerce: meaning, scope and functions of commerce",
+    "stream": "jamb-commerce",
+    "course": "JAMB UTME Commerce",
+    "lessonNo": 1,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2026-12-31T11:07Z",
+    "title": "JAMB Commerce: Meaning, Scope and Functions of Commerce",
+    "duration": 237.7,
+    "video": "jamb-commerce-meaning-scope-and-function_1920x1080_30fps_20261231-112329.mp4",
+    "youtubeUrl": "https://youtu.be/ep61uGooopE",
+    "youtubePublishAt": "2026-12-31T14:34:09Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Commerce: Hindrance of Time Solved",
+        "youtubeUrl": "https://youtube.com/shorts/g6c__I1DmY4",
+        "publishAt": "2026-12-31T15:34:09Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Commerce: What is Commerce?",
+        "youtubeUrl": "https://youtube.com/shorts/7l6x1UR4O5A",
+        "publishAt": "2026-12-31T16:34:09Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
