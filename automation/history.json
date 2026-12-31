@@ -1223,5 +1223,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2026-12-31T16:58:27+00:00",
+    "status": "success",
+    "topic": "JAMB English: summary questions, choosing the option that sums up a paragraph",
+    "stream": "jamb-english",
+    "course": "JAMB UTME Use of English",
+    "lessonNo": 3,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2026-12-31T16:07Z",
+    "title": "JAMB English: Summary Questions Made Easy",
+    "duration": 275.4,
+    "video": "jamb-english-summary-questions-made-easy_1920x1080_30fps_20261231-162259.mp4",
+    "youtubeUrl": "https://youtu.be/Y8Wntb_4lik",
+    "youtubePublishAt": "2026-12-31T19:30:13Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB English: Summary Questions Made Easy",
+        "youtubeUrl": "https://youtube.com/shorts/4o9LiBPPp7o",
+        "publishAt": "2026-12-31T20:30:13Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB English: How to Solve Summary Questions",
+        "youtubeUrl": "https://youtube.com/shorts/6zcczF3GSZo",
+        "publishAt": "2026-12-31T21:30:13Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
