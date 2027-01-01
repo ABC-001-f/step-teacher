@@ -1291,5 +1291,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2027-01-01T17:39:02+00:00",
+    "status": "success",
+    "topic": "JAMB Biology: classification of living things and binomial naming",
+    "stream": "jamb-biology",
+    "course": "JAMB UTME Biology",
+    "lessonNo": 3,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2027-01-01T16:07Z",
+    "title": "JAMB Biology: Classification of Living Things and Binomial Naming",
+    "duration": 302.6,
+    "video": "jamb-biology-classification-of-living-th_1920x1080_30fps_20270101-164907.mp4",
+    "youtubeUrl": "https://youtu.be/z1v7YrP6SBk",
+    "youtubePublishAt": "2027-01-01T19:58:52Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Biology: Binomial Nomenclature Rules",
+        "youtubeUrl": "https://youtube.com/shorts/HNF8VWsucOA",
+        "publishAt": "2027-01-01T20:58:52Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Biology: Taxonomic Ranks Question Solved",
+        "youtubeUrl": "https://youtube.com/shorts/701H0Jh2_ZA",
+        "publishAt": "2027-01-01T21:58:52Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
