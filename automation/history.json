@@ -1257,5 +1257,39 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2027-01-01T12:05:23+00:00",
+    "status": "success",
+    "topic": "JAMB English: cloze passages, choosing the word that fits the gap",
+    "stream": "jamb-english",
+    "course": "JAMB UTME Use of English",
+    "lessonNo": 4,
+    "season": "JAMB",
+    "slotNo": 1,
+    "slot": "2027-01-01T11:07Z",
+    "title": "Mastering Cloze Passages in JAMB English",
+    "duration": 268.9,
+    "video": "mastering-cloze-passages-in-jamb-english_1920x1080_30fps_20270101-112641.mp4",
+    "youtubeUrl": "https://youtu.be/sfCLipIlNFQ",
+    "youtubePublishAt": "2027-01-01T14:35:08Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB English: How Register Solves Cloze Tests",
+        "youtubeUrl": "https://youtube.com/shorts/A7WDU8TIjYg",
+        "publishAt": "2027-01-01T15:35:08Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB English: Collocations in Cloze Tests",
+        "youtubeUrl": "https://youtube.com/shorts/ncBdUzKYUKQ",
+        "publishAt": "2027-01-01T16:35:08Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
