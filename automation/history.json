@@ -1359,5 +1359,23 @@
         "error": null
       }
     ]
+  },
+  {
+    "finishedAt": "2027-01-02T16:45:06+00:00",
+    "status": "failed",
+    "topic": "Measurement errors: random vs systematic errors, accuracy and precision",
+    "stream": "physics",
+    "course": "Senior Secondary Physics 1",
+    "lessonNo": 5,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2027-01-02T16:07Z",
+    "title": "Measurement Errors: Random vs Systematic Errors, Accuracy and Precision",
+    "duration": null,
+    "video": null,
+    "youtubeUrl": null,
+    "youtubePublishAt": null,
+    "step": "narration",
+    "error": "RuntimeError: narration failed for: s2_warning: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
   }
 ]
