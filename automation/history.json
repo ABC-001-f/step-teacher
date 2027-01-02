@@ -1413,5 +1413,39 @@
     "youtubePublishAt": null,
     "step": "narration",
     "error": "RuntimeError: narration failed for: q2_opts: Edge TTS failed (ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md). Check the internet connection or the voice id."
+  },
+  {
+    "finishedAt": "2027-01-02T18:58:44+00:00",
+    "status": "success",
+    "topic": "JAMB Physics: motion graphs and the equations of uniformly accelerated motion",
+    "stream": "jamb-physics",
+    "course": "JAMB UTME Physics",
+    "lessonNo": 3,
+    "season": "JAMB",
+    "slotNo": 2,
+    "slot": "2027-01-02T16:07Z",
+    "title": "JAMB Physics: Motion Graphs and Equations of Uniformly Accelerated Motion",
+    "duration": 204.9,
+    "video": "jamb-physics-motion-graphs-and-equations_1920x1080_30fps_20270102-175318.mp4",
+    "youtubeUrl": "https://youtu.be/EX3E6HYJP4E",
+    "youtubePublishAt": "2027-01-02T21:04:02Z",
+    "step": "done",
+    "error": null,
+    "shorts": [
+      {
+        "title": "JAMB Physics: Equations of Motion",
+        "youtubeUrl": "https://youtube.com/shorts/87zrTSMSNiw",
+        "publishAt": "2027-01-02T22:04:02Z",
+        "status": "success",
+        "error": null
+      },
+      {
+        "title": "JAMB Physics: Find Acceleration Fast",
+        "youtubeUrl": "https://youtube.com/shorts/YBcBgj1x0RM",
+        "publishAt": "2027-01-02T23:04:02Z",
+        "status": "success",
+        "error": null
+      }
+    ]
   }
 ]
